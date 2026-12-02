@@ -1,47 +1,36 @@
 /* ------------------------------------------------------------------
    tokens.css — variables de design, reset et styles de base
 
-   Direction tiree des deux references : un papier chaud legerement
-   graine, une grotesque tres grasse en tres grand, un seul accent
-   orange, des pastilles contournees, de grands chiffres, et une
-   section noire pour casser le rythme.
+   Direction : monochrome strict. Un papier chaud legerement moucheté,
+   une encre presque noire, et c'est tout. Aucune couleur d'accent :
+   le contraste vient du poids typographique, du vide, et du passage
+   au noir plein. Grotesque condensee tres grasse pour les titres.
 ------------------------------------------------------------------ */
 
 :root{
-  /* --- papier --- */
-  --paper:#F4F1EA;
-  --paper-2:#EAE5DA;
-  --ink:#121212;
-  --ink-2:#6B6861;
-  --ink-3:#9A958C;
-  --on-ink:#F4F1EA;
-  --on-ink-2:#9C988F;
+  --paper:#F2EFE9;
+  --paper-2:#E8E4DB;
+  --paper-3:#DDD8CD;
+  --ink:#0F0F0E;
+  --ink-2:#5E5C56;
+  --ink-3:#938F86;
+  --on-ink:#F2EFE9;
+  --on-ink-2:#908C84;
 
-  /* --- un seul accent --- */
-  --hot:#F2552C;
-  --hot-deep:#D13F19;
-  --hot-pale:#FADFD5;
+  --line:rgba(15,15,14,.2);
+  --line-soft:rgba(15,15,14,.1);
+  --line-on-ink:rgba(242,239,233,.22);
 
-  /* --- traits --- */
-  --line:rgba(18,18,18,.18);
-  --line-soft:rgba(18,18,18,.09);
-  --line-on-ink:rgba(244,241,234,.2);
-
-  /* --- rythme --- */
   --gutter:clamp(18px,4vw,60px);
-  --band:clamp(66px,8.5vw,140px);
-  --maxw:1280px;
+  --band:clamp(70px,9vw,150px);
+  --maxw:1500px;
 
-  /* --- typographie : une seule famille, le contraste vient du poids --- */
-  --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
 
   color-scheme:light;
 }
 
 *{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 body{
   margin:0;
@@ -55,11 +44,13 @@ body{
   overflow-x:hidden;
 }
 
+/* --- titres : condenses et tres gras, c'est la signature --- */
 h1,h2,h3,h4{
   margin:0;
-  font-weight:900;
-  letter-spacing:-.045em;
-  line-height:.96;
+  font-weight:800;
+  font-stretch:88%;
+  letter-spacing:-.025em;
+  line-height:1.02;
   text-wrap:balance;
 }
 p{margin:0}
@@ -67,37 +58,29 @@ a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 button{font-family:inherit}
 
-/* --- la petite etiquette en capitales espacees --- */
+/* --- l'etiquette en capitales largement espacees --- */
 .tag{
-  font-size:.72rem;
-  font-weight:800;
+  font-size:.78rem;
+  font-weight:700;
+  font-stretch:92%;
   letter-spacing:.17em;
   text-transform:uppercase;
-  color:var(--ink-2);
+  color:var(--ink);
 }
-.tag.hot{color:var(--hot)}
-.on-ink .tag{color:var(--on-ink-2)}
-
-/* --- la pastille contournee --- */
-.pill{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1.5px solid var(--ink);
-  border-radius:999px;
-  padding:7px 16px;
-  font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  white-space:nowrap;
-}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--hot);flex:none}
+.on-ink .tag{color:var(--on-ink)}
+.tag.soft{color:var(--ink-2)}
+.on-ink .tag.soft{color:var(--on-ink-2)}
 
 .dim{color:var(--ink-2)}
+.on-ink{background:var(--ink);color:var(--on-ink)}
 
-/* --- le grain : ce qui empeche le papier de sonner numerique --- */
+/* --- le moucheté du papier --- */
 body::after{
   content:"";
-  position:fixed;inset:0;z-index:70;pointer-events:none;
-  opacity:.042;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  position:fixed;inset:0;z-index:90;pointer-events:none;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
-::selection{background:var(--hot);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:var(--ink);color:var(--paper)}
