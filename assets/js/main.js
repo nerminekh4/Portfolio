@@ -138,9 +138,13 @@
     var node = document.getElementById('mail');
     var text = node.textContent.trim();
 
-    function flash(message) {
-      btn.textContent = message;
-      setTimeout(function () { btn.textContent = 'Copier'; }, 1600);
+    function flash() {
+      btn.classList.add('done');
+      btn.setAttribute('aria-label', 'Adresse copiée');
+      setTimeout(function () {
+        btn.classList.remove('done');
+        btn.setAttribute('aria-label', "Copier l'adresse email");
+      }, 1700);
     }
 
     function selectInstead() {
@@ -149,11 +153,11 @@
       var sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
-      flash('Sélectionné');
+      flash();
     }
 
     try {
-      navigator.clipboard.writeText(text).then(function () { flash('Copié'); }, selectInstead);
+      navigator.clipboard.writeText(text).then(flash, selectInstead);
     } catch (err) {
       selectInstead();
     }
