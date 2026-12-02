@@ -303,24 +303,19 @@ html.anim .rv-d3.in{transition-delay:.21s}
 .footer-reach{display:grid;gap:18px;justify-items:start}
 @media(min-width:820px){.footer-reach{justify-items:end;text-align:right}}
 .footer-reach .say{font-size:clamp(1rem,1.3vw,1.14rem);max-width:40ch}
-.footer-reach .mailrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.footer-reach .mailrow .v{
-  font-size:clamp(1rem,1.5vw,1.3rem);color:var(--cool-on-ink,#6EC8F2);
-  font-weight:500;word-break:break-word;
+/* une rangee de pastilles : email, LinkedIn, GitHub — rien d'autre */
+.social{display:flex;gap:12px}
+.social a{
+  width:48px;height:48px;flex:none;
+  border:1px solid var(--line-on-ink);border-radius:50%;
+  color:var(--on-ink);display:grid;place-items:center;
+  transition:color .3s, background .3s, border-color .3s, transform .3s;
 }
-.icon-btn{
-  width:30px;height:30px;flex:none;
-  background:transparent;border:0;cursor:pointer;color:var(--cool-on-ink,#6EC8F2);
-  display:grid;place-items:center;
-  transition:color .28s,transform .28s;
+.social a:hover{
+  color:var(--ink);background:var(--cool-on-ink,#6EC8F2);
+  border-color:var(--cool-on-ink,#6EC8F2);transform:translateY(-3px);
 }
-.icon-btn:hover{color:var(--on-ink);transform:translateY(-2px)}
-.icon-btn svg{width:17px;height:17px}
-.icon-btn.done{color:var(--on-ink)}
-.social{display:flex;gap:14px}
-.social a{color:var(--on-ink);transition:color .28s,transform .28s;display:grid;place-items:center}
-.social a:hover{color:var(--cool-on-ink,#6EC8F2);transform:translateY(-2px)}
-.social svg{width:22px;height:22px}
+.social svg{width:21px;height:21px}
 
 /* le nom en lettres creuses, sur toute la largeur du site */
 .mark-wrap{margin-top:clamp(52px,7vw,100px)}

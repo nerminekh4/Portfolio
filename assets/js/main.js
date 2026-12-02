@@ -130,36 +130,4 @@
     onScroll();
   }
 
-  /* ================= copier l'adresse email ================= */
-  var btn = document.getElementById('copy');
-  if (!btn) return;
-
-  btn.addEventListener('click', function () {
-    var node = document.getElementById('mail');
-    var text = node.textContent.trim();
-
-    function flash() {
-      btn.classList.add('done');
-      btn.setAttribute('aria-label', 'Adresse copiée');
-      setTimeout(function () {
-        btn.classList.remove('done');
-        btn.setAttribute('aria-label', "Copier l'adresse email");
-      }, 1700);
-    }
-
-    function selectInstead() {
-      var range = document.createRange();
-      range.selectNodeContents(node);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      flash();
-    }
-
-    try {
-      navigator.clipboard.writeText(text).then(flash, selectInstead);
-    } catch (err) {
-      selectInstead();
-    }
-  });
 })();

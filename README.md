@@ -86,5 +86,4 @@ Puis ouvrir http://localhost:8000
 ## À compléter
 
 - [ ] Activer GitHub Pages (voir plus haut)
-- [ ] Vérifier que les dépôts liés sont bien publics
 - [ ] Ajouter une section « Ce que je cherche » au moment de la recherche d'alternance
