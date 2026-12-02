@@ -212,14 +212,6 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
 .turn h3{font-size:clamp(1.25rem,1.7vw,1.6rem)}
 .turn p{font-size:.96rem;color:var(--ink-2);margin-top:11px;max-width:52ch;line-height:1.62}
 
-/* ================= la suite ================= */
-.next{display:grid;gap:26px}
-@media(min-width:900px){.next{grid-template-columns:.9fr 1.6fr;gap:48px;align-items:start}}
-.next .big{font-size:clamp(1.8rem,4.2vw,3.1rem);font-weight:800;font-stretch:88%;letter-spacing:-.03em;line-height:1.05}
-.next .body{display:grid;gap:20px}
-.next .body p{color:var(--ink-2);max-width:52ch;line-height:1.62}
-.next .body p:first-child{color:var(--ink);font-size:1.1rem}
-
 /* ================= contact ================= */
 .contact h2{font-size:clamp(2.4rem,9vw,7rem);line-height:.96}
 .lines{display:grid;margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--line-on-ink)}
