@@ -17,6 +17,12 @@
   --on-ink:#F2EFE9;
   --on-ink-2:#908C84;
 
+  /* un bleu froid, en touches : il ne sert qu'a designer et a pointer,
+     jamais a porter du texte courant */
+  --cool:#2E7FB8;
+  --cool-soft:rgba(46,127,184,.18);
+  --cool-on-ink:#6EC8F2;   /* le meme bleu, eclairci pour le fond noir */
+
   --line:rgba(15,15,14,.2);
   --line-soft:rgba(15,15,14,.1);
   --line-on-ink:rgba(242,239,233,.22);
@@ -83,4 +89,4 @@ body::after{
 }
 
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-::selection{background:var(--ink);color:var(--paper)}
+::selection{background:var(--cool);color:#fff}

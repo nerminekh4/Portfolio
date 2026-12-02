@@ -30,6 +30,7 @@ html.anim .loader{
 }
 html.loaded .loader{opacity:0;visibility:hidden;pointer-events:none}
 .loader .count{
+  color:var(--cool);
   font-size:clamp(3.4rem,10vw,7rem);font-weight:800;font-stretch:88%;
   letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;
 }
@@ -45,9 +46,9 @@ html.loaded .loader{opacity:0;visibility:hidden;pointer-events:none}
 @media(hover:hover) and (pointer:fine){
   html.anim .cursor,html.anim .cursor-ring{display:block}
 }
-.cursor{width:7px;height:7px;background:var(--ink);margin:-3.5px 0 0 -3.5px}
+.cursor{width:7px;height:7px;background:var(--cool);margin:-3.5px 0 0 -3.5px}
 .cursor-ring{
-  width:40px;height:40px;border:1px solid var(--line);margin:-20px 0 0 -20px;
+  width:40px;height:40px;border:1px solid var(--cool-soft);margin:-20px 0 0 -20px;
   transition:width .3s, height .3s, margin .3s, background .3s, border-color .3s;
 }
 html.hot .cursor-ring{
@@ -64,7 +65,7 @@ html.hot .cursor-ring{
 .top .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .top a{pointer-events:auto;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
 .top .dot{
-  width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none;
+  width:9px;height:9px;border-radius:50%;background:var(--cool);flex:none;
   transition:transform .3s cubic-bezier(.2,.8,.25,1);
 }
 .top .ring{
@@ -102,7 +103,7 @@ html.hot .cursor-ring{
   border-top:1px solid var(--line-soft);
   font-size:.96rem;color:var(--ink-2);
 }
-.hero .where svg{width:17px;height:17px;flex:none}
+.hero .where svg{width:17px;height:17px;flex:none;color:var(--cool)}
 
 /* une ligne de titre : le masque monte depuis le bas */
 .line{display:block;overflow:hidden}
@@ -127,7 +128,7 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
   font-size:clamp(1rem,2vw,1.5rem);font-weight:800;font-stretch:88%;
   letter-spacing:-.02em;text-transform:uppercase;padding-inline:20px;white-space:nowrap;
 }
-.strip .track i{font-style:normal;color:var(--ink-3)}
+.strip .track i{font-style:normal;color:var(--cool)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ================= tuiles de travail ================= */
@@ -170,8 +171,13 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
 .tile .go{
   margin-top:auto;padding-top:18px;align-self:flex-start;
   font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px;
+  text-decoration:none;padding-bottom:3px;
+  border-bottom:1.5px solid var(--cool);
+  transition:border-color .45s;
 }
+.tile:hover .go{border-bottom-color:var(--cool-on-ink,#6EC8F2)}
+.on-ink .tile .go{border-bottom-color:var(--cool-on-ink,#6EC8F2)}
+.on-ink .tile:hover .go{border-bottom-color:var(--cool)}
 
 /* ================= en-tete de section ================= */
 .sec{display:grid;gap:26px;margin-bottom:clamp(44px,5.6vw,86px)}
@@ -207,7 +213,7 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
 .turn:hover{padding-left:16px}
 @media(min-width:680px){.turn{grid-template-columns:140px 1fr;align-items:baseline}}
 .turn .yr{
-  font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cool);
 }
 .turn h3{font-size:clamp(1.25rem,1.7vw,1.6rem)}
 .turn p{font-size:.96rem;color:var(--ink-2);margin-top:11px;max-width:52ch;line-height:1.62}
@@ -250,7 +256,7 @@ html.anim .rv-d3.in{transition-delay:.21s}
 /* barre de progression du defilement */
 .progress{
   position:fixed;left:0;top:0;height:2px;z-index:85;
-  background:var(--ink);width:0;
+  background:var(--cool);width:0;
   transition:width .1s linear;
 }
 
@@ -261,8 +267,6 @@ html.anim .rv-d3.in{transition-delay:.21s}
 /* ================= pied de page ================= */
 /* Repris de la reference : fond noir, liens en accent froid a gauche,
    l'adresse a droite, et le nom en lettres creuses qui deborde en bas. */
-:root{ --cool:#6EC8F2; }
-
 .footer{
   position:relative;
   background:var(--ink);
@@ -291,7 +295,7 @@ html.anim .rv-d3.in{transition-delay:.21s}
   justify-self:start;
   font-size:clamp(.92rem,1.1vw,1.02rem);font-weight:700;font-stretch:92%;
   letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
-  color:var(--cool);
+  color:var(--cool-on-ink,#6EC8F2);
   transition:color .28s;
 }
 .footer-nav a:hover{color:var(--on-ink)}
@@ -301,12 +305,12 @@ html.anim .rv-d3.in{transition-delay:.21s}
 .footer-reach .say{font-size:clamp(1rem,1.3vw,1.14rem);max-width:40ch}
 .footer-reach .mailrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .footer-reach .mailrow .v{
-  font-size:clamp(1rem,1.5vw,1.3rem);color:var(--cool);
+  font-size:clamp(1rem,1.5vw,1.3rem);color:var(--cool-on-ink,#6EC8F2);
   font-weight:500;word-break:break-word;
 }
 .icon-btn{
   width:30px;height:30px;flex:none;
-  background:transparent;border:0;cursor:pointer;color:var(--cool);
+  background:transparent;border:0;cursor:pointer;color:var(--cool-on-ink,#6EC8F2);
   display:grid;place-items:center;
   transition:color .28s,transform .28s;
 }
@@ -315,20 +319,15 @@ html.anim .rv-d3.in{transition-delay:.21s}
 .icon-btn.done{color:var(--on-ink)}
 .social{display:flex;gap:14px}
 .social a{color:var(--on-ink);transition:color .28s,transform .28s;display:grid;place-items:center}
-.social a:hover{color:var(--cool);transform:translateY(-2px)}
+.social a:hover{color:var(--cool-on-ink,#6EC8F2);transform:translateY(-2px)}
 .social svg{width:22px;height:22px}
 
-/* le nom en lettres creuses, rogne par le bas de la page */
-.mark-wrap{overflow:hidden;margin-top:clamp(52px,7vw,100px)}
+/* le nom en lettres creuses, sur toute la largeur du site */
+.mark-wrap{margin-top:clamp(52px,7vw,100px)}
 .watermark{
-  margin:0 0 clamp(-40px,-3.4vw,-12px);
-  font-weight:800;font-stretch:88%;letter-spacing:-.045em;
-  font-size:clamp(2.6rem,9.4vw,12.5rem);
-  line-height:.8;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(242,239,233,.2);
-  white-space:nowrap;
-  user-select:none;
+  display:block;width:100%;height:auto;
+  color:rgba(242,239,233,.22);
+  margin-bottom:clamp(-30px,-2.4vw,-8px);
 }
 .legal{
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;

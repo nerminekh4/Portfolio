@@ -327,7 +327,16 @@
 
     </div>
 
-    <div class="mark-wrap"><p class="watermark" aria-hidden="true">Nermine Khadhraoui</p></div>
+    <div class="mark-wrap" aria-hidden="true">
+      <!-- textLength force le nom a occuper exactement la largeur du cadre :
+           le resultat ne depend plus des metriques de la police chargee -->
+      <svg class="watermark" viewBox="0 40 2500 320" preserveAspectRatio="xMidYMin meet">
+        <text x="0" y="290" textLength="2500" lengthAdjust="spacingAndGlyphs"
+              font-family="Archivo, Helvetica Neue, Arial, sans-serif"
+              font-weight="800" font-size="300"
+              fill="none" stroke="currentColor" stroke-width="2.4">Nermine Khadhraoui</text>
+      </svg>
+    </div>
 
     <div class="legal">
       <span>© 2026</span>
