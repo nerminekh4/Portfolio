@@ -16,8 +16,10 @@ Site statique, sans dépendance ni build. Tout est en HTML, CSS et JavaScript na
 │   ├── js/
 │   │   └── main.js         Défilement fluide, compteurs animés, copie de l'email
 │   └── img/
+│       ├── nermine.jpg     Portrait du hero (4:5)
+│       ├── avatar.png      Illustration du panneau profil
 │       ├── favicon.svg     Icône d'onglet
-│       └── README.md       Formats attendus pour la photo et l'aperçu social
+│       └── README.md       Formats attendus pour les images
 ├── .nojekyll               Désactive Jekyll sur GitHub Pages
 └── .gitignore
 ```
@@ -51,8 +53,6 @@ Chaque `git push` sur `main` met le site à jour en une à deux minutes.
 
 ## À compléter
 
-- [ ] Ajouter `assets/img/nermine.jpg` et activer la balise `<img>` du hero
-- [ ] Vérifier les quatre chiffres du panneau « En chiffres »
-- [ ] Remplacer le lien LinkedIn
-- [ ] Remplacer les trois mini-graphiques par de vraies données
-- [ ] Ajouter les projets personnels du GitHub
+- [ ] Remplacer le lien LinkedIn dans la section Contact
+- [ ] Vérifier que les six dépôts liés sont bien publics sur GitHub
+- [ ] Ajouter des captures des projets perso (O Pain Doré, BestCall)

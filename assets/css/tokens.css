@@ -1,44 +1,99 @@
 /* ------------------------------------------------------------------
    tokens.css — variables de design, reset et styles de base
-   Palette : noir / crème / bleu pastel sur fond béton sombre
+   Parti pris : rendu clair assumé (pas de mode sombre).
+   Papier chaud · panneaux blancs · bleu pastel · encre marine
 ------------------------------------------------------------------ */
-/* Layout: bento de panneaux flottants (noir / crème / bleu) sur un fond béton sombre,
-   capitales ultra-grasses + script, animations au chargement et au survol. */
+
 :root{
-  --ground:#0C0D0F;
-  --ground-2:#15171A;
-  --cream:#FBF8F1;
-  --ink:#121213;
-  --ink-2:#1C1D1F;
-  --blue:#C4DAF5;
-  --blue-deep:#8FB6E8;
-  --on-cream:#121213;
-  --on-ink:#FBF8F1;
-  --muted-cream:#6F6E6A;
-  --muted-ink:#9B9C9F;
-  --radius:20px;
+  /* --- surfaces --- */
+  --ground:#E9E6DF;        /* fond général, beige-gris chaud */
+  --ground-2:#F3F1EC;      /* second fond */
+  --panel:#FFFFFF;         /* panneau principal */
+  --panel-soft:#F7F5F0;    /* panneau secondaire */
+  --blue:#C3D9F5;          /* bleu pastel, accent de surface */
+  --blue-pale:#E4EDFA;     /* bleu très clair */
+  --navy:#17365C;          /* encre marine, texte d'accent */
+  --navy-deep:#0E2340;     /* panneau sombre ponctuel */
+
+  /* --- texte --- */
+  --ink:#141518;           /* texte principal */
+  --ink-soft:#5E6168;      /* texte secondaire */
+  --ink-faint:#8E9199;     /* légendes */
+  --on-navy:#EEF3FA;       /* texte sur marine */
+
+  /* --- traits --- */
+  --line:rgba(20,21,24,.14);
+  --line-soft:rgba(20,21,24,.07);
+
+  /* --- géométrie --- */
+  --radius:22px;
+  --radius-sm:14px;
+  --gap:14px;
+
+  /* --- typographie --- */
   --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
   --script:"Sacramento",cursive;
-  color-scheme:dark;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  color-scheme:light;
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;background:var(--ground);color:var(--cream);
-  font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
+
+/* halos décoratifs du fond */
 body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
   background:
-    radial-gradient(900px 600px at 15% -5%, rgba(196,218,245,.10), transparent 60%),
-    radial-gradient(700px 500px at 95% 20%, rgba(196,218,245,.06), transparent 65%),
-    repeating-linear-gradient(42deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px);
+    radial-gradient(820px 560px at 12% -8%, rgba(195,217,245,.55), transparent 62%),
+    radial-gradient(620px 460px at 97% 14%, rgba(255,255,255,.75), transparent 66%),
+    radial-gradient(520px 420px at 60% 102%, rgba(195,217,245,.34), transparent 68%);
 }
-.shell{position:relative;z-index:1;max-width:1240px;margin-inline:auto;
-  padding-left:max(14px,env(safe-area-inset-left,0px));
-  padding-right:max(14px,env(safe-area-inset-right,0px));
-  padding-block:14px 14px;display:grid;gap:14px}
-h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.035em;line-height:.92;text-wrap:balance;text-transform:uppercase}
+
+h1,h2,h3{
+  margin:0;
+  font-weight:900;
+  letter-spacing:-.035em;
+  line-height:.94;
+  text-wrap:balance;
+  text-transform:uppercase;
+}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;border-radius:6px}
+img{max-width:100%}
+
+.script{
+  font-family:var(--script);
+  font-weight:400;
+  text-transform:none;
+  letter-spacing:0;
+  line-height:1;
+}
+
+.kicker{
+  font-size:.64rem;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+:focus-visible{
+  outline:2px solid var(--navy);
+  outline-offset:3px;
+  border-radius:6px;
+}
