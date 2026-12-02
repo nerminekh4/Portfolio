@@ -4,442 +4,282 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nermine Khadhraoui</title>
-<meta name="description" content="Nermine Khadhraoui, Bachelor Data &amp; IA. Analyse, creation, orchestration, construction : quatre terrains pour un profil a la fois logique et creatif.">
+<meta name="description" content="Nermine Khadhraoui, 22 ans, data analyst en alternance et etudiante en Bachelor Data &amp; IA. Tableaux de bord, outils internes, automatisation et direction artistique.">
 <meta name="author" content="Nermine Khadhraoui">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nermine Khadhraoui">
-<meta property="og:description" content="Analyse, creation, orchestration, construction. Bachelor Data &amp; IA.">
+<meta property="og:description" content="22 ans, data analyst en alternance. J'aime creer, comprendre et me meler de tout.">
 <meta property="og:url" content="https://nerminekh4.github.io/Portfolio/">
 <meta property="og:image" content="https://nerminekh4.github.io/Portfolio/assets/img/nermine.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<nav class="nav" aria-label="Navigation principale">
-  <div class="pill">
-    <a href="#top">Haut</a>
-    <a href="#manifeste">Profil</a>
-    <a href="#terrains">Terrains</a>
-    <a href="#entreprise">Entreprise</a>
-    <a href="#projets">Projets</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#contact">Contact</a>
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">N</span>Nermine Khadhraoui</a>
+    <nav>
+      <a href="#parcours">Parcours</a>
+      <a href="#poste">Ce que je fais</a>
+      <a href="#projets">Projets</a>
+      <a href="#suite">La suite</a>
+    </nav>
+    <a class="btn" href="#contact">Me contacter</a>
   </div>
-</nav>
+</header>
 
 <main id="top">
 
-  <!-- ============== HERO : LE NOM DECOUPE DANS LE FLUX ============== -->
+  <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="top">
-      <div class="wrap">
-        <span class="label">Data &amp; IA — Paris</span>
-        <span class="label">Portfolio 2026</span>
-      </div>
-    </div>
-
     <div class="wrap">
-      <div class="cut">
-        <canvas id="flow" aria-hidden="true"></canvas>
-        <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet"
-             role="img" aria-label="Nermine Khadhraoui">
-          <defs>
-            <mask id="cutout">
-              <rect width="1000" height="300" fill="#fff"/>
-              <text x="500" y="162" text-anchor="middle"
-                    font-family="Archivo, Helvetica Neue, Arial, sans-serif"
-                    font-weight="900" font-size="211" letter-spacing="-8" fill="#000">NERMINE</text>
-              <text x="500" y="285" text-anchor="middle"
-                    font-family="Archivo, Helvetica Neue, Arial, sans-serif"
-                    font-weight="900" font-size="143" letter-spacing="-6" fill="#000">KHADHRAOUI</text>
-            </mask>
-          </defs>
-          <rect width="1000" height="300" fill="#FAF9F7" mask="url(#cutout)"/>
-          <g fill="none" stroke="#0E0E10" stroke-width="1.6" opacity=".85">
-            <text x="500" y="162" text-anchor="middle"
-                  font-family="Archivo, Helvetica Neue, Arial, sans-serif"
-                  font-weight="900" font-size="211" letter-spacing="-8">NERMINE</text>
-            <text x="500" y="285" text-anchor="middle"
-                  font-family="Archivo, Helvetica Neue, Arial, sans-serif"
-                  font-weight="900" font-size="143" letter-spacing="-6">KHADHRAOUI</text>
-          </g>
-        </svg>
+      <p class="tag">Bonjour, moi c'est Nermine</p>
+
+      <h1>
+        J'aime <span class="hot">créer</span>,<br>
+        comprendre
+        <span class="chip"><img src="assets/img/nermine-puce.jpg" alt="Portrait de Nermine Khadhraoui" width="900" height="720"></span>
+        <br>
+        et me mêler de tout.
+      </h1>
+
+      <div class="pills">
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Analyse de données</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Outils internes</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Automatisation &amp; IA</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Identité visuelle</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Développement web</span>
       </div>
 
-      <div class="hero-foot">
-        <p class="claim">
-          Je ne veux pas juste <span class="g1">coder</span>.<br>
-          Je veux <span class="g2">orchestrer</span>.
+      <div class="hero-note">
+        <p>
+          22 ans, troisième année de <strong>Bachelor Data &amp; IA</strong> à HETIC. <strong>Data analyst en alternance depuis deux ans chez MyBestPro</strong>, en mission directe auprès de BestCall — un centre de contacts qui travaille pour plusieurs entreprises.
         </p>
         <div>
-          <p class="lede">
-            Bachelor Data &amp; IA, alternante data analyst. <strong>J'aime toucher à tout</strong> : analyser un jeu de données, construire l'outil qui manque, dessiner l'identité d'une marque, puis la coder.
-          </p>
-          <div class="cta">
-            <a class="btn" href="#projets">Mes projets</a>
-            <a class="btn quiet" href="#contact">Me contacter</a>
+          <p style="margin-bottom:22px">Je travaille au contact direct de la fondatrice : les tableaux de bord, oui, mais aussi les outils qui manquaient, le logo, le site, et tout ce qui lui fait gagner du temps.</p>
+          <div class="hero-cta">
+            <a class="btn ink" href="#poste">Ce que je fais</a>
+            <a class="btn ghost" href="https://github.com/nerminekh4">GitHub ↗</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ============== BANDEAU ============== -->
-  <div class="strip" aria-hidden="true">
-    <div class="track">
-      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
-      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
-      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
-      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
-    </div>
-  </div>
-
-  <!-- ============== MANIFESTE ============== -->
-  <section class="band" id="manifeste">
-    <div class="wrap">
-      <div class="manifesto">
-        <div>
-          <span class="label">Profil</span>
-          <p class="big" style="margin-top:20px">Un chiffre juste mais illisible <em>ne sert personne.</em></p>
-        </div>
-        <div class="body">
-          <p>Je suis en troisième année de Bachelor Data &amp; IA à HETIC, en alternance comme data analyst dans un centre de contacts multilingue. Je récupère des exports bruts, je les nettoie, je les croise — puis j'en fais des tableaux de bord que des clients lisent en comité de pilotage.</p>
-          <p>Mon bachelor m'a surtout appris une chose sur moi : je ne veux pas m'arrêter au code. Ce qui m'intéresse, c'est le trajet complet — comprendre le besoin, structurer la donnée, dessiner l'interface, livrer, puis l'expliquer à quelqu'un qui n'est pas technique.</p>
-          <p>Je suis à la fois logique et créative, et j'ai cessé de considérer ça comme une contradiction. C'est même devenu ma façon de travailler : je touche à tout, et je fais tenir les morceaux ensemble.</p>
-        </div>
+      <div class="figs">
+        <div class="fig"><div class="n">2 ans</div><div class="l">d'alternance en data analyse</div></div>
+        <div class="fig"><div class="n">4</div><div class="l">outils internes construits</div></div>
+        <div class="fig"><div class="n">6</div><div class="l">projets publiés sur GitHub</div></div>
+        <div class="fig"><div class="n">3</div><div class="l">langues de travail</div></div>
       </div>
     </div>
   </section>
 
-  <!-- ============== QUATRE TERRAINS ============== -->
-  <section class="band-sm" id="terrains">
-    <div class="wrap">
-      <span class="label">Savoir-faire</span>
-      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Quatre terrains.</h2>
-
-      <div class="fields">
-
-        <article class="field f1">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="no">01 — Analyser</span>
-          <h3>La donnée, d'abord propre</h3>
-          <p>Exports bruts, fichiers incohérents, volumes d'appels : structurer, recouper, contrôler chaque chiffre avant qu'il parte chez un client.</p>
-          <div class="tools"><span>Python</span><span>pandas</span><span>SQL</span><span>Excel</span></div>
-        </article>
-
-        <article class="field f2">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="no">02 — Créer</span>
-          <h3>L'identité et l'interface</h3>
-          <p>Logo, palette, direction artistique, maquettes. J'ai créé celle de l'entreprise où je suis en alternance, puis décliné le site autour.</p>
-          <div class="tools"><span>Logo</span><span>Direction artistique</span><span>HTML/CSS</span></div>
-        </article>
-
-        <article class="field f3">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="no">03 — Orchestrer</span>
-          <h3>Faire tenir les morceaux</h3>
-          <p>Pipelines conteneurisés, outils internes, restitution. Chaque brique marche seule ; l'enjeu est de les faire tourner ensemble.</p>
-          <div class="tools"><span>Docker</span><span>Airflow</span><span>Elasticsearch</span><span>Grafana</span></div>
-        </article>
-
-        <article class="field f4">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="no">04 — Construire</span>
-          <h3>Des agents et des outils</h3>
-          <p>Des applications qui lisent une image ou tiennent une conversation, du prompt jusqu'au déploiement — et les algorithmes écrits à la main quand il faut les comprendre.</p>
-          <div class="tools"><span>FastAPI</span><span>Groq</span><span>Llama 4</span><span>POO</span></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== EN ENTREPRISE ============== -->
-  <section class="band-sm" id="entreprise">
-    <div class="wrap">
-      <span class="label">En entreprise — BestCall / MyBestPro, depuis déc. 2025</span>
-      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Quatre chantiers, du client à l'équipe.</h2>
-
-      <div class="work">
-
-        <article class="work-item">
-          <span class="no">01</span>
-          <div>
-            <p class="kind">Reporting client</p>
-            <h3>Tableaux de bord de pilotage</h3>
-          </div>
-          <p>Un dashboard HTML produit chaque mois pour le client : lectures par pays, sections dépliables, synthèse rédigée en tête et chaque chiffre sourcé. Il est lu en comité de pilotage, devant des gens qui ne sont pas techniques.</p>
-        </article>
-
-        <article class="work-item">
-          <span class="no">02</span>
-          <div>
-            <p class="kind">Qualité &amp; coaching</p>
-            <h3>Suivi des conseillères</h3>
-          </div>
-          <p>Analyse des appels à partir des exports, livrée en deux versions : un rapport de coaching pour les managers et un rapport destiné au client. Des constats sur lesquels on peut agir, pas des statistiques décoratives.</p>
-        </article>
-
-        <article class="work-item">
-          <span class="no">03</span>
-          <div>
-            <p class="kind">Outil interne</p>
-            <h3>Gestion des absences</h3>
-          </div>
-          <p>Une application pour déclarer et suivre les absences des équipes, à la place du fichier partagé : saisie, consolidation et vue d'ensemble pour les managers.</p>
-        </article>
-
-        <article class="work-item">
-          <span class="no">04</span>
-          <div>
-            <p class="kind">Contrôle de données</p>
-            <h3>Salaires &amp; facturation</h3>
-          </div>
-          <p>Suivi des éléments de paie des conseillères et de la facturation client : consolidation, contrôles de cohérence et préparation des états mensuels.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== PROJETS : LES DOSSIERS ============== -->
-  <section class="band-sm" id="projets">
-    <div class="wrap">
-      <span class="label">Projets académiques — github.com/nerminekh4</span>
-      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Six dossiers. Cliquez pour les ouvrir.</h2>
-
-      <div class="folders acad">
-<details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">Agentic Expense Agent</span>
-              <span class="meta">Agent IA · déployé</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Un salarié photographie un ticket de restaurant ou un billet de train. Un modèle de vision en extrait le fournisseur, la date, le montant, la TVA et le type de dépense, les propose dans un formulaire corrigeable, puis écrit la ligne directement dans le Google Sheet de la comptabilité.</p><p>Le projet m'a appris à faire tenir ensemble un modèle qui se trompe parfois et un processus comptable qui, lui, ne tolère pas l'erreur : d'où le formulaire de correction avant tout envoi.</p></div>
-            
-            
-            <div class="files"><span>FastAPI</span><span>Groq · Llama 4</span><span>HTMX</span><span>Google Sheets API</span><span>Render</span></div>
-            <a class="open-link" href="https://github.com/nerminekh4/agentic-expense-agent">Ouvrir le projet →</a>
-          </div>
-        </details>
-        <details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">Handcrafted Google Lens</span>
-              <span class="meta">Vision par ordinateur</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Une application pensée pour le mobile : on prend une photo, un modèle de vision décrit ce qu'il voit. Le prompt vit dans un fichier séparé, ce qui permet de changer complètement le rôle du modèle — botaniste, description pour personne malvoyante — sans toucher au code.</p></div>
-            
-            <div class="files"><span>FastAPI</span><span>Groq · Llama 4</span><span>HTMX</span><span>Railway</span></div>
-            <a class="open-link" href="https://github.com/nerminekh4/handcrafted-google-lens">Ouvrir le projet →</a>
-          </div>
-        </details>
-        <details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">AniData Lab</span>
-              <span class="meta">Ingénierie de données</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Un observatoire de bout en bout : nettoyage d'un jeu de données de plusieurs centaines de méga-octets, indexation dans Elasticsearch, visualisation sous Grafana et orchestration par Airflow, le tout conteneurisé sous Docker.</p><p>C'est le projet qui m'a fait comprendre ce qu'orchestrer veut dire : chaque brique marche seule, l'enjeu est de les faire tourner ensemble.</p></div>
-            
-            
-            <div class="files"><span>Docker</span><span>Airflow</span><span>Elasticsearch</span><span>Grafana</span><span>Pandas</span></div>
-            <a class="open-link" href="https://github.com/nerminekh4/anidata">Ouvrir le projet →</a>
-          </div>
-        </details>
-        <details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">Forge OptiPick</span>
-              <span class="meta">Optimisation · équipe de 4</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Organiser la préparation de commandes dans un entrepôt où cohabitent préparateurs humains, robots autonomes et chariots semi-autonomes : allocation des commandes, tournées de picking, contraintes de capacité et respect des délais, posés comme un problème d'optimisation sous contraintes.</p></div>
-            
-            <div class="files"><span>Python</span><span>OR-Tools</span><span>CSP</span><span>Travail d'équipe</span></div>
-            <span class="no-link">Dépôt non public</span>
-          </div>
-        </details>
-        <details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">KNN from scratch</span>
-              <span class="meta">Machine learning</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Un classifieur des k plus proches voisins écrit en Python pur — ni numpy, ni scikit-learn. Distances, vote majoritaire, matrice de confusion et recherche du meilleur k par grille, tout à la main, en programmation orientée objet.</p><p>L'exercice sert exactement à ça : ne plus appeler une bibliothèque sans savoir ce qu'elle fait.</p></div>
-            
-            
-            <div class="files"><span>Python vanilla</span><span>POO</span><span>Classification</span></div>
-            <a class="open-link" href="https://github.com/nerminekh4/tp_KNN_scratch">Ouvrir le projet →</a>
-          </div>
-        </details>
-        <details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">dia3-demo_agents</span>
-              <span class="meta">Agents conversationnels</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Un agent conversationnel bâti autour d'un LLM, avec reconnaissance vocale et lecture d'images. Je développe l'historique de conversation côté interface, en orienté objet, sur ma branche dédiée.</p></div>
-            
-            <div class="files"><span>Python</span><span>LLM</span><span>POO</span><span>Git</span></div>
-            <a class="open-link" href="https://github.com/nerminekh4/dia3-demo_agents">Ouvrir le projet →</a>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="band-sm" style="padding-top:0">
-    <div class="wrap">
-      <span class="label">Projets personnels</span>
-      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">De l'identité au site livré.</h2>
-
-      <div class="folders perso">
-<details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">O Pain Doré</span>
-              <span class="meta">Site vitrine · client</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Site web conçu et développé pour la boulangerie O Pain Doré : structure des pages, intégration et mise en ligne.</p></div>
-            
-            <div class="files"><span>HTML/CSS</span><span>JavaScript</span><span>Responsive</span></div>
-            <span class="no-link">Dépôt non public</span>
-          </div>
-        </details>
-        <details class="folder">
-          <summary>
-            <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777"/>
-            <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
-            <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
-          </svg>
-            <span>
-              <span class="name">BestCall — logo &amp; direction artistique</span>
-              <span class="meta">Identité visuelle</span>
-            </span>
-            <span class="arrow" aria-hidden="true">▾</span>
-          </summary>
-          <div class="inside">
-            <div class="text"><p>Création du logo et de la direction artistique de l'entreprise, puis refonte complète du site public : plusieurs versions maquettées avant la direction retenue, plus moderne et animée, en conservant l'identité et les contenus existants.</p><p>C'est le projet où les deux moitiés de mon profil se rejoignent le mieux : j'ai dessiné l'identité, puis je l'ai codée.</p></div>
-            
-            
-            <div class="files"><span>Logo</span><span>Direction artistique</span><span>HTML/CSS</span><span>WordPress</span></div>
-            <a class="open-link" href="https://bestcall.pt">Ouvrir le projet →</a>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== PARCOURS ============== -->
+  <!-- ================= PARCOURS RACONTÉ ================= -->
   <section class="band-sm" id="parcours">
     <div class="wrap">
-      <span class="label">Parcours</span>
-      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Formation &amp; expérience</h2>
+      <div class="sec-head">
+        <p class="tag hot">Parcours</p>
+        <h2>Un détour par l'architecture,<br>et c'est tant mieux.</h2>
+      </div>
 
-      <div class="path">
-        <div class="step">
-          <span class="when">Déc. 2025 → oct. 2027</span>
-          <span>
-            <span class="what">Data analyst — alternance</span>
-            <span class="where">BestCall / MyBestPro · centre de contacts multilingue</span>
-          </span>
-        </div>
-        <div class="step">
-          <span class="when">2026 → 2027</span>
-          <span>
-            <span class="what">Bachelor Data &amp; IA — 3<sup>e</sup> année</span>
-            <span class="where">HETIC · concepteur développeur de solutions digitales</span>
-          </span>
-        </div>
-        <div class="step">
-          <span class="when">Avant HETIC</span>
-          <span>
-            <span class="what">DEC Sciences de la nature</span>
-            <span class="where">École Canadienne de Tunis</span>
-          </span>
+      <div class="story">
+        <figure>
+          <img src="assets/img/nermine.jpg" alt="Portrait de Nermine Khadhraoui" width="1000" height="1250" loading="lazy">
+        </figure>
+
+        <div class="turns">
+          <div class="turn">
+            <span class="yr">Depuis toujours</span>
+            <div>
+              <h3>Les mains dans le concret</h3>
+              <p>Petite, je fabriquais. Ce goût du manuel ne m'a jamais quittée : j'ai besoin de construire les choses, pas seulement d'en parler.</p>
+            </div>
+          </div>
+
+          <div class="turn">
+            <span class="yr">Le bac</span>
+            <div>
+              <h3>Sciences de la nature</h3>
+              <p>Diplôme canadien (DEC) obtenu à l'École Canadienne de Tunis. Une formation scientifique exigeante, qui m'a donné la rigueur.</p>
+            </div>
+          </div>
+
+          <div class="turn">
+            <span class="yr">Un an</span>
+            <div>
+              <h3>Architecture, en Tunisie</h3>
+              <p>J'ai voulu être architecte, et je suis allée voir. Au bout d'un an, le constat était clair : ce n'était pas ça. Mais j'y ai gagné l'œil, le dessin, et le réflexe de penser un projet dans son ensemble.</p>
+            </div>
+          </div>
+
+          <div class="turn">
+            <span class="yr">Puis Paris</span>
+            <div>
+              <h3>Bachelor Data &amp; IA, HETIC</h3>
+              <p>J'ai déménagé pour reprendre à zéro dans la data. C'est là que les deux moitiés se sont rejointes : la rigueur scientifique et l'envie de créer.</p>
+            </div>
+          </div>
+
+          <div class="turn">
+            <span class="yr">Aujourd'hui</span>
+            <div>
+              <h3>Data analyst, et bien plus</h3>
+              <p>Au début de l'alternance, je ne faisais que de l'analyse et des tableaux de bord — et ça m'ennuyait. Depuis que je touche à tout, du logo à l'automatisation, je ne m'ennuie plus du tout.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============== CONTACT ============== -->
-  <section class="band contact" id="contact" style="padding-bottom:0">
+  <!-- ================= LE POSTE ================= -->
+  <section class="band on-ink" id="poste">
     <div class="wrap">
-      <span class="label">Contact</span>
+      <div class="sec-head">
+        <p class="tag">Chez BestCall — en alternance</p>
+        <h2>Ma mission, c'est la donnée.<br>Mon travail, c'est tout le reste aussi.</h2>
+        <p class="intro">BestCall est un centre de contacts qui travaille pour différentes entreprises. Je suis au contact direct de sa fondatrice, et je l'aide sur à peu près tout ce qui touche au chiffre, à l'outil et à l'image.</p>
+      </div>
+
+      <div class="jobs">
+
+        <article class="job">
+          <p class="k">01 — Ma mission</p>
+          <h3>Tableaux de bord mensuels</h3>
+          <p>Chaque mois, un dashboard qui mesure la progression des conseillères et les chiffres de l'entreprise. Il sert deux fois : en interne pour piloter, et devant les clients pour montrer où on en est.</p>
+          <div class="tools"><span>Python</span><span>HTML/CSS/JS</span><span>Dataviz</span></div>
+        </article>
+
+        <article class="job">
+          <p class="k">02 — Outil interne</p>
+          <h3>Coaching des conseillères</h3>
+          <p>Un outil pour suivre et accompagner les conseillères dans la durée, plutôt que de constater après coup. L'idée : rendre visible ce qui s'améliore.</p>
+          <div class="tools"><span>Python</span><span>Web</span><span>Analyse</span></div>
+        </article>
+
+        <article class="job">
+          <p class="k">03 — Outil interne</p>
+          <h3>Absences, retards &amp; salaires</h3>
+          <p>Une application où les conseillères déclarent leurs absences et leurs retards, et consultent leur salaire. Côté responsable : le calcul des primes, et les factures à transmettre à la comptable.</p>
+          <div class="tools"><span>Python</span><span>Web</span><span>Automatisation</span></div>
+        </article>
+
+        <article class="job">
+          <p class="k">04 — Automatisation</p>
+          <h3>L'IA contre les tâches ingrates</h3>
+          <p>Repérer les tâches répétitives qui mangent du temps pour rien, et les automatiser. Ce n'est pas de l'IA pour l'IA : c'est du temps rendu à quelqu'un.</p>
+          <div class="tools"><span>LLM</span><span>Agents</span><span>Python</span></div>
+        </article>
+
+        <article class="job">
+          <p class="k">05 — Identité</p>
+          <h3>Le logo, refait</h3>
+          <p>L'ancien ne rendait pas service à l'entreprise. Je l'ai redessiné, et décliné une direction artistique cohérente autour.</p>
+          <div class="tools"><span>Logo</span><span>Direction artistique</span></div>
+        </article>
+
+        <article class="job">
+          <p class="k">06 — Développement</p>
+          <h3>Le site, recodé</h3>
+          <p>Le site était sous WordPress. Je l'ai repris en le codant — plus rapide, plus propre, et enfin à l'image de l'entreprise.</p>
+          <div class="tools"><span>HTML/CSS</span><span>JavaScript</span><span>Intégration</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETS ================= -->
+  <section class="band-sm" id="projets">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="tag hot">Projets — github.com/nerminekh4</p>
+        <h2>Ce que je construis pour apprendre.</h2>
+        <p class="intro">Les projets du Bachelor, du plus appliqué au plus fondamental. Le code est public.</p>
+      </div>
+
+      <div class="works">
+
+        <article class="work">
+          <p class="k">Agent IA · déployé</p>
+          <h3>Agentic Expense Agent</h3>
+          <p>Un salarié photographie un ticket. Un modèle de vision en extrait le fournisseur, la date, le montant et la TVA, les propose dans un formulaire corrigeable, puis écrit la ligne dans le Google Sheet de la comptabilité.</p>
+          <div class="tools"><span>FastAPI</span><span>Groq · Llama 4</span><span>Sheets API</span></div>
+          <a class="go" href="https://github.com/nerminekh4/agentic-expense-agent">Voir le dépôt ↗</a>
+        </article>
+
+        <article class="work">
+          <p class="k">Vision par ordinateur</p>
+          <h3>Handcrafted Google Lens</h3>
+          <p>Une application pensée pour le mobile : on prend une photo, un modèle de vision décrit ce qu'il voit. Le prompt vit dans un fichier séparé, ce qui permet de changer le rôle du modèle sans toucher au code.</p>
+          <div class="tools"><span>FastAPI</span><span>HTMX</span><span>Railway</span></div>
+          <a class="go" href="https://github.com/nerminekh4/handcrafted-google-lens">Voir le dépôt ↗</a>
+        </article>
+
+        <article class="work">
+          <p class="k">Ingénierie de données</p>
+          <h3>AniData Lab</h3>
+          <p>Un pipeline de bout en bout : nettoyage de plusieurs centaines de méga-octets de données, indexation dans Elasticsearch, visualisation sous Grafana et orchestration par Airflow, le tout conteneurisé.</p>
+          <div class="tools"><span>Docker</span><span>Airflow</span><span>Elasticsearch</span><span>Grafana</span></div>
+          <a class="go" href="https://github.com/nerminekh4/anidata">Voir le dépôt ↗</a>
+        </article>
+
+        <article class="work">
+          <p class="k">Optimisation · équipe de 4</p>
+          <h3>Forge OptiPick</h3>
+          <p>Organiser la préparation de commandes dans un entrepôt où cohabitent humains, robots et chariots : allocation, tournées de picking et contraintes de capacité, posées comme un problème d'optimisation.</p>
+          <div class="tools"><span>Python</span><span>OR-Tools</span><span>CSP</span></div>
+          <span class="shut">Projet de groupe</span>
+        </article>
+
+        <article class="work">
+          <p class="k">Machine learning</p>
+          <h3>KNN from scratch</h3>
+          <p>Un classifieur des k plus proches voisins écrit en Python pur — ni numpy, ni scikit-learn. Distances, vote majoritaire, matrice de confusion et recherche du meilleur k, tout à la main.</p>
+          <div class="tools"><span>Python vanilla</span><span>POO</span></div>
+          <a class="go" href="https://github.com/nerminekh4/tp_KNN_scratch">Voir le dépôt ↗</a>
+        </article>
+
+        <article class="work">
+          <p class="k">Projet client</p>
+          <h3>O Pain Doré</h3>
+          <p>Site vitrine conçu et développé pour une boulangerie : structure des pages, intégration et mise en ligne.</p>
+          <div class="tools"><span>HTML/CSS</span><span>JavaScript</span><span>Responsive</span></div>
+          <span class="shut">Projet personnel</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LA SUITE ================= -->
+  <section class="band-sm" id="suite">
+    <div class="wrap">
+      <div class="next">
+        <div>
+          <p class="tag hot">La suite</p>
+          <p class="big" style="margin-top:16px">Je cherche un master qui me laisse <em>toucher à tout.</em></p>
+        </div>
+        <div class="body">
+          <p>Mon alternance m'a appris quelque chose de précis : ce que j'aime, ce n'est pas une compétence, c'est le fait de les relier.</p>
+          <p>Comprendre un besoin, structurer la donnée, construire l'outil, dessiner l'interface, puis l'expliquer à quelqu'un qui n'est pas technique — c'est ce trajet complet qui me tient. Les mois où je ne faisais que de l'analyse, je m'ennuyais.</p>
+          <p>Pour la suite, je vise un bac+5 reconnu, en alternance dans une entreprise d'envergure, sur un poste qui garde cette largeur plutôt qu'une seule spécialité. L'intitulé exact reste à écrire — et c'est volontaire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="band on-ink contact" id="contact">
+    <div class="wrap">
+      <p class="tag">Contact</p>
       <h2 style="margin-top:18px">Écrivez-moi, <em>on en parle.</em></h2>
 
       <div class="lines">
@@ -451,10 +291,10 @@
           </span>
         </div>
         <a class="line" href="https://github.com/nerminekh4">
-          <span class="k">GitHub</span><span class="v">github.com/nerminekh4 →</span>
+          <span class="k">GitHub</span><span class="v">github.com/nerminekh4 ↗</span>
         </a>
         <a class="line" href="https://www.linkedin.com/">
-          <span class="k">LinkedIn</span><span class="v">À compléter →</span>
+          <span class="k">LinkedIn</span><span class="v">À compléter ↗</span>
         </a>
         <div class="line">
           <span class="k">Localisation</span><span class="v">Paris, France</span>
@@ -462,8 +302,8 @@
       </div>
 
       <div class="foot">
-        <span>Nermine Khadhraoui</span>
-        <span>© 2026</span>
+        <span>Nermine Khadhraoui — 2026</span>
+        <span>Fait à la main</span>
       </div>
     </div>
   </section>

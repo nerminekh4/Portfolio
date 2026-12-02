@@ -1,41 +1,39 @@
 /* ------------------------------------------------------------------
    tokens.css — variables de design, reset et styles de base
 
-   Direction : un papier presque blanc, une typographie massive, et un
-   champ de particules vivant qui coule derriere le nom. Les quatre
-   couleurs vives ne sont pas decoratives : ce sont celles du flux, et
-   on les retrouve pour marquer les quatre terrains de travail.
+   Direction tiree des deux references : un papier chaud legerement
+   graine, une grotesque tres grasse en tres grand, un seul accent
+   orange, des pastilles contournees, de grands chiffres, et une
+   section noire pour casser le rythme.
 ------------------------------------------------------------------ */
 
 :root{
   /* --- papier --- */
-  --paper:#FAF9F7;
-  --paper-2:#F1EFEA;
-  --ink:#0E0E10;
-  --ink-2:#55555E;
-  --ink-3:#8C8C96;
-  --on-ink:#FAF9F7;
-  --on-ink-2:#9A9AA4;
+  --paper:#F4F1EA;
+  --paper-2:#EAE5DA;
+  --ink:#121212;
+  --ink-2:#6B6861;
+  --ink-3:#9A958C;
+  --on-ink:#F4F1EA;
+  --on-ink-2:#9C988F;
 
-  /* --- les quatre couleurs du flux --- */
-  --c1:#4338CA;   /* indigo  — analyse */
-  --c2:#DB2777;   /* magenta — creation */
-  --c3:#F59E0B;   /* ambre   — orchestration */
-  --c4:#0D9488;   /* teal    — construction */
+  /* --- un seul accent --- */
+  --hot:#F2552C;
+  --hot-deep:#D13F19;
+  --hot-pale:#FADFD5;
 
   /* --- traits --- */
-  --line:rgba(14,14,16,.14);
-  --line-soft:rgba(14,14,16,.07);
+  --line:rgba(18,18,18,.18);
+  --line-soft:rgba(18,18,18,.09);
+  --line-on-ink:rgba(244,241,234,.2);
 
   /* --- rythme --- */
-  --gutter:clamp(18px,4vw,64px);
-  --band:clamp(68px,9vw,150px);
-  --maxw:1320px;
+  --gutter:clamp(18px,4vw,60px);
+  --band:clamp(66px,8.5vw,140px);
+  --maxw:1280px;
 
-  /* --- typographie --- */
-  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --text:"Figtree","Helvetica Neue",Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  /* --- typographie : une seule famille, le contraste vient du poids --- */
+  --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
 
   color-scheme:light;
 }
@@ -49,20 +47,19 @@ body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
-  font-family:var(--text);
+  font-family:var(--sans);
   font-size:17px;
-  line-height:1.55;
+  font-weight:400;
+  line-height:1.5;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
 
 h1,h2,h3,h4{
   margin:0;
-  font-family:var(--display);
-  font-weight:800;
-  letter-spacing:-.04em;
-  line-height:.94;
-  text-transform:uppercase;
+  font-weight:900;
+  letter-spacing:-.045em;
+  line-height:.96;
   text-wrap:balance;
 }
 p{margin:0}
@@ -70,24 +67,37 @@ a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 button{font-family:inherit}
 
-/* --- etiquette mono --- */
-.label{
-  font-family:var(--mono);
-  font-size:.66rem;
-  letter-spacing:.2em;
+/* --- la petite etiquette en capitales espacees --- */
+.tag{
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.17em;
   text-transform:uppercase;
-  color:var(--ink-3);
+  color:var(--ink-2);
 }
+.tag.hot{color:var(--hot)}
+.on-ink .tag{color:var(--on-ink-2)}
+
+/* --- la pastille contournee --- */
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--ink);
+  border-radius:999px;
+  padding:7px 16px;
+  font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--hot);flex:none}
 
 .dim{color:var(--ink-2)}
 
-/* --- grain : casse le plat du papier numerique --- */
+/* --- le grain : ce qui empeche le papier de sonner numerique --- */
 body::after{
   content:"";
-  position:fixed;inset:0;z-index:60;pointer-events:none;
-  opacity:.034;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  opacity:.042;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
-::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+::selection{background:var(--hot);color:#fff}
