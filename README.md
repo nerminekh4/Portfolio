@@ -86,6 +86,5 @@ Puis ouvrir http://localhost:8000
 ## À compléter
 
 - [ ] Activer GitHub Pages (voir plus haut)
-- [ ] Remplacer le lien LinkedIn dans le pied de page
 - [ ] Vérifier que les dépôts liés sont bien publics
 - [ ] Ajouter une section « Ce que je cherche » au moment de la recherche d'alternance
