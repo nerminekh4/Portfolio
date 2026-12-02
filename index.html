@@ -4,236 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nermine Khadhraoui</title>
-<meta name="description" content="Nermine Khadhraoui, Bachelor Data &amp; IA. Un profil a la fois logique et creatif : analyse de donnees, developpement, design et conduite de projet.">
+<meta name="description" content="Nermine Khadhraoui, Bachelor Data &amp; IA. Analyse, creation, orchestration, construction : quatre terrains pour un profil a la fois logique et creatif.">
 <meta name="author" content="Nermine Khadhraoui">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nermine Khadhraoui — logique &amp; creative">
-<meta property="og:description" content="Bachelor Data &amp; IA. Analyse de donnees, developpement, design et conduite de projet.">
+<meta property="og:title" content="Nermine Khadhraoui">
+<meta property="og:description" content="Analyse, creation, orchestration, construction. Bachelor Data &amp; IA.">
 <meta property="og:url" content="https://nerminekh4.github.io/Portfolio/">
 <meta property="og:image" content="https://nerminekh4.github.io/Portfolio/assets/img/nermine.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<div class="bar">
-  <div class="wrap">
-    <div class="inner">
-      <a class="me" href="#top">Nermine Khadhraoui<span>.</span></a>
-      <nav>
-        <a href="#apropos">À propos</a>
-        <a href="#savoir">Savoir-faire</a>
-        <a href="#entreprise">En entreprise</a>
-        <a href="#projets">Projets</a>
-        <a href="#parcours">Parcours</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="pill">
+    <a href="#top">Haut</a>
+    <a href="#manifeste">Profil</a>
+    <a href="#terrains">Terrains</a>
+    <a href="#entreprise">Entreprise</a>
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
   </div>
-</div>
+</nav>
 
-<main class="wrap stack" id="top">
+<main id="top">
 
-  <!-- ============== HERO ============== -->
-  <section class="panel">
-    <div class="hero">
-      <div>
-        <div class="duo">
-          <span class="is-l"><b></b>Logique</span>
-          <span class="is-c"><b></b>Créative</span>
-        </div>
-        <h1>Je ne veux pas<br>juste <span class="l">coder</span>.<br>Je veux <span class="c">orchestrer</span>.</h1>
-        <p class="lede">
-          Bachelor Data &amp; IA, alternante data analyst. <strong>J'aime toucher à tout</strong> : analyser un jeu de données, construire l'outil qui manque, dessiner l'identité d'une marque, puis la coder. Ce qui me tient, c'est de faire tenir les morceaux ensemble.
+  <!-- ============== HERO : LE NOM DECOUPE DANS LE FLUX ============== -->
+  <section class="hero">
+    <div class="top">
+      <div class="wrap">
+        <span class="label">Data &amp; IA — Paris</span>
+        <span class="label">Portfolio 2026</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="cut">
+        <canvas id="flow" aria-hidden="true"></canvas>
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Nermine Khadhraoui">
+          <defs>
+            <mask id="cutout">
+              <rect width="1000" height="300" fill="#fff"/>
+              <text x="500" y="162" text-anchor="middle"
+                    font-family="Archivo, Helvetica Neue, Arial, sans-serif"
+                    font-weight="900" font-size="211" letter-spacing="-8" fill="#000">NERMINE</text>
+              <text x="500" y="285" text-anchor="middle"
+                    font-family="Archivo, Helvetica Neue, Arial, sans-serif"
+                    font-weight="900" font-size="143" letter-spacing="-6" fill="#000">KHADHRAOUI</text>
+            </mask>
+          </defs>
+          <rect width="1000" height="300" fill="#FAF9F7" mask="url(#cutout)"/>
+          <g fill="none" stroke="#0E0E10" stroke-width="1.6" opacity=".85">
+            <text x="500" y="162" text-anchor="middle"
+                  font-family="Archivo, Helvetica Neue, Arial, sans-serif"
+                  font-weight="900" font-size="211" letter-spacing="-8">NERMINE</text>
+            <text x="500" y="285" text-anchor="middle"
+                  font-family="Archivo, Helvetica Neue, Arial, sans-serif"
+                  font-weight="900" font-size="143" letter-spacing="-6">KHADHRAOUI</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-foot">
+        <p class="claim">
+          Je ne veux pas juste <span class="g1">coder</span>.<br>
+          Je veux <span class="g2">orchestrer</span>.
         </p>
-        <div class="cta">
-          <a class="btn" href="#projets">Ouvrir mes projets</a>
-          <a class="btn quiet" href="#contact">Me contacter</a>
+        <div>
+          <p class="lede">
+            Bachelor Data &amp; IA, alternante data analyst. <strong>J'aime toucher à tout</strong> : analyser un jeu de données, construire l'outil qui manque, dessiner l'identité d'une marque, puis la coder.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#projets">Mes projets</a>
+            <a class="btn quiet" href="#contact">Me contacter</a>
+          </div>
         </div>
       </div>
-      <figure>
-        <img src="assets/img/nermine.jpg" alt="Portrait de Nermine Khadhraoui" width="1200" height="1500">
-      </figure>
     </div>
   </section>
 
-  <!-- ============== À PROPOS ============== -->
-  <div class="row a" id="apropos">
-
-    <section class="panel">
-      <div class="sec-top">
-        <span class="label">À propos</span>
-      </div>
-      <p class="quote">Un chiffre juste mais illisible <em>ne sert personne.</em></p>
-      <div class="about-body">
-        <p>Je suis en troisième année de Bachelor Data &amp; IA à HETIC, en alternance comme data analyst dans un centre de contacts multilingue. Je récupère des exports bruts, je les nettoie, je les croise — puis j'en fais des tableaux de bord que des clients lisent en comité de pilotage.</p>
-        <p>Mais mon bachelor m'a surtout appris une chose sur moi : je ne veux pas m'arrêter au code. Ce qui m'intéresse, c'est le trajet complet — comprendre le besoin, structurer la donnée, dessiner l'interface, livrer, et expliquer. Je suis à la fois logique et créative, et j'ai cessé de considérer ça comme une contradiction.</p>
-        <p>Concrètement : j'analyse, je développe, je dessine des identités visuelles, et je construis les outils internes qui manquaient. Quatre casquettes pour un même réflexe — que ça marche, et que ça se comprenne.</p>
-      </div>
-    </section>
-
-    <section class="panel soft">
-      <span class="label">En bref</span>
-      <div class="counts">
-        <div class="count"><div class="n" data-count="2" data-suffix=" ans">2 ans</div><div class="l">en alternance</div></div>
-        <div class="count"><div class="n" data-count="4">4</div><div class="l">chantiers en entreprise</div></div>
-        <div class="count"><div class="n" data-count="8">8</div><div class="l">projets livrés</div></div>
-        <div class="count"><div class="n" data-count="3">3</div><div class="l">langues de travail</div></div>
-      </div>
-      <div style="margin-top:26px">
-        <span class="label">Formation &amp; terrain</span>
-        <p style="font-size:.9rem;color:var(--ink-2);margin-top:12px">
-          HETIC · BestCall / MyBestPro · École Canadienne de Tunis
-        </p>
-        <p style="font-size:.9rem;color:var(--ink-2);margin-top:10px">
-          Français, anglais, arabe. Basée à Paris.
-        </p>
-      </div>
-    </section>
-
+  <!-- ============== BANDEAU ============== -->
+  <div class="strip" aria-hidden="true">
+    <div class="track">
+      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
+      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
+      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
+      <span><i class="d1">Analyser</i> — <i class="d2">Créer</i> — <i class="d3">Orchestrer</i> — <i class="d4">Construire</i> — </span>
+    </div>
   </div>
 
-  <!-- ============== SAVOIR-FAIRE ============== -->
-  <section class="panel" id="savoir">
-    <div class="sec-top">
-      <span class="label">Savoir-faire</span>
+  <!-- ============== MANIFESTE ============== -->
+  <section class="band" id="manifeste">
+    <div class="wrap">
+      <div class="manifesto">
+        <div>
+          <span class="label">Profil</span>
+          <p class="big" style="margin-top:20px">Un chiffre juste mais illisible <em>ne sert personne.</em></p>
+        </div>
+        <div class="body">
+          <p>Je suis en troisième année de Bachelor Data &amp; IA à HETIC, en alternance comme data analyst dans un centre de contacts multilingue. Je récupère des exports bruts, je les nettoie, je les croise — puis j'en fais des tableaux de bord que des clients lisent en comité de pilotage.</p>
+          <p>Mon bachelor m'a surtout appris une chose sur moi : je ne veux pas m'arrêter au code. Ce qui m'intéresse, c'est le trajet complet — comprendre le besoin, structurer la donnée, dessiner l'interface, livrer, puis l'expliquer à quelqu'un qui n'est pas technique.</p>
+          <p>Je suis à la fois logique et créative, et j'ai cessé de considérer ça comme une contradiction. C'est même devenu ma façon de travailler : je touche à tout, et je fais tenir les morceaux ensemble.</p>
+        </div>
+      </div>
     </div>
-    <h2 class="sec-title">Deux versants, un seul métier.</h2>
-    <p class="sec-intro">D'un côté l'analyse et le code, de l'autre le dessin et l'interface. Chaque ligne correspond à quelque chose que j'ai livré, pas à une case cochée.</p>
+  </section>
 
-    <div class="craft">
+  <!-- ============== QUATRE TERRAINS ============== -->
+  <section class="band-sm" id="terrains">
+    <div class="wrap">
+      <span class="label">Savoir-faire</span>
+      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Quatre terrains.</h2>
 
-      <div class="col-l">
-        <h3><span class="tick" aria-hidden="true"></span>Logique</h3>
+      <div class="fields">
 
-        <div class="item">
-          <h4>Nettoyage &amp; analyse</h4>
+        <article class="field f1">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="no">01 — Analyser</span>
+          <h3>La donnée, d'abord propre</h3>
           <p>Exports bruts, fichiers incohérents, volumes d'appels : structurer, recouper, contrôler chaque chiffre avant qu'il parte chez un client.</p>
-          <div class="chips"><span>Python</span><span>pandas</span><span>SQL</span><span>Excel</span></div>
-        </div>
+          <div class="tools"><span>Python</span><span>pandas</span><span>SQL</span><span>Excel</span></div>
+        </article>
 
-        <div class="item">
-          <h4>Tableaux de bord</h4>
-          <p>Des dashboards qui se lisent en trente secondes : la synthèse rédigée d'abord, le détail en second rideau, chaque donnée sourcée.</p>
-          <div class="chips"><span>Dataviz</span><span>HTML/CSS/JS</span><span>Reporting</span></div>
-        </div>
+        <article class="field f2">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="no">02 — Créer</span>
+          <h3>L'identité et l'interface</h3>
+          <p>Logo, palette, direction artistique, maquettes. J'ai créé celle de l'entreprise où je suis en alternance, puis décliné le site autour.</p>
+          <div class="tools"><span>Logo</span><span>Direction artistique</span><span>HTML/CSS</span></div>
+        </article>
 
-        <div class="item">
-          <h4>Agents IA &amp; modèles de vision</h4>
-          <p>Des applications qui lisent une image ou tiennent une conversation, du prompt jusqu'au déploiement.</p>
-          <div class="chips"><span>FastAPI</span><span>Groq</span><span>Llama 4</span><span>LLM</span></div>
-        </div>
+        <article class="field f3">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="no">03 — Orchestrer</span>
+          <h3>Faire tenir les morceaux</h3>
+          <p>Pipelines conteneurisés, outils internes, restitution. Chaque brique marche seule ; l'enjeu est de les faire tourner ensemble.</p>
+          <div class="tools"><span>Docker</span><span>Airflow</span><span>Elasticsearch</span><span>Grafana</span></div>
+        </article>
 
-        <div class="item">
-          <h4>Pipelines &amp; machine learning</h4>
-          <p>Ingestion, indexation et orchestration conteneurisées — et les algorithmes écrits à la main quand il faut vraiment les comprendre.</p>
-          <div class="chips"><span>Docker</span><span>Airflow</span><span>Elasticsearch</span><span>Grafana</span></div>
-        </div>
+        <article class="field f4">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="no">04 — Construire</span>
+          <h3>Des agents et des outils</h3>
+          <p>Des applications qui lisent une image ou tiennent une conversation, du prompt jusqu'au déploiement — et les algorithmes écrits à la main quand il faut les comprendre.</p>
+          <div class="tools"><span>FastAPI</span><span>Groq</span><span>Llama 4</span><span>POO</span></div>
+        </article>
+
       </div>
-
-      <div class="col-c">
-        <h3><span class="tick" aria-hidden="true"></span>Créative</h3>
-
-        <div class="item">
-          <h4>Identité visuelle</h4>
-          <p>Logo, palette, direction artistique. J'ai créé celle de l'entreprise où je suis en alternance, puis décliné le site autour.</p>
-          <div class="chips"><span>Logo</span><span>Direction artistique</span><span>Maquettage</span></div>
-        </div>
-
-        <div class="item">
-          <h4>Sites &amp; interfaces</h4>
-          <p>De la maquette à la mise en ligne : sites vitrines, refontes, intégration soignée et responsive.</p>
-          <div class="chips"><span>HTML/CSS</span><span>JavaScript</span><span>WordPress</span></div>
-        </div>
-
-        <div class="item">
-          <h4>Outils internes</h4>
-          <p>Quand un fichier partagé ne suffit plus, je construis l'application qui le remplace : saisie, consolidation, vue d'ensemble.</p>
-          <div class="chips"><span>Web</span><span>Python</span><span>Automatisation</span></div>
-        </div>
-
-        <div class="item">
-          <h4>Restitution &amp; conduite</h4>
-          <p>Rapports de coaching, notes de préparation, synthèses client. Faire comprendre un résultat à quelqu'un qui n'est pas technique.</p>
-          <div class="chips"><span>Synthèse</span><span>Rédaction</span><span>Présentation</span></div>
-        </div>
-      </div>
-
     </div>
   </section>
 
   <!-- ============== EN ENTREPRISE ============== -->
-  <section class="panel soft" id="entreprise">
-    <div class="sec-top">
-      <span class="label">En entreprise</span>
-      <span class="label" style="letter-spacing:.09em">BestCall · MyBestPro — depuis déc. 2025</span>
-    </div>
-    <h2 class="sec-title">Quatre chantiers, du client à l'équipe.</h2>
-    <p class="sec-intro">Data analyst dans un centre de contacts multilingue. Ce que je produis part soit chez le client, soit dans les mains des managers.</p>
+  <section class="band-sm" id="entreprise">
+    <div class="wrap">
+      <span class="label">En entreprise — BestCall / MyBestPro, depuis déc. 2025</span>
+      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Quatre chantiers, du client à l'équipe.</h2>
 
-    <div class="work">
+      <div class="work">
 
-      <article class="work-item">
-        <span class="no">01</span>
-        <div>
-          <p class="kind">Reporting client</p>
-          <h4>Tableaux de bord de pilotage</h4>
-        </div>
-        <p>Un dashboard HTML produit chaque mois pour le client : lectures par pays, sections dépliables, synthèse rédigée en tête et chaque chiffre sourcé. Il est lu en comité de pilotage, devant des gens qui ne sont pas techniques.</p>
-      </article>
+        <article class="work-item">
+          <span class="no">01</span>
+          <div>
+            <p class="kind">Reporting client</p>
+            <h3>Tableaux de bord de pilotage</h3>
+          </div>
+          <p>Un dashboard HTML produit chaque mois pour le client : lectures par pays, sections dépliables, synthèse rédigée en tête et chaque chiffre sourcé. Il est lu en comité de pilotage, devant des gens qui ne sont pas techniques.</p>
+        </article>
 
-      <article class="work-item">
-        <span class="no">02</span>
-        <div>
-          <p class="kind">Qualité &amp; coaching</p>
-          <h4>Suivi des conseillères</h4>
-        </div>
-        <p>Analyse des appels à partir des exports, livrée en deux versions : un rapport de coaching pour les managers et un rapport destiné au client. Des constats sur lesquels on peut agir, pas des statistiques décoratives.</p>
-      </article>
+        <article class="work-item">
+          <span class="no">02</span>
+          <div>
+            <p class="kind">Qualité &amp; coaching</p>
+            <h3>Suivi des conseillères</h3>
+          </div>
+          <p>Analyse des appels à partir des exports, livrée en deux versions : un rapport de coaching pour les managers et un rapport destiné au client. Des constats sur lesquels on peut agir, pas des statistiques décoratives.</p>
+        </article>
 
-      <article class="work-item">
-        <span class="no">03</span>
-        <div>
-          <p class="kind">Outil interne</p>
-          <h4>Gestion des absences</h4>
-        </div>
-        <p>Une application pour déclarer et suivre les absences des équipes, à la place du fichier partagé : saisie, consolidation et vue d'ensemble pour les managers.</p>
-      </article>
+        <article class="work-item">
+          <span class="no">03</span>
+          <div>
+            <p class="kind">Outil interne</p>
+            <h3>Gestion des absences</h3>
+          </div>
+          <p>Une application pour déclarer et suivre les absences des équipes, à la place du fichier partagé : saisie, consolidation et vue d'ensemble pour les managers.</p>
+        </article>
 
-      <article class="work-item">
-        <span class="no">04</span>
-        <div>
-          <p class="kind">Contrôle de données</p>
-          <h4>Salaires &amp; facturation</h4>
-        </div>
-        <p>Suivi des éléments de paie des conseillères et de la facturation client : consolidation, contrôles de cohérence et préparation des états mensuels.</p>
-      </article>
+        <article class="work-item">
+          <span class="no">04</span>
+          <div>
+            <p class="kind">Contrôle de données</p>
+            <h3>Salaires &amp; facturation</h3>
+          </div>
+          <p>Suivi des éléments de paie des conseillères et de la facturation client : consolidation, contrôles de cohérence et préparation des états mensuels.</p>
+        </article>
 
+      </div>
     </div>
   </section>
 
   <!-- ============== PROJETS : LES DOSSIERS ============== -->
-  <section class="panel" id="projets">
-    <div class="sec-top">
-      <span class="label logic">Projets académiques</span>
-      <span class="label" style="letter-spacing:.08em">github.com/nerminekh4</span>
-    </div>
-    <h2 class="sec-title">Six dossiers. Cliquez pour les ouvrir.</h2>
-    <p class="sec-intro">Les projets du Bachelor, du plus appliqué au plus fondamental. Chaque dossier contient ce que fait le projet, ce qu'il m'a appris, et les outils utilisés.</p>
+  <section class="band-sm" id="projets">
+    <div class="wrap">
+      <span class="label">Projets académiques — github.com/nerminekh4</span>
+      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Six dossiers. Cliquez pour les ouvrir.</h2>
 
-    <div class="folders">
-        <details class="folder">
+      <div class="folders acad">
+<details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -254,8 +243,8 @@
         <details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -275,8 +264,8 @@
         <details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -297,8 +286,8 @@
         <details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -318,8 +307,8 @@
         <details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -340,8 +329,8 @@
         <details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2F6BF5"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#4338CA"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -358,21 +347,21 @@
             <a class="open-link" href="https://github.com/nerminekh4/dia3-demo_agents">Ouvrir le projet →</a>
           </div>
         </details>
+      </div>
     </div>
   </section>
 
-  <section class="panel" style="padding-top:clamp(20px,2.6vw,34px)">
-    <div class="sec-top">
-      <span class="label create">Projets personnels</span>
-    </div>
-    <h2 class="sec-title">Menés de bout en bout, de l'identité au site livré.</h2>
+  <section class="band-sm" style="padding-top:0">
+    <div class="wrap">
+      <span class="label">Projets personnels</span>
+      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">De l'identité au site livré.</h2>
 
-    <div class="folders create">
-        <details class="folder">
+      <div class="folders perso">
+<details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#F2663C" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#F2663C"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -392,8 +381,8 @@
         <details class="folder">
           <summary>
             <svg class="ico" viewBox="0 0 48 38" aria-hidden="true">
-            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#F2663C" opacity=".3"/>
-            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#F2663C"/>
+            <path d="M2 8a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777" opacity=".3"/>
+            <path d="M2 14a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#DB2777"/>
             <rect x="16" y="20" width="16" height="2.2" rx="1.1" fill="#fff" opacity=".55"/>
             <rect x="16" y="26" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".35"/>
           </svg>
@@ -411,68 +400,71 @@
             <a class="open-link" href="https://bestcall.pt">Ouvrir le projet →</a>
           </div>
         </details>
+      </div>
     </div>
   </section>
 
   <!-- ============== PARCOURS ============== -->
-  <section class="panel soft" id="parcours">
-    <div class="sec-top">
+  <section class="band-sm" id="parcours">
+    <div class="wrap">
       <span class="label">Parcours</span>
-    </div>
-    <h2 class="sec-title">Formation &amp; expérience</h2>
+      <h2 style="font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:18px;text-transform:none">Formation &amp; expérience</h2>
 
-    <div class="path">
-      <div class="step">
-        <span class="when">Déc. 2025 → oct. 2027</span>
-        <span>
-          <span class="what">Data analyst — alternance</span>
-          <span class="where">BestCall / MyBestPro · centre de contacts multilingue</span>
-        </span>
-      </div>
-      <div class="step">
-        <span class="when">2026 → 2027</span>
-        <span>
-          <span class="what">Bachelor Data &amp; IA — 3<sup>e</sup> année</span>
-          <span class="where">HETIC · concepteur développeur de solutions digitales</span>
-        </span>
-      </div>
-      <div class="step">
-        <span class="when">Avant HETIC</span>
-        <span>
-          <span class="what">DEC Sciences de la nature</span>
-          <span class="where">École Canadienne de Tunis</span>
-        </span>
+      <div class="path">
+        <div class="step">
+          <span class="when">Déc. 2025 → oct. 2027</span>
+          <span>
+            <span class="what">Data analyst — alternance</span>
+            <span class="where">BestCall / MyBestPro · centre de contacts multilingue</span>
+          </span>
+        </div>
+        <div class="step">
+          <span class="when">2026 → 2027</span>
+          <span>
+            <span class="what">Bachelor Data &amp; IA — 3<sup>e</sup> année</span>
+            <span class="where">HETIC · concepteur développeur de solutions digitales</span>
+          </span>
+        </div>
+        <div class="step">
+          <span class="when">Avant HETIC</span>
+          <span>
+            <span class="what">DEC Sciences de la nature</span>
+            <span class="where">École Canadienne de Tunis</span>
+          </span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============== CONTACT ============== -->
-  <section class="panel dark contact" id="contact">
-    <span class="label">Contact</span>
-    <h2 style="margin-top:16px">Écrivez-moi, <em>on en parle.</em></h2>
+  <section class="band contact" id="contact" style="padding-bottom:0">
+    <div class="wrap">
+      <span class="label">Contact</span>
+      <h2 style="margin-top:18px">Écrivez-moi, <em>on en parle.</em></h2>
 
-    <div class="lines">
-      <div class="line">
-        <span class="k">Email</span>
-        <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-          <span class="v" id="mail">nerminekhadhraoui4@gmail.com</span>
-          <button class="copy" id="copy" type="button">Copier</button>
-        </span>
+      <div class="lines">
+        <div class="line">
+          <span class="k">Email</span>
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <span class="v" id="mail">nerminekhadhraoui4@gmail.com</span>
+            <button class="copy" id="copy" type="button">Copier</button>
+          </span>
+        </div>
+        <a class="line" href="https://github.com/nerminekh4">
+          <span class="k">GitHub</span><span class="v">github.com/nerminekh4 →</span>
+        </a>
+        <a class="line" href="https://www.linkedin.com/">
+          <span class="k">LinkedIn</span><span class="v">À compléter →</span>
+        </a>
+        <div class="line">
+          <span class="k">Localisation</span><span class="v">Paris, France</span>
+        </div>
       </div>
-      <a class="line" href="https://github.com/nerminekh4">
-        <span class="k">GitHub</span><span class="v">github.com/nerminekh4 →</span>
-      </a>
-      <a class="line" href="https://www.linkedin.com/">
-        <span class="k">LinkedIn</span><span class="v">À compléter →</span>
-      </a>
-      <div class="line">
-        <span class="k">Localisation</span><span class="v">Paris, France</span>
-      </div>
-    </div>
 
-    <div class="foot">
-      <span>Nermine Khadhraoui</span>
-      <span>© 2026</span>
+      <div class="foot">
+        <span>Nermine Khadhraoui</span>
+        <span>© 2026</span>
+      </div>
     </div>
   </section>
 

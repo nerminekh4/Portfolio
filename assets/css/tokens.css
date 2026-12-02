@@ -1,51 +1,40 @@
 /* ------------------------------------------------------------------
    tokens.css — variables de design, reset et styles de base
 
-   Direction : un bureau clair, net et moderne. Deux accents qui
-   portent le propos plutot que de decorer : le bleu pour le versant
-   logique (data, code, analyse), le corail pour le versant creatif
-   (design, identite, interface). Tout ce qui est bleu releve de la
-   rigueur, tout ce qui est corail releve de la creation.
+   Direction : un papier presque blanc, une typographie massive, et un
+   champ de particules vivant qui coule derriere le nom. Les quatre
+   couleurs vives ne sont pas decoratives : ce sont celles du flux, et
+   on les retrouve pour marquer les quatre terrains de travail.
 ------------------------------------------------------------------ */
 
 :root{
-  /* --- surfaces --- */
-  --desk:#E9E9EE;          /* le bureau : fond general */
-  --panel:#FFFFFF;         /* feuille posee sur le bureau */
-  --panel-2:#F4F4F7;       /* feuille secondaire */
-  --ink-panel:#16161B;     /* panneau sombre ponctuel */
+  /* --- papier --- */
+  --paper:#FAF9F7;
+  --paper-2:#F1EFEA;
+  --ink:#0E0E10;
+  --ink-2:#55555E;
+  --ink-3:#8C8C96;
+  --on-ink:#FAF9F7;
+  --on-ink-2:#9A9AA4;
 
-  /* --- texte --- */
-  --ink:#16161B;
-  --ink-2:#5C5E68;
-  --ink-3:#8E909B;
-  --on-dark:#F2F2F5;
-  --on-dark-2:#9A9CA8;
-
-  /* --- les deux versants --- */
-  --logic:#2F6BF5;         /* data, code, analyse */
-  --logic-soft:#DDE7FD;
-  --logic-deep:#1E4FC4;
-  --create:#F2663C;        /* design, identite, interface */
-  --create-soft:#FDE2D9;
-  --create-deep:#D14A25;
+  /* --- les quatre couleurs du flux --- */
+  --c1:#4338CA;   /* indigo  — analyse */
+  --c2:#DB2777;   /* magenta — creation */
+  --c3:#F59E0B;   /* ambre   — orchestration */
+  --c4:#0D9488;   /* teal    — construction */
 
   /* --- traits --- */
-  --line:rgba(22,22,27,.13);
-  --line-soft:rgba(22,22,27,.07);
-  --shadow:0 1px 2px rgba(22,22,27,.05), 0 14px 34px -22px rgba(22,22,27,.42);
-  --shadow-lift:0 2px 4px rgba(22,22,27,.06), 0 26px 50px -24px rgba(22,22,27,.5);
+  --line:rgba(14,14,16,.14);
+  --line-soft:rgba(14,14,16,.07);
 
   /* --- rythme --- */
-  --gutter:clamp(18px,3.4vw,44px);
-  --band:clamp(52px,6.5vw,96px);
-  --maxw:1240px;
-  --radius:18px;
-  --radius-sm:12px;
+  --gutter:clamp(18px,4vw,64px);
+  --band:clamp(68px,9vw,150px);
+  --maxw:1320px;
 
   /* --- typographie --- */
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --text:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --text:"Figtree","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 
   color-scheme:light;
@@ -58,11 +47,11 @@ html{scroll-behavior:smooth}
 
 body{
   margin:0;
-  background:var(--desk);
+  background:var(--paper);
   color:var(--ink);
   font-family:var(--text);
-  font-size:16.5px;
-  line-height:1.58;
+  font-size:17px;
+  line-height:1.55;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
@@ -70,9 +59,10 @@ body{
 h1,h2,h3,h4{
   margin:0;
   font-family:var(--display);
-  font-weight:700;
-  letter-spacing:-.028em;
-  line-height:1.04;
+  font-weight:800;
+  letter-spacing:-.04em;
+  line-height:.94;
+  text-transform:uppercase;
   text-wrap:balance;
 }
 p{margin:0}
@@ -84,14 +74,20 @@ button{font-family:inherit}
 .label{
   font-family:var(--mono);
   font-size:.66rem;
-  letter-spacing:.17em;
+  letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--ink-3);
 }
-.label.logic{color:var(--logic)}
-.label.create{color:var(--create)}
 
 .dim{color:var(--ink-2)}
 
-:focus-visible{outline:2px solid var(--logic);outline-offset:3px;border-radius:6px}
-::selection{background:var(--logic);color:#fff}
+/* --- grain : casse le plat du papier numerique --- */
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:60;pointer-events:none;
+  opacity:.034;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
+::selection{background:var(--ink);color:var(--paper)}
