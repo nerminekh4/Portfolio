@@ -40,7 +40,8 @@ GitHub supprime le `CNAME` et le site répond immédiatement sur l'adresse `gith
 
 ```
 .
-├── index.html              Page unique, sections commentées
+├── index.html              Page d'"'"'accueil
+├── projets/                Une page par projet (7)
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css      Couleurs, polices, rythme, reset — à modifier en premier
@@ -49,6 +50,7 @@ GitHub supprime le `CNAME` et le site répond immédiatement sur l'adresse `gith
 │   │   └── main.js         Préchargeur, curseur, révélations, copie de l'email
 │   └── img/
 │       ├── nermine.jpg     Portrait (4:5, fond détouré sur le papier)
+│       ├── projets/        Captures réelles des interfaces
 │       ├── favicon.svg     Icône d'onglet
 │       └── README.md       Formats attendus pour les images
 ├── .nojekyll               Désactive Jekyll sur GitHub Pages

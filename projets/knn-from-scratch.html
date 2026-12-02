@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KNN from scratch — Nermine Khadhraoui</title>
+<meta name="description" content="Un classifieur des k plus proches voisins ecrit en Python pur, sans numpy ni scikit-learn.">
+<meta name="author" content="Nermine Khadhraoui">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="KNN from scratch — Nermine Khadhraoui">
+<meta property="og:description" content="Un classifieur des k plus proches voisins ecrit en Python pur, sans numpy ni scikit-learn.">
+<meta property="og:url" content="https://nerminekh4.github.io/Portfolio/projets/knn-from-scratch.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,400;85,500;85,600;85,700;85,800;85,900&display=swap">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.className += ' anim';
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="wrap">
+    <a class="tag" href="../index.html#projets">Le travail <span class="dot" aria-hidden="true"></span></a>
+    <a class="monogram" href="../index.html" aria-label="Accueil">
+      <svg viewBox="0 0 62 62" aria-hidden="true">
+        <circle cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
+              font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
+      </svg>
+    </a>
+    <a class="tag" href="../index.html#parcours"><span class="ring" aria-hidden="true"></span> À propos</a>
+  </div>
+</div>
+
+<main>
+
+  <section class="case-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets">← Tous les projets</a>
+      <h1>KNN from scratch</h1>
+
+      <div class="case-meta">
+        <div><span class="k">Nature</span><span class="v">Machine learning</span></div>
+        <div><span class="k">Année</span><span class="v">2026</span></div>
+        <div><span class="k">Mon rôle</span><span class="v">Développement individuel</span></div>
+        <a class="btn repo" href="https://github.com/nerminekh4/tp_KNN_scratch">Voir le dépôt ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sm" style="padding-top:0">
+    <div class="wrap">
+      <figure class="shot rv" style="margin:0">
+        <svg viewBox="0 0 1000 340" style="width:100%;height:auto;display:block;background:#E8E4DB" role="img" aria-label="Schema du classifieur des k plus proches voisins">
+          <style>
+            .lb{font:600 15px Archivo,Arial;fill:#0F0F0E}
+            .sm{font:500 12px Archivo,Arial;fill:#5E5C56}
+          </style>
+          <circle cx="400" cy="160" r="115" fill="none" stroke="#2E7FB8" stroke-width="1.6" stroke-dasharray="6 6"/>
+          <g fill="#0F0F0E">
+            <circle cx="330" cy="105" r="7"/><circle cx="470" cy="120" r="7"/><circle cx="355" cy="225" r="7"/>
+            <circle cx="300" cy="300" r="7"/><circle cx="600" cy="80" r="7"/><circle cx="640" cy="250" r="7"/>
+          </g>
+          <g fill="none" stroke="#5E5C56" stroke-width="1.6">
+            <circle cx="470" cy="215" r="7"/><circle cx="250" cy="150" r="7"/>
+            <circle cx="700" cy="160" r="7"/><circle cx="180" cy="260" r="7"/>
+          </g>
+          <g stroke="#2E7FB8" stroke-width="1.4">
+            <path d="M400 160 L330 105 M400 160 L470 120 M400 160 L355 225 M400 160 L470 215 M400 160 L250 150"/>
+          </g>
+          <rect x="391" y="151" width="18" height="18" fill="#2E7FB8"/>
+          <text x="560" y="300" class="lb">k = 5 : le point carré prend la classe majoritaire</text>
+          <text x="560" y="322" class="sm">parmi ses cinq voisins les plus proches.</text>
+          <text x="60" y="300" class="sm">Distances, vote, matrice de confusion</text>
+          <text x="60" y="322" class="sm">et recherche du meilleur k : tout écrit à la main.</text>
+        </svg>
+        <figcaption>Le principe : un point prend la classe majoritaire parmi ses k voisins les plus proches.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band-sm" style="padding-top:0">
+    <div class="wrap">
+      <div class="story-blocks">
+                <div class="sb rv">
+          <h2>La contrainte</h2>
+          <div class="body">
+            <p>Écrire un classifieur des k plus proches voisins <strong>sans aucune bibliothèque tierce</strong>. Ni numpy, ni scikit-learn, ni pandas dans la classe elle-même. Du Python pur.</p>
+            <p>La contrainte est tout l'intérêt de l'exercice : impossible d'appeler une fonction qui fait le travail à votre place.</p>
+          </div>
+        </div>
+
+        <div class="sb rv">
+          <h2>Ce que contient la classe</h2>
+          <div class="body">
+            <ul>
+              <li><code>fit(X, Y)</code> — mémorise les données. Le KNN est un algorithme paresseux : il n'apprend rien, il retient.</li>
+              <li><code>predict(X)</code> — calcule les distances, trie, et fait voter les k plus proches.</li>
+              <li><code>evaluate(X, Y)</code> — l'exactitude sur un jeu de test.</li>
+              <li><code>confusion_matrix(X, Y)</code> — vrais et faux positifs, vrais et faux négatifs.</li>
+              <li><code>grid_search(...)</code> — une méthode de classe qui cherche le meilleur k.</li>
+            </ul>
+            <p>Le découpage train/test est lui aussi écrit à la main, dans <code>utils.py</code>.</p>
+          </div>
+        </div>
+
+        <div class="sb rv">
+          <h2>Pourquoi ça compte</h2>
+          <div class="body">
+            <p>C'est exactement l'intérêt de l'exercice : ne plus jamais appeler <code>KNeighborsClassifier</code> sans savoir ce qui se passe derrière. Le coût d'une prédiction, l'effet du choix de k, la raison pour laquelle il faut normaliser avant de calculer une distance — tout cela devient concret quand on l'a codé.</p>
+          </div>
+        </div>
+
+        <div class="sb rv">
+          <h2>La pile</h2>
+          <div class="body">
+            <table class="stack-table">
+              <tbody>
+                <tr><th>Langage</th><td>Python, sans dépendance</td></tr>
+                <tr><th>Paradigme</th><td>Programmation orientée objet</td></tr>
+                <tr><th>Écrit à la main</th><td>Distances, vote majoritaire, matrice de confusion, grid search, train/test split</td></tr>
+                <tr><th>Autorisé</th><td>Le module de chargement fourni par l'enseignant, uniquement</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="wrap">
+      <a href="o-pain-dore.html">
+        <span class="k">Projet suivant</span>
+        <span class="t">O Pain Doré →</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span class="seam" aria-hidden="true">
+    <svg viewBox="0 0 62 62">
+      <circle cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
+            font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
+    </svg>
+  </span>
+  <div class="wrap">
+    <div class="footer-grid">
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="../index.html#travail">Le travail</a>
+        <a href="../index.html#parcours">À propos</a>
+        <a href="../index.html#projets">Les projets</a>
+      </nav>
+      <div class="footer-reach">
+        <p class="say">N'hésitez pas à m'écrire, pour une opportunité ou juste pour dire bonjour.</p>
+        <div class="social">
+          <a href="mailto:nerminekhadhraoui4@gmail.com" aria-label="M'écrire un email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+              <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nermine-k-749138264/" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95C21.3 8.75 22 11 22 14v7h-4v-6.2c0-1.48-.03-3.38-2.1-3.38-2.1 0-2.42 1.6-2.42 3.27V21h-4z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/nerminekh4" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026</span>
+      <span>Nermine Khadhraoui</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -135,6 +135,7 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
 .tiles{display:grid;gap:1px;background:var(--line-soft);border-block:1px solid var(--line-soft)}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1160px){.tiles{grid-template-columns:repeat(3,1fr)}}
+a.tile{text-decoration:none;color:inherit}
 .tile{
   background:var(--paper);
   padding:clamp(24px,2.6vw,38px);
@@ -169,7 +170,7 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
 }
 .tile:hover .tools span{border-color:var(--line-on-ink);color:var(--on-ink-2)}
 .tile .go{
-  margin-top:auto;padding-top:18px;align-self:flex-start;
+  margin-top:auto;padding-top:18px;align-self:flex-start;display:inline-block;
   font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   text-decoration:none;padding-bottom:3px;
   border-bottom:1.5px solid var(--cool);
@@ -330,3 +331,77 @@ html.anim .rv-d3.in{transition-delay:.21s}
   font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   color:var(--on-ink-2);
 }
+
+/* ================= page projet ================= */
+/* Une page par projet : un en-tete, un visuel, le recit en trois temps,
+   la pile technique, puis la navigation vers le projet suivant. */
+.case-head{padding-block:clamp(120px,15vw,190px) clamp(34px,4vw,56px)}
+.back{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink-2);
+  transition:color .25s,gap .25s;
+}
+.back:hover{color:var(--ink);gap:14px}
+.case-head h1{
+  font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:-.035em;
+  margin-top:26px;max-width:16ch;
+}
+.case-meta{
+  display:grid;gap:22px 40px;
+  padding-top:clamp(28px,3.4vw,44px);margin-top:clamp(28px,3.4vw,44px);
+  border-top:1px solid var(--line);
+}
+@media(min-width:760px){.case-meta{grid-template-columns:repeat(3,auto) 1fr}}
+.case-meta div span{display:block}
+.case-meta .k{
+  font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:7px;
+}
+.case-meta .v{font-size:1rem;font-weight:700}
+.case-meta .repo{justify-self:start}
+@media(min-width:760px){.case-meta .repo{justify-self:end;align-self:center}}
+
+/* le visuel : capture reelle ou schema */
+.shot{background:var(--paper-2);border:1px solid var(--line-soft);overflow:hidden}
+.shot img{width:100%;display:block}
+.shot.narrow{max-width:470px;margin-inline:auto}
+.shot figcaption,.shot-note{
+  padding:14px 18px;border-top:1px solid var(--line-soft);
+  font-size:.8rem;color:var(--ink-2);background:var(--paper);
+}
+.shots{display:grid;gap:14px}
+@media(min-width:900px){.shots.two{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* le recit */
+.story-blocks{display:grid;gap:clamp(34px,4.4vw,64px)}
+.sb{display:grid;gap:18px}
+@media(min-width:900px){.sb{grid-template-columns:.9fr 1.6fr;gap:48px;align-items:start}}
+.sb h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+.sb .body{display:grid;gap:16px}
+.sb .body p{color:var(--ink-2);max-width:56ch;line-height:1.62}
+.sb .body p strong{color:var(--ink);font-weight:700}
+.sb .body ul{margin:0;padding-left:1.1em;display:grid;gap:9px;color:var(--ink-2);max-width:56ch}
+.sb .body li::marker{color:var(--cool)}
+
+/* la pile technique */
+.stack-table{width:100%;border-collapse:collapse;margin-top:8px}
+.stack-table th,.stack-table td{
+  text-align:left;padding:15px 16px 15px 0;
+  border-bottom:1px solid var(--line-soft);vertical-align:top;
+}
+.stack-table th{
+  width:40%;font-size:.86rem;font-weight:700;
+}
+.stack-table td{font-size:.92rem;color:var(--ink-2)}
+.stack-table tr:first-child th,.stack-table tr:first-child td{border-top:1px solid var(--line)}
+
+/* navigation de bas de page */
+.case-next{border-top:1px solid var(--line);padding-block:clamp(30px,4vw,54px)}
+.case-next a{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;
+  text-decoration:none;transition:padding-left .3s;
+}
+.case-next a:hover{padding-left:14px}
+.case-next .k{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.case-next .t{font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:800;font-stretch:88%;letter-spacing:-.03em}

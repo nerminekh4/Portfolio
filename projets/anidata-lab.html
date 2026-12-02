@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AniData Lab — Nermine Khadhraoui</title>
+<meta name="description" content="Un pipeline de donnees complet : ingestion multi-format, nettoyage, detection d'anomalies, indexation et tableaux de bord.">
+<meta name="author" content="Nermine Khadhraoui">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="AniData Lab — Nermine Khadhraoui">
+<meta property="og:description" content="Un pipeline de donnees complet : ingestion multi-format, nettoyage, detection d'anomalies, indexation et tableaux de bord.">
+<meta property="og:url" content="https://nerminekh4.github.io/Portfolio/projets/anidata-lab.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,400;85,500;85,600;85,700;85,800;85,900&display=swap">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.className += ' anim';
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="wrap">
+    <a class="tag" href="../index.html#projets">Le travail <span class="dot" aria-hidden="true"></span></a>
+    <a class="monogram" href="../index.html" aria-label="Accueil">
+      <svg viewBox="0 0 62 62" aria-hidden="true">
+        <circle cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
+              font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
+      </svg>
+    </a>
+    <a class="tag" href="../index.html#parcours"><span class="ring" aria-hidden="true"></span> À propos</a>
+  </div>
+</div>
+
+<main>
+
+  <section class="case-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets">← Tous les projets</a>
+      <h1>AniData Lab</h1>
+
+      <div class="case-meta">
+        <div><span class="k">Nature</span><span class="v">Ingénierie de données</span></div>
+        <div><span class="k">Année</span><span class="v">2026</span></div>
+        <div><span class="k">Mon rôle</span><span class="v">Conception et développement</span></div>
+        <a class="btn repo" href="https://github.com/nerminekh4/anime">Voir le dépôt ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sm" style="padding-top:0">
+    <div class="wrap">
+      <figure class="shot rv" style="margin:0">
+        <svg viewBox="0 0 1000 300" style="width:100%;height:auto;display:block;background:#E8E4DB" role="img" aria-label="Schema du pipeline AniData">
+          <style>
+            .bx{fill:#F2EFE9;stroke:#0F0F0E;stroke-width:1.5}
+            .lb{font:600 15px Archivo,Arial;fill:#0F0F0E}
+            .sm{font:500 12px Archivo,Arial;fill:#5E5C56}
+            .ar{stroke:#2E7FB8;stroke-width:2;fill:none;marker-end:url(#a)}
+          </style>
+          <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0 0 L9 4.5 L0 9 z" fill="#2E7FB8"/></marker></defs>
+          <text x="40" y="44" class="sm">CSV · JSON · XML</text>
+          <rect class="bx" x="40" y="58" width="170" height="62" rx="4"/>
+          <text x="58" y="84" class="lb">multi_source</text><text x="58" y="104" class="lb">_ingest</text>
+          <text x="40" y="142" class="sm">détecte le format, branche</text>
+          <path class="ar" d="M215 89 H 285"/>
+          <rect class="bx" x="290" y="58" width="170" height="62" rx="4"/>
+          <text x="308" y="84" class="lb">anidata_etl</text>
+          <text x="290" y="142" class="sm">audit → nettoyage →</text><text x="290" y="160" class="sm">features → validation</text>
+          <path class="ar" d="M465 89 H 535"/>
+          <rect class="bx" x="540" y="58" width="180" height="62" rx="4"/>
+          <text x="558" y="84" class="lb">anomaly</text><text x="558" y="104" class="lb">_detector</text>
+          <text x="540" y="142" class="sm">4 familles de règles</text>
+          <path class="ar" d="M725 89 H 795"/>
+          <rect class="bx" x="800" y="58" width="160" height="62" rx="4"/>
+          <text x="818" y="84" class="lb">Elasticsearch</text>
+          <path class="ar" d="M880 125 V 190"/>
+          <rect class="bx" x="800" y="195" width="160" height="56" rx="4"/>
+          <text x="818" y="229" class="lb">Grafana</text>
+          <text x="40" y="229" class="sm">Trois DAG Airflow, enchaînés automatiquement.</text>
+          <text x="40" y="251" class="sm">Le premier passe le chemin du fichier converti au suivant par XCom.</text>
+        </svg>
+        <figcaption>La chaîne complète : trois DAG qui s'enchaînent, puis l'indexation et les tableaux de bord.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band-sm" style="padding-top:0">
+    <div class="wrap">
+      <div class="story-blocks">
+                <div class="sb rv">
+          <h2>Le problème</h2>
+          <div class="body">
+            <p>Les données arrivent en trois formats — CSV, JSON, XML — et pèsent plusieurs centaines de méga-octets. Il faut les normaliser, les nettoyer, vérifier qu'elles tiennent debout, puis les rendre explorables par quelqu'un qui n'ouvrira jamais un terminal.</p>
+          </div>
+        </div>
+
+        <div class="sb rv">
+          <h2>L'architecture</h2>
+          <div class="body">
+            <p>Trois DAG Airflow qui s'enchaînent tout seuls.</p>
+            <ul>
+              <li><strong>multi_source_ingest</strong> — détecte le format du fichier et branche vers le bon convertisseur. La tâche de convergence utilise <code>trigger_rule='one_success'</code> : peu importe la branche empruntée, la suite s'exécute une fois et une seule. Le chemin du CSV produit passe au DAG suivant par XCom.</li>
+              <li><strong>anidata_etl</strong> — audit, nettoyage, feature engineering, validation. L'étape de validation est bloquante : si une assertion échoue, le pipeline s'arrête plutôt que de propager des données fausses.</li>
+              <li><strong>anomaly_detector</strong> — quatre familles de règles métier : scores aberrants, engagement incohérent, avis suspects, incohérences internes.</li>
+            </ul>
+            <p>Le résultat part dans Elasticsearch, et Grafana lit l'index. Tout tourne sous Docker Compose : Airflow, Elasticsearch, Logstash, Grafana et PostgreSQL.</p>
+          </div>
+        </div>
+
+        <div class="sb rv">
+          <h2>Ce que ça m'a appris</h2>
+          <div class="body">
+            <p>Chaque brique fonctionne seule ; la difficulté est de les faire tourner ensemble. C'est ce projet qui m'a fait comprendre ce qu'<strong>orchestrer</strong> veut dire — et pourquoi un contrôle bloquant en fin de chaîne vaut mieux qu'un tableau de bord qui affiche sereinement des chiffres faux.</p>
+          </div>
+        </div>
+
+        <div class="sb rv">
+          <h2>La pile</h2>
+          <div class="body">
+            <table class="stack-table">
+              <tbody>
+                <tr><th>Orchestration</th><td>Apache Airflow — 3 DAG</td></tr>
+                <tr><th>Recherche</th><td>Elasticsearch</td></tr>
+                <tr><th>Ingestion</th><td>Logstash</td></tr>
+                <tr><th>Visualisation</th><td>Grafana, provisionné automatiquement</td></tr>
+                <tr><th>Traitement</th><td>Python · pandas · numpy</td></tr>
+                <tr><th>Métadonnées</th><td>PostgreSQL</td></tr>
+                <tr><th>Infrastructure</th><td>Docker Compose</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="wrap">
+      <a href="bestcall.html">
+        <span class="k">Projet suivant</span>
+        <span class="t">BestCall →</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span class="seam" aria-hidden="true">
+    <svg viewBox="0 0 62 62">
+      <circle cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
+            font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
+    </svg>
+  </span>
+  <div class="wrap">
+    <div class="footer-grid">
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="../index.html#travail">Le travail</a>
+        <a href="../index.html#parcours">À propos</a>
+        <a href="../index.html#projets">Les projets</a>
+      </nav>
+      <div class="footer-reach">
+        <p class="say">N'hésitez pas à m'écrire, pour une opportunité ou juste pour dire bonjour.</p>
+        <div class="social">
+          <a href="mailto:nerminekhadhraoui4@gmail.com" aria-label="M'écrire un email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+              <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nermine-k-749138264/" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95C21.3 8.75 22 11 22 14v7h-4v-6.2c0-1.48-.03-3.38-2.1-3.38-2.1 0-2.42 1.6-2.42 3.27V21h-4z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/nerminekh4" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026</span>
+      <span>Nermine Khadhraoui</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
