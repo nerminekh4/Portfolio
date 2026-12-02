@@ -4,23 +4,37 @@ Portfolio personnel de **Nermine Khadhraoui** — data analyst en alternance, é
 
 Site statique, sans dépendance ni build. HTML, CSS et JavaScript natif.
 
-## Mettre le site en ligne
+## Mise en ligne
 
-Le site est prêt. Il reste une seule manipulation, à faire une fois :
+GitHub Pages construit le site depuis la branche `main`. Chaque `git push`
+le met à jour une à deux minutes plus tard.
 
-1. **Settings** (onglet du dépôt, tout à droite)
-2. **Pages**, dans le menu de gauche
-3. **Source** : choisir `Deploy from a branch`
-4. **Branch** : `main`, dossier `/ (root)` → **Save**
+**Adresse qui fonctionne sans rien configurer :**
+`https://nerminekh4.github.io/Portfolio/`
 
-Le site est en ligne une à deux minutes plus tard, à l'adresse :
-**https://nerminekh4.github.io/Portfolio/**
+### Domaine personnalisé
 
-Ensuite, chaque `git push` sur `main` met le site à jour automatiquement.
+Un fichier `CNAME` pointe vers `nerminekhadhraoui.com`. **Tant que le domaine
+n'est pas enregistré et que son DNS ne pointe pas vers GitHub, le site est
+inaccessible** — y compris à l'adresse `github.io`, car Pages y redirige.
 
-> Pour obtenir l'adresse courte `nerminekh4.github.io` (sans `/Portfolio`),
-> il faut renommer le dépôt en `nerminekh4.github.io` dans Settings → Repository name.
-> Les chemins du projet sont tous relatifs : rien ne casse.
+Pour l'utiliser, il faut posséder le domaine, puis créer ces enregistrements
+chez le registrar :
+
+   | Type | Nom | Valeur |
+   |---|---|---|
+   | `A` | `@` | `185.199.108.153` |
+   | `A` | `@` | `185.199.109.153` |
+   | `A` | `@` | `185.199.110.153` |
+   | `A` | `@` | `185.199.111.153` |
+   | `CNAME` | `www` | `nerminekh4.github.io` |
+
+La propagation prend de quelques minutes à quelques heures. Ensuite,
+**Settings → Pages → Check again**, puis cocher **Enforce HTTPS** une fois
+le certificat émis.
+
+Pour publier tout de suite sans domaine : **Settings → Pages → Custom domain → Remove**.
+GitHub supprime le `CNAME` et le site répond immédiatement sur l'adresse `github.io`.
 
 ## Structure
 
