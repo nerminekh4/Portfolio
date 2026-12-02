@@ -1,45 +1,45 @@
 /* ------------------------------------------------------------------
    tokens.css — variables de design, reset et styles de base
 
-   Parti pris : editorial et sombre. Un serif a fort contraste pour les
-   titres, une grotesque discrete pour le texte, et une trame de filets
-   fins ponctues de points aux angles qui tient toute la mise en page.
-   Aucune carte arrondie, aucune couleur pastel : la hierarchie passe
-   par la typographie et le vide.
+   Direction : editoriale et chaleureuse, dans l'esprit d'un magazine.
+   Papier creme, encre brune, un seul accent terracotta. Un serif a fort
+   contraste pour les titres, une grotesque chaleureuse pour le texte,
+   un mono pour tout ce qui releve de la donnee.
 ------------------------------------------------------------------ */
 
 :root{
-  /* --- surfaces --- */
-  --bg:#0B0B0C;            /* fond general, noir neutre */
-  --bg-2:#111113;          /* bande secondaire */
-  --bg-3:#17171A;          /* vignette, cellule remplie */
+  /* --- papier --- */
+  --paper:#F7F3EC;         /* fond general */
+  --paper-2:#EFE8DB;       /* bande secondaire */
+  --paper-3:#E6DDCC;       /* aplat, vignette */
 
-  /* --- texte --- */
-  --fg:#EDEBE7;            /* texte principal */
-  --fg-2:#9B978F;          /* texte secondaire, moitie grise des phrases */
-  --fg-3:#6E6C68;          /* legendes, numeros */
+  /* --- encre --- */
+  --ink:#231F1C;           /* texte principal, bande sombre */
+  --ink-2:#6B625A;         /* texte secondaire */
+  --ink-3:#9A9087;         /* legendes, numeros */
+  --on-ink:#F7F3EC;
+  --on-ink-2:#A79C90;
 
   /* --- accent, un seul --- */
-  --accent:#3B5EE8;
-  --accent-hi:#5B7AF2;
-  --accent-dim:rgba(59,94,232,.16);
+  --terra:#C2663C;
+  --terra-deep:#A5512C;
+  --terra-pale:#EDD9CB;
 
-  /* --- trame --- */
-  --line:rgba(237,235,231,.15);
-  --line-soft:rgba(237,235,231,.07);
-  --dot:rgba(237,235,231,.5);
+  /* --- traits --- */
+  --rule:rgba(35,31,28,.22);
+  --rule-soft:rgba(35,31,28,.11);
 
   /* --- rythme --- */
-  --gutter:clamp(20px,4.5vw,64px);
-  --band:clamp(64px,9vw,132px);
-  --maxw:1240px;
+  --gutter:clamp(22px,5vw,76px);
+  --band:clamp(64px,8.5vw,128px);
+  --maxw:1280px;
 
   /* --- typographie --- */
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --text:"Karla","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 
-  color-scheme:dark;
+  color-scheme:light;
 }
 
 *{box-sizing:border-box}
@@ -49,71 +49,52 @@ html{scroll-behavior:smooth}
 
 body{
   margin:0;
-  background:var(--bg);
-  color:var(--fg);
-  font-family:var(--sans);
-  font-size:16.5px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:17px;
   font-weight:400;
-  line-height:1.6;
+  line-height:1.62;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
 
 h1,h2,h3{
   margin:0;
-  font-family:var(--serif);
+  font-family:var(--display);
   font-weight:400;
-  letter-spacing:-.012em;
-  line-height:1.1;
+  letter-spacing:-.015em;
+  line-height:1.02;
   text-wrap:balance;
 }
 p{margin:0}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 
-/* --- etiquette : petite capitale espacee, en mono --- */
+/* --- etiquette : mono, capitales espacees, signature de la grille --- */
 .label{
   font-family:var(--mono);
-  font-size:.68rem;
+  font-size:.67rem;
   font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
-  color:var(--fg-3);
+  color:var(--ink-3);
+}
+.label.hot{color:var(--terra)}
+
+/* --- le gros numero de section, en contour terracotta --- */
+.sec-no{
+  font-family:var(--display);
+  font-size:clamp(3.2rem,7vw,5.4rem);
+  line-height:.8;
+  color:transparent;
+  -webkit-text-stroke:1px var(--terra);
+  font-variant-numeric:tabular-nums;
+  display:block;
 }
 
-/* --- la moitie grise des phrases, comme sur la reference --- */
-.dim{color:var(--fg-2)}
+/* --- seconde moitie de phrase, plus claire --- */
+.dim{color:var(--ink-2)}
 
-/* --- trame : points aux quatre angles d'une cellule --- */
-.dots{
-  background-image:
-    radial-gradient(circle,var(--dot) 1.5px,transparent 1.6px),
-    radial-gradient(circle,var(--dot) 1.5px,transparent 1.6px),
-    radial-gradient(circle,var(--dot) 1.5px,transparent 1.6px),
-    radial-gradient(circle,var(--dot) 1.5px,transparent 1.6px);
-  background-position:left top,right top,left bottom,right bottom;
-  background-size:9px 9px;
-  background-repeat:no-repeat;
-}
-
-/* --- filet horizontal termine par deux points --- */
-.rule{
-  position:relative;
-  height:1px;
-  background:var(--line);
-  margin-block:0;
-}
-.rule::before,.rule::after{
-  content:"";
-  position:absolute;
-  top:50%;
-  width:5px;height:5px;
-  margin-top:-2.5px;
-  border-radius:50%;
-  background:var(--dot);
-}
-.rule::before{left:-2.5px}
-.rule::after{right:-2.5px}
-
-:focus-visible{outline:1.5px solid var(--accent-hi);outline-offset:4px}
-::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+::selection{background:var(--terra);color:#fff}

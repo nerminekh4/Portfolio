@@ -16,8 +16,9 @@ Site statique, sans dépendance ni build. Tout est en HTML, CSS et JavaScript na
 │   ├── js/
 │   │   └── main.js         Défilement fluide, compteurs animés, copie de l'email
 │   └── img/
-│       ├── nermine.jpg     Portrait du hero (4:5, fond détouré et assombri)
-│       ├── favicon.svg     Icône d'onglet
+│       ├── nermine.jpg       Portrait du hero (4:5, fond détouré sur le crème)
+│       ├── nermine-carre.jpg Portrait carré de la section Profil
+│       ├── favicon.svg       Icône d'onglet
 │       └── README.md       Formats attendus pour les images
 ├── .nojekyll               Désactive Jekyll sur GitHub Pages
 └── .gitignore
@@ -31,7 +32,7 @@ Site statique, sans dépendance ni build. Tout est en HTML, CSS et JavaScript na
 | Les polices | `assets/css/tokens.css` + `index.html` | variables `--sans` / `--script` et le `<link>` Google Fonts |
 | Les textes, chiffres, projets | `index.html` | chaque section porte un commentaire |
 | Les animations | `assets/css/style.css` | section `animations` en bas |
-| La constellation du hero | `assets/js/main.js` | densité et vitesse des points |
+| Les compteurs animés | `assets/js/main.js` | attribut `data-count` dans le HTML |
 | La photo | `assets/img/` | voir le README du dossier |
 
 Les couleurs sont toutes définies dans `tokens.css` : changer `--accent` suffit à changer l'accent de tout le site.
