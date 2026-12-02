@@ -1,42 +1,51 @@
 /* ------------------------------------------------------------------
    tokens.css — variables de design, reset et styles de base
 
-   Direction : editoriale et chaleureuse, dans l'esprit d'un magazine.
-   Papier creme, encre brune, un seul accent terracotta. Un serif a fort
-   contraste pour les titres, une grotesque chaleureuse pour le texte,
-   un mono pour tout ce qui releve de la donnee.
+   Direction : un bureau clair, net et moderne. Deux accents qui
+   portent le propos plutot que de decorer : le bleu pour le versant
+   logique (data, code, analyse), le corail pour le versant creatif
+   (design, identite, interface). Tout ce qui est bleu releve de la
+   rigueur, tout ce qui est corail releve de la creation.
 ------------------------------------------------------------------ */
 
 :root{
-  /* --- papier --- */
-  --paper:#F7F3EC;         /* fond general */
-  --paper-2:#EFE8DB;       /* bande secondaire */
-  --paper-3:#E6DDCC;       /* aplat, vignette */
+  /* --- surfaces --- */
+  --desk:#E9E9EE;          /* le bureau : fond general */
+  --panel:#FFFFFF;         /* feuille posee sur le bureau */
+  --panel-2:#F4F4F7;       /* feuille secondaire */
+  --ink-panel:#16161B;     /* panneau sombre ponctuel */
 
-  /* --- encre --- */
-  --ink:#231F1C;           /* texte principal, bande sombre */
-  --ink-2:#6B625A;         /* texte secondaire */
-  --ink-3:#9A9087;         /* legendes, numeros */
-  --on-ink:#F7F3EC;
-  --on-ink-2:#A79C90;
+  /* --- texte --- */
+  --ink:#16161B;
+  --ink-2:#5C5E68;
+  --ink-3:#8E909B;
+  --on-dark:#F2F2F5;
+  --on-dark-2:#9A9CA8;
 
-  /* --- accent, un seul --- */
-  --terra:#C2663C;
-  --terra-deep:#A5512C;
-  --terra-pale:#EDD9CB;
+  /* --- les deux versants --- */
+  --logic:#2F6BF5;         /* data, code, analyse */
+  --logic-soft:#DDE7FD;
+  --logic-deep:#1E4FC4;
+  --create:#F2663C;        /* design, identite, interface */
+  --create-soft:#FDE2D9;
+  --create-deep:#D14A25;
 
   /* --- traits --- */
-  --rule:rgba(35,31,28,.22);
-  --rule-soft:rgba(35,31,28,.11);
+  --line:rgba(22,22,27,.13);
+  --line-soft:rgba(22,22,27,.07);
+  --shadow:0 1px 2px rgba(22,22,27,.05), 0 14px 34px -22px rgba(22,22,27,.42);
+  --shadow-lift:0 2px 4px rgba(22,22,27,.06), 0 26px 50px -24px rgba(22,22,27,.5);
 
   /* --- rythme --- */
-  --gutter:clamp(22px,5vw,76px);
-  --band:clamp(64px,8.5vw,128px);
-  --maxw:1280px;
+  --gutter:clamp(18px,3.4vw,44px);
+  --band:clamp(52px,6.5vw,96px);
+  --maxw:1240px;
+  --radius:18px;
+  --radius-sm:12px;
 
   /* --- typographie --- */
-  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --text:"Karla","Helvetica Neue",Arial,sans-serif;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --text:"DM Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 
   color-scheme:light;
@@ -49,52 +58,40 @@ html{scroll-behavior:smooth}
 
 body{
   margin:0;
-  background:var(--paper);
+  background:var(--desk);
   color:var(--ink);
   font-family:var(--text);
-  font-size:17px;
-  font-weight:400;
-  line-height:1.62;
+  font-size:16.5px;
+  line-height:1.58;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
 
-h1,h2,h3{
+h1,h2,h3,h4{
   margin:0;
   font-family:var(--display);
-  font-weight:400;
-  letter-spacing:-.015em;
-  line-height:1.02;
+  font-weight:700;
+  letter-spacing:-.028em;
+  line-height:1.04;
   text-wrap:balance;
 }
 p{margin:0}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
+button{font-family:inherit}
 
-/* --- etiquette : mono, capitales espacees, signature de la grille --- */
+/* --- etiquette mono --- */
 .label{
   font-family:var(--mono);
-  font-size:.67rem;
-  font-weight:400;
-  letter-spacing:.2em;
+  font-size:.66rem;
+  letter-spacing:.17em;
   text-transform:uppercase;
   color:var(--ink-3);
 }
-.label.hot{color:var(--terra)}
+.label.logic{color:var(--logic)}
+.label.create{color:var(--create)}
 
-/* --- le gros numero de section, en contour terracotta --- */
-.sec-no{
-  font-family:var(--display);
-  font-size:clamp(3.2rem,7vw,5.4rem);
-  line-height:.8;
-  color:transparent;
-  -webkit-text-stroke:1px var(--terra);
-  font-variant-numeric:tabular-nums;
-  display:block;
-}
-
-/* --- seconde moitie de phrase, plus claire --- */
 .dim{color:var(--ink-2)}
 
-:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
-::selection{background:var(--terra);color:#fff}
+:focus-visible{outline:2px solid var(--logic);outline-offset:3px;border-radius:6px}
+::selection{background:var(--logic);color:#fff}
