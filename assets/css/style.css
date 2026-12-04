@@ -116,10 +116,10 @@ html.hot .cursor-ring{
 @media(min-width:960px){.hero-grid{grid-template-columns:.9fr 1.6fr;gap:48px}}
 .hero .tag{padding-top:.42em}
 .hero h1{
-  /* calibre pour qu'une ligne du titre tienne sur une seule ligne rendue */
-  font-size:clamp(2rem,4.9vw,4.3rem);
-  line-height:1.09;
-  letter-spacing:-.032em;
+  /* deux lignes seulement : le nom peut prendre toute la colonne */
+  font-size:clamp(2.6rem,8.4vw,7.6rem);
+  line-height:.96;
+  letter-spacing:-.038em;
 }
 /* le chapeau : ecrit a la main, avec une fleche qui y mene */
 .lead{
@@ -678,29 +678,3 @@ html.anim .board .note.rv.in:hover,.board .note:hover{
   .hero-grid{grid-template-columns:1.5fr 1fr;gap:clamp(28px,3.6vw,60px);align-items:end}
   .hero-shot{margin:0;justify-self:end;align-self:end;max-width:none}
 }
-
-/* ================= let's connect ================= */
-/* Une adresse, soulignee a la main, et deux liens. Rien de plus. */
-.mailto{
-  display:inline-block;margin-top:clamp(30px,4vw,54px);
-  text-decoration:none;color:var(--ink);
-  font-size:clamp(1.15rem,3.1vw,2.6rem);font-weight:800;font-stretch:88%;
-  letter-spacing:-.03em;line-height:1.1;word-break:break-word;
-  transition:color .3s;
-}
-.mailto .scribble{
-  display:block;width:100%;height:11px;margin-top:4px;
-  transition:transform .45s cubic-bezier(.19,1,.22,1);
-}
-.mailto .scribble path{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-linecap:round}
-.mailto:hover .scribble{transform:translateX(7px) scaleY(1.3)}
-
-.elsewhere{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:clamp(26px,3vw,40px)}
-.elsewhere a{
-  text-decoration:none;color:var(--ink-2);
-  font-size:.76rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
-  display:inline-flex;align-items:center;gap:8px;
-  transition:color .3s,gap .3s;
-}
-.elsewhere a span{color:var(--cool)}
-.elsewhere a:hover{color:var(--ink);gap:13px}
