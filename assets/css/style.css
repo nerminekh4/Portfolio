@@ -639,7 +639,7 @@ html.anim .rv-d3.in{transition-delay:.21s}
 /* la photo, épinglée elle aussi */
 .pinned{
   position:relative;margin:clamp(28px,3.2vw,44px) 0 0;
-  max-width:380px;transform:rotate(-1.7deg);
+  max-width:392px;transform:rotate(-1.7deg);
 }
 /* a partir de 1100px la photo prend sa propre colonne, a droite du chapeau :
    plus de vide entre l'en-tete et le tableau */
@@ -647,7 +647,7 @@ html.anim .rv-d3.in{transition-delay:.21s}
   #travail .sec{grid-template-columns:.8fr 1.5fr .95fr;gap:clamp(26px,2.8vw,48px)}
   .pinned{margin-top:24px;max-width:none}
 }
-.pinned img{width:100%;height:auto;display:block;box-shadow:0 26px 52px rgba(0,0,0,.5)}
+.pinned .mac{width:100%;height:auto;display:block;box-shadow:0 26px 52px rgba(0,0,0,.5)}
 .pinned .clip{top:-19px;left:37%}
 
 /* le tableau se resserre sous l'en-tete : la photo occupe deja la colonne */
