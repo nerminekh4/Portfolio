@@ -78,7 +78,9 @@
         entry.target.classList.add('in');
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    // seuil a zero : un bloc plus haut que la fenetre ne pourra jamais
+    // en occuper 12 %, et resterait invisible pour toujours.
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 
     revealables.forEach(function (el) { io.observe(el); });
   } else {
