@@ -225,3 +225,6 @@ Thumbs.db
 node_modules/
 .vscode/
 .idea/
+
+# Police servie en local pour les captures de verification
+_dev/

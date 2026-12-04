@@ -19,28 +19,14 @@
   }
 
   if (animated) {
-    var countEl = document.querySelector('.loader .count');
-    var shown = 0;
-    var started = performance.now();
-    var DURATION = 1100;
+    // L'ouverture est jouee par le CSS : le cercle se dessine, le monogramme
+    // apparait, le nom monte, le trait se remplit. Ici on ne fait que lever
+    // le rideau une fois la sequence terminee.
+    var INTRO = 1980;
+    setTimeout(revealPage, INTRO);
 
-    (function tickCount(now) {
-      var k = Math.min((now - started) / DURATION, 1);
-      var eased = 1 - Math.pow(1 - k, 2);
-      var value = Math.round(eased * 100);
-      if (value !== shown) {
-        shown = value;
-        if (countEl) countEl.textContent = value;
-      }
-      if (k < 1) {
-        requestAnimationFrame(tickCount);
-      } else {
-        setTimeout(revealPage, 170);
-      }
-    })(started);
-
-    // filet de sécurité : la page se découvre même si quelque chose coince
-    setTimeout(revealPage, 2600);
+    // filet de securite : la page se decouvre meme si quelque chose coince
+    setTimeout(revealPage, 3200);
   } else {
     revealPage();
   }
@@ -68,7 +54,7 @@
         requestAnimationFrame(follow);
       })();
 
-      var hotSelector = 'a, button, .tile, .turn';
+      var hotSelector = 'a, button, .tile, .turn, .folder';
       document.addEventListener('pointerover', function (e) {
         if (e.target.closest(hotSelector)) root.classList.add('hot');
       });

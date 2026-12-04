@@ -9,17 +9,12 @@ Site statique, sans dépendance ni build. HTML, CSS et JavaScript natif.
 GitHub Pages construit le site depuis la branche `main`. Chaque `git push`
 le met à jour une à deux minutes plus tard.
 
-**Adresse qui fonctionne sans rien configurer :**
-`https://nerminekh4.github.io/Portfolio/`
+Le site est en ligne : **https://nerminekh4.github.io/Portfolio/**
 
-### Domaine personnalisé
+### Domaine personnalisé (optionnel)
 
-Un fichier `CNAME` pointe vers `nerminekhadhraoui.com`. **Tant que le domaine
-n'est pas enregistré et que son DNS ne pointe pas vers GitHub, le site est
-inaccessible** — y compris à l'adresse `github.io`, car Pages y redirige.
-
-Pour l'utiliser, il faut posséder le domaine, puis créer ces enregistrements
-chez le registrar :
+Pour utiliser un nom de domaine, il faut d'abord l'acheter, puis créer ces
+enregistrements chez le registrar :
 
    | Type | Nom | Valeur |
    |---|---|---|
@@ -29,33 +24,38 @@ chez le registrar :
    | `A` | `@` | `185.199.111.153` |
    | `CNAME` | `www` | `nerminekh4.github.io` |
 
-La propagation prend de quelques minutes à quelques heures. Ensuite,
-**Settings → Pages → Check again**, puis cocher **Enforce HTTPS** une fois
-le certificat émis.
-
-Pour publier tout de suite sans domaine : **Settings → Pages → Custom domain → Remove**.
-GitHub supprime le `CNAME` et le site répond immédiatement sur l'adresse `github.io`.
+Seulement ensuite : **Settings → Pages → Custom domain**, puis **Enforce HTTPS**
+une fois le certificat émis. Renseigner le domaine avant que le DNS ne pointe
+vers GitHub rend le site inaccessible, y compris à l'adresse `github.io`.
 
 ## Structure
 
 ```
 .
-├── index.html              Page d'"'"'accueil
-├── projets/                Une page par projet (7)
+├── index.html              Page d'accueil
+├── projets/                Une page par projet (10)
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css      Couleurs, polices, rythme, reset — à modifier en premier
 │   │   └── style.css       Mise en page, composants et mouvement
 │   ├── js/
-│   │   └── main.js         Préchargeur, curseur, révélations, copie de l'email
+│   │   └── main.js         Ouverture, curseur, révélations au défilement
 │   └── img/
-│       ├── nermine.jpg     Portrait (4:5, fond détouré sur le papier)
-│       ├── projets/        Captures réelles des interfaces
-│       ├── favicon.svg     Icône d'onglet
-│       └── README.md       Formats attendus pour les images
+│       ├── nermine.jpg         Portrait (4:5, fond détouré sur le papier)
+│       ├── avatar.png          Illustration, au centre des dossiers de projets
+│       ├── logo-mybestpro.png  Logo de l'entreprise (alternance)
+│       ├── logo-bestcall*.png  Logo du client, version sombre et version claire
+│       ├── logo-opaindore.png  Logo du client boulangerie
+│       ├── projets/            Captures réelles et visuels des projets
+│       ├── favicon.svg         Icône d'onglet
+│       └── README.md           Formats attendus pour les images
 ├── .nojekyll               Désactive Jekyll sur GitHub Pages
 └── .gitignore
 ```
+
+Les pages de projet sont générées depuis un gabarit commun : même en-tête,
+même récit en trois temps (le problème, ce que j'ai fait, ce que ça m'a appris),
+même tableau de pile technique.
 
 ## Personnaliser
 
@@ -87,5 +87,5 @@ Puis ouvrir http://localhost:8000
 
 ## À compléter
 
-- [ ] Activer GitHub Pages (voir plus haut)
+- [ ] Vérifier les années affichées sur les pages de projet
 - [ ] Ajouter une section « Ce que je cherche » au moment de la recherche d'alternance

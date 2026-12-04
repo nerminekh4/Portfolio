@@ -26,15 +26,39 @@ html.anim .loader{
   display:grid;place-items:center;
   position:fixed;inset:0;z-index:100;
   background:var(--paper);
-  transition:opacity .55s ease, visibility .55s;
+  transition:opacity .7s cubic-bezier(.65,0,.35,1), visibility .7s;
 }
 html.loaded .loader{opacity:0;visibility:hidden;pointer-events:none}
-.loader .count{
-  color:var(--cool);
-  font-size:clamp(3.4rem,10vw,7rem);font-weight:800;font-stretch:88%;
-  letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;
+
+.loader-in{display:grid;justify-items:center;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+html.loaded .loader-in{transform:translateY(-18px)}
+
+/* 1. le cercle se dessine */
+.loader .mark{width:clamp(66px,8vw,96px);height:auto;color:var(--ink);overflow:visible}
+.loader .ring{
+  stroke-dasharray:183;stroke-dashoffset:183;
+  animation:draw 1s cubic-bezier(.65,0,.35,1) .08s forwards;
 }
-.loader .mark{margin-bottom:26px}
+/* 2. le monogramme apparait */
+.loader .nk{opacity:0;animation:appear .5s ease .52s forwards}
+/* 3. le nom monte */
+.loader .who{
+  margin-top:22px;opacity:0;transform:translateY(10px);
+  font-size:.72rem;font-weight:700;letter-spacing:.34em;text-indent:.34em;
+  text-transform:uppercase;color:var(--ink-2);
+  animation:rise .7s cubic-bezier(.19,1,.22,1) .74s forwards;
+}
+/* 4. le trait se remplit, puis le rideau se leve */
+.loader .bar{
+  display:block;width:120px;height:1px;background:var(--line-soft);
+  margin-top:26px;overflow:hidden;
+}
+.loader .bar i{display:block;height:100%;width:0;background:var(--ink);
+  animation:bar 1.3s cubic-bezier(.4,0,.2,1) .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes appear{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes bar{to{width:100%}}
 
 /* ================= curseur suiveur ================= */
 .cursor,.cursor-ring{
@@ -78,14 +102,14 @@ html.hot .cursor-ring{
   pointer-events:auto;
 }
 .monogram svg{width:clamp(48px,5vw,70px);height:auto}
-@media(max-width:620px){.monogram{display:none}}
+@media(max-width:620px){.top .monogram{display:none}}
 
 /* ================= hero ================= */
 .hero{
-  min-height:92vh;
+  min-height:min(94svh,880px);
   display:flex;align-items:flex-end;
-  padding-top:clamp(150px,20vw,280px);
-  padding-bottom:clamp(30px,3.4vw,52px);
+  padding-top:clamp(140px,17vw,230px);
+  padding-bottom:clamp(26px,3vw,46px);
 }
 /* l'etiquette s'aligne sur la premiere ligne du titre, pas sur la derniere */
 .hero-grid{display:grid;gap:30px;width:100%;align-items:start}
@@ -93,17 +117,35 @@ html.hot .cursor-ring{
 .hero .tag{padding-top:.42em}
 .hero h1{
   /* calibre pour qu'une ligne du titre tienne sur une seule ligne rendue */
-  font-size:clamp(2.1rem,4.7vw,4.1rem);
-  line-height:1.12;
-  letter-spacing:-.03em;
+  font-size:clamp(2rem,4.9vw,4.3rem);
+  line-height:1.09;
+  letter-spacing:-.032em;
 }
-.hero .where{
-  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-  padding-top:clamp(30px,3.6vw,50px);margin-top:clamp(50px,7vw,110px);
+/* le chapeau partage le bord gauche du titre : rien ne flotte */
+.lead{
+  margin-top:clamp(24px,2.8vw,40px);max-width:46ch;
+  font-size:clamp(1rem,1.2vw,1.1rem);color:var(--ink-2);line-height:1.62;
+}
+
+/* ================= la rangee de reperes ================= */
+/* Memes colonnes partout : sous le hero, et sous le stage. */
+.facts{
+  display:grid;gap:20px 40px;
+  margin-top:clamp(40px,5.6vw,84px);
+  padding-top:clamp(20px,2.4vw,30px);
   border-top:1px solid var(--line-soft);
-  font-size:.96rem;color:var(--ink-2);
 }
-.hero .where svg{width:17px;height:17px;flex:none;color:var(--cool)}
+@media(min-width:720px){
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .facts.four{grid-template-columns:repeat(4,1fr)}
+}
+.facts div{display:grid;gap:7px;align-content:start}
+.facts .k{
+  font-size:.67rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.facts .v{font-size:1rem;font-weight:700;font-stretch:92%;letter-spacing:-.01em}
+.facts .v.big{color:var(--cool)}
 
 /* une ligne de titre : le masque monte depuis le bas */
 .line{display:block;overflow:hidden}
@@ -120,15 +162,17 @@ html.loaded .line:nth-child(5) > span{transition-delay:.36s}
 
 /* ================= bandeau ================= */
 .strip{
-  border-block:1px solid var(--line);
-  overflow:hidden;padding-block:16px;
+  border-block:1px solid var(--line-soft);
+  overflow:hidden;padding-block:15px;
 }
-.strip .track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.strip .track{display:flex;width:max-content;animation:slide 56s linear infinite}
+/* une ligne fine en capitales largement espacees, pas un bandeau gras */
 .strip .track span{
-  font-size:clamp(1rem,2vw,1.5rem);font-weight:800;font-stretch:88%;
-  letter-spacing:-.02em;text-transform:uppercase;padding-inline:20px;white-space:nowrap;
+  font-size:.74rem;font-weight:600;font-stretch:96%;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);
+  padding-inline:13px;white-space:nowrap;
 }
-.strip .track i{font-style:normal;color:var(--cool)}
+.strip .track i{font-style:normal;color:var(--cool);padding-inline:7px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ================= tuiles de travail ================= */
@@ -405,3 +449,121 @@ html.anim .rv-d3.in{transition-delay:.21s}
 .case-next a:hover{padding-left:14px}
 .case-next .k{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
 .case-next .t{font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:800;font-stretch:88%;letter-spacing:-.03em}
+
+/* ================= bouton ================= */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:clamp(28px,3.2vw,44px);
+  padding:13px 24px;border:1px solid var(--line);border-radius:999px;
+  font-size:.73rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);background:transparent;
+  transition:background .4s cubic-bezier(.19,1,.22,1),color .4s,border-color .4s,gap .3s;
+}
+.btn:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink);gap:16px}
+.on-ink .btn{border-color:var(--line-on-ink);color:var(--on-ink)}
+.on-ink .btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.case-meta .btn{margin-top:0}
+
+/* ================= la marque d'un client ================= */
+/* Une pastille claire pour poser un logo sombre sur le fond noir. */
+.logo-chip{
+  display:inline-block;margin-top:22px;padding:11px 16px;
+  background:var(--paper);border-radius:7px;line-height:0;
+}
+.logo-chip img{width:clamp(116px,13vw,154px);height:auto}
+
+/* sur une tuile : le logo bascule en version claire quand le fond passe au noir */
+.tile .brand{
+  position:relative;display:block;width:100%;
+  height:clamp(30px,3.2vw,40px);margin-bottom:14px;
+}
+.tile .brand img{position:absolute;left:0;top:0;height:100%;width:auto;transition:opacity .45s}
+.tile .brand .on-dark{opacity:0}
+.tile:hover .brand .on-paper{opacity:0}
+.tile:hover .brand .on-dark{opacity:1}
+.tile .brand.round{height:clamp(52px,5.4vw,68px)}
+.tiles.two .tile p{max-width:44ch}
+
+/* deux tuiles larges, cote a cote */
+@media(min-width:760px){.tiles.two{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1160px){.tiles.two{grid-template-columns:repeat(2,1fr)}}
+
+/* ================= le bureau : un dossier par projet ================= */
+/* Trois colonnes, l'illustration au centre, les dossiers autour.
+   Sous 900px la grille se replie et l'illustration passe en tete. */
+.desk{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:clamp(24px,3.2vw,40px) clamp(14px,2vw,24px);
+  margin-top:clamp(26px,3.2vw,44px);
+  max-width:1040px;margin-inline:auto;
+}
+@media(min-width:560px){.desk{grid-template-columns:repeat(3,1fr)}}
+.desk .me{grid-column:1/-1;margin:0;display:grid;place-items:center;pointer-events:none}
+@media(min-width:900px){
+  .desk{grid-template-rows:auto minmax(170px,auto) auto}
+  .desk .me{grid-column:2;grid-row:2;align-self:center}
+}
+.desk .me img{
+  width:auto;height:clamp(180px,25vw,300px);
+  filter:drop-shadow(0 20px 34px rgba(15,15,14,.12));
+}
+@media(min-width:900px){.desk .me img{height:clamp(250px,29vw,400px)}}
+
+.folder{
+  display:grid;justify-items:center;align-content:start;gap:2px;
+  text-decoration:none;color:inherit;
+  padding:14px 8px 18px;border-radius:16px;
+  transition:background .3s, transform .5s cubic-bezier(.19,1,.22,1);
+}
+.folder .ico{display:block;width:clamp(78px,9vw,122px)}
+.folder .ico svg{width:100%;height:auto;display:block;overflow:visible}
+.folder .bk{fill:#8FBEE4}
+.folder .sh{
+  fill:#FCFAF6;stroke:rgba(15,15,14,.1);stroke-width:1;
+  transition:transform .5s cubic-bezier(.19,1,.22,1);
+}
+.folder .fr{
+  fill:#4B9BDB;stroke:rgba(255,255,255,.3);stroke-width:1;
+  transition:transform .5s cubic-bezier(.19,1,.22,1);
+}
+.folder .name{
+  margin-top:12px;padding:3px 9px;border-radius:5px;text-align:center;
+  font-size:.82rem;font-weight:700;font-stretch:94%;
+  transition:background .25s,color .25s;
+}
+.folder .what{
+  margin-top:3px;text-align:center;
+  font-size:.7rem;letter-spacing:.015em;color:var(--ink-3);
+}
+
+/* un leger desordre : les dossiers ne sont pas alignes au millimetre */
+.desk a:nth-of-type(1){transform:rotate(-1.8deg)}
+.desk a:nth-of-type(2){transform:rotate(1.3deg) translateY(12px)}
+.desk a:nth-of-type(3){transform:rotate(-.8deg) translateY(4px)}
+.desk a:nth-of-type(4){transform:rotate(1.7deg)}
+.desk a:nth-of-type(5){transform:rotate(-1.2deg) translateY(10px)}
+.desk a:nth-of-type(6){transform:rotate(.9deg) translateY(2px)}
+.desk a:nth-of-type(7){transform:rotate(-1.5deg) translateY(8px)}
+.desk a:nth-of-type(8){transform:rotate(1.1deg)}
+
+/* au survol : le dossier se redresse, se souleve, la feuille sort,
+   et le nom passe en selection — comme un fichier qu'on choisit */
+.desk a:hover,.desk a:focus-visible{
+  transform:translateY(-8px) rotate(0deg);
+  background:rgba(46,127,184,.07);
+}
+.folder:hover .sh,.folder:focus-visible .sh{transform:translateY(-10px)}
+.folder:hover .fr,.folder:focus-visible .fr{transform:translateY(2px)}
+.folder:hover .name,.folder:focus-visible .name{background:var(--cool);color:#fff}
+
+/* le dernier dossier, vide : tout le reste est sur GitHub */
+.folder.more .bk,.folder.more .fr{
+  fill:none;stroke:var(--line);stroke-width:1.6;stroke-dasharray:5 4;
+}
+.folder.more .sh{fill:none;stroke:none}
+.folder.more:hover .bk,.folder.more:hover .fr{stroke:var(--cool)}
+.folder.more:hover .sh,.folder.more:focus-visible .sh{transform:none}
+
+/* plusieurs boutons dans l'en-tete d'un projet */
+.case-meta .repo{display:flex;gap:10px;flex-wrap:wrap}

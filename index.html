@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nermine Khadhraoui</title>
-<meta name="description" content="Nermine Khadhraoui, 22 ans, data analyst en alternance et etudiante en Bachelor Data &amp; IA. Tableaux de bord, outils internes, automatisation et direction artistique.">
+<meta name="description" content="Nermine Khadhraoui, 22 ans, data analyst en alternance et etudiante en Bachelor Data &amp; IA. Tableaux de bord, outils internes, automatisation, IA et direction artistique.">
 <meta name="author" content="Nermine Khadhraoui">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nermine Khadhraoui">
-<meta property="og:description" content="22 ans, data analyst en alternance. J'aime creer, comprendre et me meler de tout.">
+<meta property="og:description" content="Je lis les donnees, je dessine les reponses, je construis les outils.">
 <meta property="og:url" content="https://nerminekh4.github.io/Portfolio/">
 <meta property="og:image" content="https://nerminekh4.github.io/Portfolio/assets/img/nermine.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,13 +36,19 @@
 </head>
 <body>
 
+<!-- ================= OUVERTURE ================= -->
+<!-- Le logo se dessine, le nom arrive, le trait se remplit, le rideau
+     se lève. Sans JavaScript, ce bloc n'apparaît jamais. -->
 <div class="loader" aria-hidden="true">
-  <svg class="mark" width="62" height="62" viewBox="0 0 62 62" aria-hidden="true">
-    <circle cx="31" cy="31" r="29" fill="none" stroke="#0F0F0E" stroke-width="2.6"/>
-    <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
-          font-weight="800" font-size="26" fill="#0F0F0E" letter-spacing="-1">NK</text>
-  </svg>
-  <div class="count">0</div>
+  <div class="loader-in">
+    <svg class="mark" viewBox="0 0 62 62">
+      <circle class="ring" cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <text class="nk" x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
+            font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
+    </svg>
+    <p class="who">Nermine Khadhraoui</p>
+    <span class="bar"><i></i></span>
+  </div>
 </div>
 
 <div class="progress" aria-hidden="true"></div>
@@ -73,40 +79,50 @@
       <div class="hero-grid">
         <p class="tag">Bonjour ! Moi c'est Nermine</p>
 
-        <h1>
-          <span class="line"><span>Une analyste de données</span></span>
-          <span class="line"><span>qui aime construire,</span></span>
-          <span class="line"><span>dessiner et se</span></span>
-          <span class="line"><span>mêler de tout</span></span>
-        </h1>
+        <div class="hero-main">
+          <h1>
+            <span class="line"><span>Je lis les données,</span></span>
+            <span class="line"><span>je dessine les réponses,</span></span>
+            <span class="line"><span>je construis les outils.</span></span>
+          </h1>
+          <p class="lead rv">
+            Mes journées tiennent entre un tableau de bord, un bout de code et
+            un carnet de croquis. C'est exactement là que je voulais être.
+          </p>
+        </div>
       </div>
 
-      <p class="where rv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke-linecap="round"/>
-        </svg>
-        Basée à Paris, France
-      </p>
+      <div class="facts rv">
+        <div><span class="k">Aujourd'hui</span><span class="v">Data analyst en alternance</span></div>
+        <div><span class="k">Formation</span><span class="v">Bachelor Data &amp; IA — HETIC</span></div>
+        <div><span class="k">Basée à</span><span class="v">Paris, France</span></div>
+      </div>
     </div>
   </section>
 
   <!-- ================= BANDEAU ================= -->
   <div class="strip" aria-hidden="true">
     <div class="track">
-      <span>Analyse de données <i>/</i> Outils internes <i>/</i> Automatisation &amp; IA <i>/</i> Identité visuelle <i>/</i> Développement web <i>/</i></span>
-      <span>Analyse de données <i>/</i> Outils internes <i>/</i> Automatisation &amp; IA <i>/</i> Identité visuelle <i>/</i> Développement web <i>/</i></span>
+      <span>Analyse de données <i>·</i> Tableaux de bord <i>·</i> Outils internes <i>·</i> Automatisation &amp; IA <i>·</i> Identité visuelle <i>·</i> Développement web <i>·</i></span>
+      <span>Analyse de données <i>·</i> Tableaux de bord <i>·</i> Outils internes <i>·</i> Automatisation &amp; IA <i>·</i> Identité visuelle <i>·</i> Développement web <i>·</i></span>
     </div>
   </div>
 
-  <!-- ================= LE TRAVAIL (NOIR) ================= -->
+  <!-- ================= L'ALTERNANCE (NOIR) ================= -->
   <section class="band on-ink" id="travail">
     <div class="wrap">
       <div class="sec">
-        <p class="tag rv">En alternance — chez BestCall</p>
+        <div class="rv">
+          <p class="tag">Alternance — depuis 2025</p>
+          <span class="logo-chip">
+            <img src="assets/img/logo-mybestpro.png" alt="MyBestPro" width="600" height="112" loading="lazy">
+          </span>
+        </div>
         <div class="rv rv-d1">
-          <h2>Ma mission, c'est la donnée.<br>Mon travail, c'est tout le reste aussi.</h2>
-          <p class="intro">Data analyst chez MyBestPro, en mission auprès de BestCall, un centre de contacts. Je travaille au contact direct de sa fondatrice, et je l'aide sur à peu près tout.</p>
+          <h2>Un an à construire les outils<br>d'un centre de contacts.</h2>
+          <p class="intro">Data analyst chez MyBestPro, en mission chez BestCall. Je travaille
+          directement avec la fondatrice : tableaux de bord, outils internes, automatisation,
+          identité visuelle et site web.</p>
         </div>
       </div>
     </div>
@@ -115,48 +131,72 @@
       <div class="tiles">
 
         <article class="tile rv">
-          <p class="no">01 — Ma mission</p>
+          <p class="no">01 — Pilotage</p>
           <h3>Tableaux de bord mensuels</h3>
-          <p>La progression des conseillères et les chiffres de l'entreprise, chaque mois. Lus en interne pour piloter, et devant les clients.</p>
+          <p>La progression des conseillères et les chiffres de l'entreprise, chaque mois. Lus en interne pour décider, et devant les clients.</p>
           <div class="tools"><span>Python</span><span>HTML/CSS/JS</span><span>Dataviz</span></div>
         </article>
 
         <article class="tile rv rv-d1">
           <p class="no">02 — Outil interne</p>
-          <h3>Coaching des conseillères</h3>
-          <p>Accompagner les conseillères dans la durée, au lieu de constater après coup.</p>
+          <h3>Suivi &amp; coaching des conseillères</h3>
+          <p>Objectifs, progression, points d'attention : un accompagnement dans la durée, au lieu de constater après coup.</p>
           <div class="tools"><span>Python</span><span>Web</span><span>Analyse</span></div>
         </article>
 
         <article class="tile rv rv-d2">
           <p class="no">03 — Outil interne</p>
           <h3>Absences, retards &amp; salaires</h3>
-          <p>Les conseillères déclarent et consultent. La responsable calcule les primes et sort les factures.</p>
+          <p>Les conseillères déclarent et consultent. La responsable calcule les primes et édite les factures, sans ressaisie.</p>
           <div class="tools"><span>Python</span><span>Web</span><span>Automatisation</span></div>
         </article>
 
         <article class="tile rv">
           <p class="no">04 — Automatisation</p>
-          <h3>L'IA contre les tâches ingrates</h3>
-          <p>Repérer ce qui se répète, et l'automatiser. Du temps rendu à quelqu'un.</p>
+          <h3>L'IA sur les tâches ingrates</h3>
+          <p>Repérer ce qui se répète dans la journée d'une équipe, et le confier à un agent. Du temps rendu aux gens.</p>
           <div class="tools"><span>LLM</span><span>Agents</span><span>Python</span></div>
         </article>
 
         <article class="tile rv rv-d1">
           <p class="no">05 — Identité</p>
           <h3>Le logo, refait</h3>
-          <p>L'ancien ne servait pas l'entreprise. Redessiné, puis décliné en direction artistique.</p>
+          <p>L'ancien ne servait plus l'entreprise. Redessiné, puis décliné en direction artistique complète.</p>
           <div class="tools"><span>Logo</span><span>Direction artistique</span></div>
         </article>
 
         <article class="tile rv rv-d2">
           <p class="no">06 — Développement</p>
           <h3>Le site, recodé</h3>
-          <p>Il était sous WordPress. Je l'ai repris sous Astro : 35 pages en cinq langues, générées depuis une seule route.</p>
+          <p>Il était sous WordPress. Repris sous Astro : 35 pages en cinq langues, générées depuis une seule route.</p>
           <div class="tools"><span>Astro</span><span>i18n</span><span>CSS</span><span>Netlify</span></div>
         </article>
 
       </div>
+    </div>
+  </section>
+
+  <!-- ================= LE STAGE ================= -->
+  <section class="band-sm" id="stage">
+    <div class="wrap">
+      <div class="sec">
+        <p class="tag rv">Stage — été 2025, TALYS</p>
+        <div class="rv rv-d1">
+          <h2>Vérifier une pièce d'identité<br>en moins de trente secondes.</h2>
+          <p class="intro">J'y ai développé le module KYC : l'image est nettoyée, l'OCR lit le
+          document, la reconnaissance faciale le compare à l'utilisateur, et un contrôle de
+          vivacité écarte les photos de photos.</p>
+        </div>
+      </div>
+
+      <div class="facts four rv">
+        <div><span class="k">Lecture</span><span class="v">OCR &amp; contrôle qualité d'image</span></div>
+        <div><span class="k">Identité</span><span class="v">Reconnaissance faciale &amp; vivacité</span></div>
+        <div><span class="k">Orchestration</span><span class="v">n8n, branché aux outils internes</span></div>
+        <div><span class="k">Résultat</span><span class="v big">−70 % de temps de traitement</span></div>
+      </div>
+
+      <a class="btn rv" href="projets/stage-kyc.html">Ouvrir le projet <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -166,7 +206,9 @@
       <div class="sec">
         <p class="tag rv">À propos — le parcours</p>
         <div class="rv rv-d1">
-          <h2>Un détour par l'architecture,<br>et c'est tant mieux.</h2>
+          <h2>J'ai d'abord appris<br>à dessiner des bâtiments.</h2>
+          <p class="intro">Un an d'architecture à Tunis, puis Paris et la data. Je n'ai rien
+          laissé derrière : le dessin, la structure, l'habitude de penser un projet en entier.</p>
         </div>
       </div>
 
@@ -185,26 +227,26 @@
           </div>
 
           <div class="turn rv">
-            <span class="yr">Le bac</span>
+            <span class="yr">2023</span>
             <div>
-              <h3>Sciences de la nature</h3>
+              <h3>Baccalauréat scientifique</h3>
               <p>Diplôme canadien, à l'École Canadienne de Tunis. La rigueur vient de là.</p>
             </div>
           </div>
 
           <div class="turn rv">
-            <span class="yr">Un an</span>
+            <span class="yr">2023 — 2024</span>
             <div>
-              <h3>Architecture, en Tunisie</h3>
+              <h3>Architecture, à Tunis</h3>
               <p>J'ai voulu être architecte, je suis allée voir. Ce n'était pas ça — mais j'en ai gardé l'œil, le dessin, et le réflexe de penser un projet en entier.</p>
             </div>
           </div>
 
           <div class="turn rv">
-            <span class="yr">Puis Paris</span>
+            <span class="yr">2024 — 2027</span>
             <div>
               <h3>Bachelor Data &amp; IA, HETIC</h3>
-              <p>J'ai déménagé pour reprendre dans la data. Les deux moitiés s'y sont rejointes.</p>
+              <p>J'ai déménagé à Paris pour reprendre dans la data. Les deux moitiés s'y sont rejointes.</p>
             </div>
           </div>
 
@@ -212,7 +254,7 @@
             <span class="yr">Aujourd'hui</span>
             <div>
               <h3>Data analyst, et bien plus</h3>
-              <p>Les premiers mois, je ne faisais que de l'analyse, et je m'ennuyais. Depuis que je touche à tout, plus du tout.</p>
+              <p>Les premiers mois, je ne faisais que de l'analyse. Depuis que je touche à tout — produit, design, code — je ne m'ennuie plus une seconde.</p>
             </div>
           </div>
         </div>
@@ -220,67 +262,125 @@
     </div>
   </section>
 
-  <!-- ================= PROJETS ================= -->
+  <!-- ================= PROJETS ACADÉMIQUES — LE BUREAU ================= -->
   <section class="band-sm" id="projets">
     <div class="wrap">
       <div class="sec">
-        <p class="tag rv">Projets — github.com/nerminekh4</p>
+        <p class="tag rv">Projets académiques — Bachelor Data &amp; IA</p>
         <div class="rv rv-d1">
           <h2>Ce que je construis pour apprendre.</h2>
-          <p class="intro">Les projets du Bachelor. Le code est public.</p>
+          <p class="intro">Sept projets, un dossier chacun. Ouvrez-en un : il y a le problème
+          posé, ce que j'ai fait, et la pile technique. Le code est public.</p>
+        </div>
+      </div>
+
+      <div class="desk rv">
+        <figure class="me">
+          <img src="assets/img/avatar.png" alt="Illustration de Nermine présentant ses projets"
+               width="720" height="926" loading="lazy">
+        </figure>
+
+        <a class="folder" href="projets/climacity-paris.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">ClimaCity_Paris</span>
+          <span class="what">Spark · Delta Lake · MLflow</span>
+        </a>
+
+        <a class="folder" href="projets/storygrow.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">StoryGrow</span>
+          <span class="what">Streamlit · LLM · images</span>
+        </a>
+
+        <a class="folder" href="projets/agentic-expense-agent.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">Expense_Agent</span>
+          <span class="what">Vision · FastAPI · Sheets</span>
+        </a>
+
+        <a class="folder" href="projets/handcrafted-google-lens.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">Google_Lens</span>
+          <span class="what">Vision · prompt séparé</span>
+        </a>
+
+        <a class="folder" href="projets/anidata-lab.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">AniData_Lab</span>
+          <span class="what">Airflow · Elasticsearch</span>
+        </a>
+
+        <a class="folder" href="projets/forge-optipick.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">Forge_OptiPick</span>
+          <span class="what">Optimisation · équipe de 4</span>
+        </a>
+
+        <a class="folder" href="projets/knn-from-scratch.html">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">KNN_from_scratch</span>
+          <span class="what">Python pur, sans librairie</span>
+        </a>
+
+        <a class="folder more" href="https://github.com/nerminekh4">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 120 96"><path class="bk" d="M3 20a9 9 0 0 1 9-9h30.6a9 9 0 0 1 6.4 2.6l6.4 6.4H108a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/><rect class="sh" x="24" y="20" width="72" height="42" rx="3"/><path class="fr" d="M3 36h114v46a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9z"/></svg>
+          </span>
+          <span class="name">Tout le reste</span>
+          <span class="what">github.com/nerminekh4</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETS CLIENTS ================= -->
+  <section class="band-sm" id="clients">
+    <div class="wrap">
+      <div class="sec">
+        <p class="tag rv">Projets client</p>
+        <div class="rv rv-d1">
+          <h2>Deux sites, de la première<br>maquette à la mise en ligne.</h2>
         </div>
       </div>
     </div>
 
     <div class="wrap">
-      <div class="tiles">
+      <div class="tiles two">
 
-        <a class="tile rv" href="projets/agentic-expense-agent.html">
-          <p class="no">Agent IA — déployé</p>
-          <h3>Agentic Expense Agent</h3>
-          <p>On photographie un ticket. Un modèle de vision en extrait les montants, les propose à corriger, puis écrit la ligne dans le Sheet de la comptabilité.</p>
-          <span class="go">Ouvrir le projet →</span>
-        </a>
-
-        <a class="tile rv rv-d1" href="projets/handcrafted-google-lens.html">
-          <p class="no">Vision par ordinateur</p>
-          <h3>Handcrafted Google Lens</h3>
-          <p>On prend une photo, un modèle de vision décrit ce qu'il voit. Le prompt vit à part, pour changer de rôle sans toucher au code.</p>
-          <span class="go">Ouvrir le projet →</span>
-        </a>
-
-        <a class="tile rv rv-d2" href="projets/anidata-lab.html">
-          <p class="no">Ingénierie de données</p>
-          <h3>AniData Lab</h3>
-          <p>Un pipeline complet : nettoyage, indexation dans Elasticsearch, visualisation sous Grafana, orchestration par Airflow. Le tout conteneurisé.</p>
-          <span class="go">Ouvrir le projet →</span>
-        </a>
-
-        <a class="tile rv" href="projets/forge-optipick.html">
-          <p class="no">Optimisation — équipe de 4</p>
-          <h3>Forge OptiPick</h3>
-          <p>Organiser la préparation de commandes dans un entrepôt où cohabitent humains, robots et chariots. Posé comme un problème d'optimisation.</p>
-          <span class="go">Ouvrir le projet →</span>
-        </a>
-
-        <a class="tile rv rv-d1" href="projets/knn-from-scratch.html">
-          <p class="no">Machine learning</p>
-          <h3>KNN from scratch</h3>
-          <p>Un classifieur écrit en Python pur, sans numpy ni scikit-learn. Distances, vote majoritaire, matrice de confusion : tout à la main.</p>
-          <span class="go">Ouvrir le projet →</span>
-        </a>
-
-        <a class="tile rv rv-d2" href="projets/bestcall.html">
-          <p class="no">Site d'entreprise — 5 langues</p>
+        <a class="tile rv" href="projets/bestcall.html">
+          <span class="brand" aria-hidden="true">
+            <img class="on-paper" src="assets/img/logo-bestcall.png" alt="" width="520" height="199" loading="lazy">
+            <img class="on-dark" src="assets/img/logo-bestcall-blanc.png" alt="" width="520" height="200" loading="lazy">
+          </span>
+          <p class="no">Refonte — 5 langues</p>
           <h3>BestCall</h3>
-          <p>La refonte du site, recodée sous Astro : 35 pages générées depuis une seule route, en français, portugais, anglais, espagnol et allemand. Aucun texte dans le code.</p>
+          <p>La refonte du site, recodée sous Astro : 35 pages générées depuis une seule route,
+          en français, portugais, anglais, espagnol et allemand. Aucun texte dans le code.</p>
           <span class="go">Ouvrir le projet →</span>
         </a>
 
-        <a class="tile rv" href="projets/o-pain-dore.html">
-          <p class="no">Projet client</p>
-          <h3>O Pain Doré</h3>
-          <p>Site vitrine conçu et développé pour une boulangerie, de la structure à la mise en ligne.</p>
+        <a class="tile rv rv-d1" href="projets/o-pain-dore.html">
+          <span class="brand round" aria-hidden="true">
+            <img src="assets/img/logo-opaindore.png" alt="" width="620" height="629" loading="lazy">
+          </span>
+          <p class="no">Site vitrine — en ligne</p>
+          <h3>Ô Pain Doré</h3>
+          <p>Le site d'une boulangerie-pâtisserie de Tunis : la carte filtrable, les gâteaux,
+          l'espace, les avis. Conçu, développé et mis en ligne.</p>
           <span class="go">Ouvrir le projet →</span>
         </a>
 
@@ -304,7 +404,8 @@
     <div class="footer-grid">
 
       <nav class="footer-nav" aria-label="Pied de page">
-        <a href="#travail">Le travail</a>
+        <a href="#travail">L'alternance</a>
+        <a href="#stage">Le stage</a>
         <a href="#parcours">À propos</a>
         <a href="#projets">Les projets</a>
       </nav>
@@ -351,7 +452,6 @@
     </div>
   </div>
 </footer>
-
 
 <script src="assets/js/main.js"></script>
 </body>
