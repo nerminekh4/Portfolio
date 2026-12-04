@@ -108,7 +108,7 @@ html.hot .cursor-ring{
 .hero{
   min-height:min(94svh,880px);
   display:flex;align-items:flex-end;
-  padding-top:clamp(140px,17vw,230px);
+  padding-top:clamp(104px,17vw,230px);
   padding-bottom:clamp(26px,3vw,46px);
 }
 /* l'etiquette s'aligne sur la premiere ligne du titre, pas sur la derniere */
@@ -117,7 +117,7 @@ html.hot .cursor-ring{
 .hero .tag{padding-top:.42em}
 .hero h1{
   /* deux lignes seulement : le nom peut prendre toute la colonne */
-  font-size:clamp(2.6rem,8.4vw,7.6rem);
+  font-size:clamp(3.05rem,13.4vw,7.6rem);
   line-height:.96;
   letter-spacing:-.038em;
 }
@@ -514,7 +514,7 @@ html.anim .rv-d3.in{transition-delay:.21s}
   .desk .me{grid-column:2;grid-row:2;align-self:center}
 }
 .desk .me img{
-  width:auto;height:clamp(180px,25vw,300px);
+  width:auto;height:clamp(200px,44vw,300px);
   filter:drop-shadow(0 20px 34px rgba(15,15,14,.12));
 }
 @media(min-width:900px){.desk .me img{height:clamp(250px,29vw,400px)}}
@@ -620,7 +620,7 @@ html.anim .rv-d3.in{transition-delay:.21s}
 .sheet h3{font-size:clamp(1.2rem,1.65vw,1.48rem);margin-top:2px}
 .sheet .scribble{display:block;width:clamp(84px,9vw,118px);height:9px;margin-top:2px}
 .sheet .scribble path{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-linecap:round}
-.sheet .txt{font-size:.93rem;color:var(--ink-2);line-height:1.6;max-width:36ch;margin-top:6px}
+.sheet .txt{font-size:.95rem;color:var(--ink-2);line-height:1.6;max-width:36ch;margin-top:6px}
 /* la pile, en texte simple : des pastilles feraient trop interface */
 .sheet .tools{
   margin-top:auto;padding-top:22px;
@@ -677,4 +677,33 @@ html.anim .board .note.rv.in:hover,.board .note:hover{
 @media(min-width:960px){
   .hero-grid{grid-template-columns:1.5fr 1fr;gap:clamp(28px,3.6vw,60px);align-items:end}
   .hero-shot{margin:0;justify-self:end;align-self:end;max-width:none}
+}
+
+/* ================= telephone ================= */
+/* La photo du hero va d'un bord a l'autre : sur un ecran etroit,
+   les marges lui prenaient un quart de la largeur. */
+@media(max-width:759px){
+  .hero-shot{
+    width:100vw;max-width:100vw;
+    margin-left:calc(var(--gutter) * -1);
+    margin-right:calc(var(--gutter) * -1);
+  }
+}
+
+/* Les schemas des pages projet sont dessines large : plutot que de les
+   reduire jusqu'a l'illisible, on les laisse a leur taille et on fait
+   glisser. */
+@media(max-width:760px){
+  .shot.diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .shot.diagram svg{width:680px;max-width:none}
+  .shot.diagram figcaption{position:sticky;left:0;max-width:calc(100vw - var(--gutter) * 2)}
+  .shot.diagram figcaption::after{content:" — faites glisser pour voir le schéma en entier"}
+}
+
+/* Sur un ecran tactile, le survol reste colle apres le doigt :
+   on ne l'applique qu'aux appareils qui ont vraiment un pointeur. */
+@media(hover:none){
+  .board .note:hover{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))}
+  html.anim .board .note.rv.in:hover{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))}
+  .turn:hover{background:transparent}
 }
