@@ -678,23 +678,27 @@ html.anim .hero .hero-shot.rv.in{opacity:1;transform:rotate(-1.8deg)}
 }
 
 /* ================= let's connect ================= */
-/* Trois lignes, une par maniere de me joindre. */
-.connect .lines{display:grid;border-top:1px solid var(--line)}
-.connect .line-row{
-  display:grid;grid-template-columns:auto 1fr auto;gap:14px 28px;align-items:baseline;
-  padding-block:clamp(20px,2.4vw,30px);border-bottom:1px solid var(--line);
-  text-decoration:none;color:inherit;
-  transition:padding-left .45s cubic-bezier(.19,1,.22,1),background .45s;
+/* Une adresse, soulignee a la main, et deux liens. Rien de plus. */
+.mailto{
+  display:inline-block;margin-top:clamp(30px,4vw,54px);
+  text-decoration:none;color:var(--ink);
+  font-size:clamp(1.15rem,3.1vw,2.6rem);font-weight:800;font-stretch:88%;
+  letter-spacing:-.03em;line-height:1.1;word-break:break-word;
+  transition:color .3s;
 }
-@media(max-width:620px){.connect .line-row{grid-template-columns:1fr auto}}
-.connect .line-row:hover{padding-left:18px;background:rgba(46,127,184,.05)}
-.connect .line-row .k{
-  font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-3);min-width:6.5em;
+.mailto .scribble{
+  display:block;width:100%;height:11px;margin-top:4px;
+  transition:transform .45s cubic-bezier(.19,1,.22,1);
 }
-.connect .line-row .v{
-  font-size:clamp(1.15rem,2.4vw,1.9rem);font-weight:800;font-stretch:88%;
-  letter-spacing:-.025em;word-break:break-word;
+.mailto .scribble path{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-linecap:round}
+.mailto:hover .scribble{transform:translateX(7px) scaleY(1.3)}
+
+.elsewhere{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:clamp(26px,3vw,40px)}
+.elsewhere a{
+  text-decoration:none;color:var(--ink-2);
+  font-size:.76rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:color .3s,gap .3s;
 }
-.connect .line-row .go{font-size:1.1rem;color:var(--cool);transition:transform .35s}
-.connect .line-row:hover .go{transform:translateX(5px)}
+.elsewhere a span{color:var(--cool)}
+.elsewhere a:hover{color:var(--ink);gap:13px}
