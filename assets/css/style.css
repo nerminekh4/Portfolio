@@ -569,8 +569,9 @@ html.anim .rv-d3.in{transition-delay:.21s}
 .case-meta .repo{display:flex;gap:10px;flex-wrap:wrap}
 
 /* ================= le tableau de l'alternance ================= */
-/* Les six missions sont des papiers punaises sur un fond noir : chacun
-   de travers, tenu par une pince. Au survol, le papier se redresse. */
+/* Les six missions sont des feuilles de papier posees de travers sur un
+   fond noir, tenues par une pince. Bords decoupes a la main, grain de
+   papier, numero ecrit a la main : rien d'aligne au millimetre. */
 .board{
   display:grid;grid-template-columns:1fr;
   gap:clamp(48px,5.4vw,78px) clamp(18px,2.4vw,34px);
@@ -579,76 +580,121 @@ html.anim .rv-d3.in{transition-delay:.21s}
 @media(min-width:620px){.board{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1060px){.board{grid-template-columns:repeat(3,1fr)}}
 
-.note{
-  position:relative;
-  background:var(--paper);color:var(--ink);
-  padding:clamp(30px,2.8vw,38px) clamp(22px,2.2vw,30px) clamp(26px,2.4vw,32px);
-  display:flex;flex-direction:column;gap:8px;
-  box-shadow:0 22px 44px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.35);
-  transition:transform .55s cubic-bezier(.19,1,.22,1), box-shadow .55s;
+.note{position:relative;display:flex;transition:transform .55s cubic-bezier(.19,1,.22,1)}
+
+/* la feuille elle-meme : c'est elle qui porte la decoupe et l'ombre.
+   L'ombre est posee en filtre, et non en box-shadow, pour qu'elle
+   suive le contour irregulier du papier. */
+.sheet{
+  position:relative;flex:1;
+  display:flex;flex-direction:column;gap:7px;
+  padding:clamp(30px,2.8vw,38px) clamp(22px,2.2vw,30px) clamp(28px,2.6vw,34px);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+  background-blend-mode:multiply;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.42)) drop-shadow(0 2px 3px rgba(0,0,0,.3));
+  transition:filter .55s;
 }
-/* le bas du papier prend un peu d'ombre, comme s'il se cornait */
-.note::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;
-  background:linear-gradient(to top, rgba(15,15,14,.07), transparent);
+/* le bas de la feuille prend un peu d'ombre, comme si elle se cornait */
+.sheet::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:38px;pointer-events:none;
+  background:linear-gradient(to top, rgba(15,15,14,.09), transparent);
 }
-.note .no{
-  font-size:.71rem;font-weight:700;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--ink-3);
+
+/* le numero, ecrit a la main */
+.sheet .no{
+  font-family:"Caveat","Segoe Script",cursive;
+  font-size:1.16rem;font-weight:600;line-height:1.1;
+  letter-spacing:.01em;text-transform:none;color:var(--ink-2);
 }
-.note h3{font-size:clamp(1.2rem,1.65vw,1.48rem);margin-top:3px}
-.note .scribble{display:block;width:clamp(84px,9vw,118px);height:9px;margin-top:1px}
-.note .scribble path{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-linecap:round}
-.note > p:not(.no){font-size:.93rem;color:var(--ink-2);line-height:1.6;max-width:36ch;margin-top:5px}
-.note .tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:22px}
-.note .tools span{
-  font-size:.67rem;font-weight:600;letter-spacing:.04em;
-  border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink-2);
+.sheet h3{font-size:clamp(1.2rem,1.65vw,1.48rem);margin-top:2px}
+.sheet .scribble{display:block;width:clamp(84px,9vw,118px);height:9px;margin-top:2px}
+.sheet .scribble path{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-linecap:round}
+.sheet .txt{font-size:.93rem;color:var(--ink-2);line-height:1.6;max-width:36ch;margin-top:6px}
+/* la pile, en texte simple : des pastilles feraient trop interface */
+.sheet .tools{
+  margin-top:auto;padding-top:22px;
+  font-size:.74rem;font-weight:600;letter-spacing:.05em;color:var(--ink-3);
 }
 
 /* la pince */
 .clip{
-  position:absolute;top:-21px;left:50%;z-index:2;line-height:0;
+  position:absolute;top:-21px;left:50%;z-index:3;line-height:0;
   width:clamp(44px,4.4vw,58px);transform:translateX(-50%);
 }
 .clip svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55))}
 
-/* chacun posé un peu de travers, la pince jamais au même endroit */
-.board .note:nth-child(1){transform:rotate(-2.7deg)}
-.board .note:nth-child(2){transform:rotate(1.9deg) translateY(10px)}
-.board .note:nth-child(3){transform:rotate(-1.4deg) translateY(4px)}
-.board .note:nth-child(4){transform:rotate(2.4deg)}
-.board .note:nth-child(5){transform:rotate(-2deg) translateY(8px)}
-.board .note:nth-child(6){transform:rotate(1.5deg) translateY(2px)}
+/* chaque feuille a sa propre inclinaison, sa teinte et sa decoupe */
+.board .note:nth-child(1){--rot:-2.9deg;--dy:0px}
 .board .note:nth-child(1) .clip{left:31%}
-.board .note:nth-child(2) .clip{left:62%}
+.board .note:nth-child(1) .sheet{background-color:var(--paper);clip-path:polygon(0.83% 1.04%, 99.9% 0%, 100% 98.3%, 84% 99.27%, 68% 98.96%, 52% 99.15%, 36% 98.43%, 20% 98.55%, 0.4% 98.67%)}
+.board .note:nth-child(2){--rot:2.1deg;--dy:14px}
+.board .note:nth-child(2) .clip{left:63%}
+.board .note:nth-child(2) .sheet{background-color:#EFE9DC;clip-path:polygon(0.41% 0.03%, 99.18% 0%, 100% 99.05%, 84% 98.96%, 68% 99.12%, 52% 99.52%, 36% 98.85%, 20% 98.3%, 0.7% 99.11%)}
+.board .note:nth-child(3){--rot:-1.5deg;--dy:5px}
 .board .note:nth-child(3) .clip{left:44%}
-.board .note:nth-child(4) .clip{left:68%}
+.board .note:nth-child(3) .sheet{background-color:#E9E3D6;clip-path:polygon(0.59% 0.68%, 99.97% 0%, 100% 98.64%, 84% 99.57%, 68% 98.86%, 52% 99.23%, 36% 99.39%, 20% 98.77%, 0.08% 98.97%)}
+.board .note:nth-child(4){--rot:2.6deg;--dy:2px}
+.board .note:nth-child(4) .clip{left:69%}
+.board .note:nth-child(4) .sheet{background-color:#E3EAF1;clip-path:polygon(0.65% 0.65%, 99.5% 0%, 100% 98.97%, 84% 98.53%, 68% 98.52%, 52% 98.78%, 36% 99.67%, 20% 98.55%, 0.1% 98.52%)}
+.board .note:nth-child(5){--rot:-2.2deg;--dy:11px}
 .board .note:nth-child(5) .clip{left:36%}
+.board .note:nth-child(5) .sheet{background-color:#F1EDE3;clip-path:polygon(0.04% 0.3%, 99.62% 0%, 100% 99.18%, 84% 98.8%, 68% 98.87%, 52% 98.72%, 36% 98.75%, 20% 99.6%, 0.49% 98.71%)}
+.board .note:nth-child(6){--rot:1.7deg;--dy:6px}
 .board .note:nth-child(6) .clip{left:55%}
-.board .note:nth-child(2){background:#EEE8DB}
-.board .note:nth-child(3){background:var(--paper-2)}
-.board .note:nth-child(4){background:#E1E9F1}
-.board .note:nth-child(6){background:var(--paper-3)}
+.board .note:nth-child(6) .sheet{background-color:#E7E1D3;clip-path:polygon(0.1% 0.86%, 99.74% 0%, 100% 99.19%, 84% 98.63%, 68% 99.18%, 52% 99.85%, 36% 99.27%, 20% 99.9%, 0.15% 99.57%)}
 
-.board .note:hover{
-  transform:rotate(0deg) translateY(-10px);
-  box-shadow:0 36px 64px rgba(0,0,0,.58), 0 4px 10px rgba(0,0,0,.4);
+/* La revelation au defilement remet transform a zero : ici elle doit
+   garder l'inclinaison du papier, sinon tout se realigne au millimetre. */
+html.anim .board .note.rv{opacity:0;transform:translateY(34px) rotate(var(--rot,0deg))}
+html.anim .board .note.rv.in{
+  opacity:1;transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg));
+}
+.board .note{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))}
+html.anim .board .note.rv.in:hover,.board .note:hover{
+  transform:translateY(-10px) rotate(0deg);
+}
+.board .note:hover .sheet{
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.35));
 }
 
-/* la photo, épinglée elle aussi */
-.pinned{
-  position:relative;margin:clamp(28px,3.2vw,44px) 0 0;
-  max-width:392px;transform:rotate(-1.7deg);
+/* ================= la photo du hero ================= */
+/* Epinglee elle aussi, dans la colonne de gauche, sous la salutation. */
+.hero-shot{
+  position:relative;margin:clamp(26px,3vw,40px) 0 0;
+  max-width:360px;transform:rotate(-1.8deg);
 }
-/* a partir de 1100px la photo prend sa propre colonne, a droite du chapeau :
-   plus de vide entre l'en-tete et le tableau */
-@media(min-width:1100px){
-  #travail .sec{grid-template-columns:.8fr 1.5fr .95fr;gap:clamp(26px,2.8vw,48px)}
-  .pinned{margin-top:24px;max-width:none}
-}
-.pinned .mac{width:100%;height:auto;display:block;box-shadow:0 26px 52px rgba(0,0,0,.5)}
-.pinned .clip{top:-19px;left:37%}
+html.anim .hero .hero-shot.rv{opacity:0;transform:translateY(30px) rotate(-1.8deg)}
+html.anim .hero .hero-shot.rv.in{opacity:1;transform:rotate(-1.8deg)}
+.hero-shot img{width:100%;height:auto;display:block;box-shadow:0 22px 44px rgba(15,15,14,.16)}
+.hero-shot .clip{top:-19px;left:36%}
 
-/* le tableau se resserre sous l'en-tete : la photo occupe deja la colonne */
-#travail .sec{margin-bottom:clamp(26px,2.8vw,42px)}
+@media(min-width:960px){
+  .hero-grid{align-items:start}
+  .hero-grid > .tag{grid-column:1;grid-row:1}
+  .hero-shot{grid-column:1;grid-row:2}
+  .hero-main{grid-column:2;grid-row:1 / span 2}
+}
+
+/* ================= let's connect ================= */
+/* Trois lignes, une par maniere de me joindre. */
+.connect .lines{display:grid;border-top:1px solid var(--line)}
+.connect .line-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px 28px;align-items:baseline;
+  padding-block:clamp(20px,2.4vw,30px);border-bottom:1px solid var(--line);
+  text-decoration:none;color:inherit;
+  transition:padding-left .45s cubic-bezier(.19,1,.22,1),background .45s;
+}
+@media(max-width:620px){.connect .line-row{grid-template-columns:1fr auto}}
+.connect .line-row:hover{padding-left:18px;background:rgba(46,127,184,.05)}
+.connect .line-row .k{
+  font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);min-width:6.5em;
+}
+.connect .line-row .v{
+  font-size:clamp(1.15rem,2.4vw,1.9rem);font-weight:800;font-stretch:88%;
+  letter-spacing:-.025em;word-break:break-word;
+}
+.connect .line-row .go{font-size:1.1rem;color:var(--cool);transition:transform .35s}
+.connect .line-row:hover .go{transform:translateX(5px)}

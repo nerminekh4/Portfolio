@@ -13,6 +13,20 @@
   var root = document.documentElement;
   var animated = root.classList.contains('anim');
 
+  /* ================= on ouvre toujours en haut ================= */
+  /* Le navigateur rétablit la position de défilement de la visite
+     précédente. Pendant que le rideau couvre l'écran on ne le voit pas,
+     et la page se découvre au milieu du parcours. On le désactive. */
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch (e) {}
+
+  function toTop() {
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }
+  toTop();
+  window.addEventListener('load', toTop);
+
   /* ================= préchargeur ================= */
   function revealPage() {
     root.classList.add('loaded');
