@@ -1,81 +1,65 @@
 # Portfolio
 
-Portfolio personnel de **Nermine Khadhraoui** — data analyst en alternance, étudiante en Bachelor Data & IA à HETIC.
+Portfolio de **Nermine Khadhraoui** : data analyst en alternance, étudiante en Bachelor Data & IA à HETIC.
 
-Site statique, sans dépendance ni build. HTML, CSS et JavaScript natif.
+Site statique, sans dépendance ni étape de build : HTML, CSS et JavaScript natif. En ligne sur
+**https://nerminekh4.github.io/Portfolio/** (GitHub Pages, branche `main`, mise à jour une à deux minutes après chaque push).
 
-## Mise en ligne
+## Ce qu'on y trouve
 
-GitHub Pages construit le site depuis la branche `main`. Chaque `git push`
-le met à jour une à deux minutes plus tard.
+| Page | Contenu |
+|---|---|
+| `index.html` | Le hero (un MacBook en 3D qui s'ouvre et écrit ma phrase), ce que je fais aujourd'hui, les deux sites clients dans un Mac et un iPhone, les projets data et IA, le contact |
+| `a-propos.html` | Le parcours, ce que je sais faire |
+| `projets/*.html` | Une page par projet : aperçu visuel, le problème, ce que j'ai fait, le résultat, comment ça marche, ce que ça m'a appris, les outils |
 
-Le site est en ligne : **https://nerminekh4.github.io/Portfolio/**
-
-### Domaine personnalisé (optionnel)
-
-Pour utiliser un nom de domaine, il faut d'abord l'acheter, puis créer ces
-enregistrements chez le registrar :
-
-   | Type | Nom | Valeur |
-   |---|---|---|
-   | `A` | `@` | `185.199.108.153` |
-   | `A` | `@` | `185.199.109.153` |
-   | `A` | `@` | `185.199.110.153` |
-   | `A` | `@` | `185.199.111.153` |
-   | `CNAME` | `www` | `nerminekh4.github.io` |
-
-Seulement ensuite : **Settings → Pages → Custom domain**, puis **Enforce HTTPS**
-une fois le certificat émis. Renseigner le domaine avant que le DNS ne pointe
-vers GitHub rend le site inaccessible, y compris à l'adresse `github.io`.
+Projets présentés : BestCall, Ô Pain Doré, BestDesk, Espace gestion Ô Pain Doré, AniData Lab,
+ClimaCity Paris, Expense Agent, StoryGrow, et le stage chez TALYS (vérification d'identité).
+Les anciennes pages Google Lens, KNN et Forge OptiPick redirigent vers la page qui les remplace.
 
 ## Structure
 
 ```
 .
-├── index.html              Page d'accueil
-├── projets/                Une page par projet (10)
+├── index.html               Accueil (écrit à la main)
+├── a-propos.html            Généré par outils/generer_pages.py
+├── projets/                 Une page par projet, générée
 ├── assets/
-│   ├── css/
-│   │   ├── tokens.css      Couleurs, polices, rythme, reset — à modifier en premier
-│   │   └── style.css       Mise en page, composants et mouvement
-│   ├── js/
-│   │   └── main.js         Ouverture, curseur, révélations au défilement
-│   └── img/
-│       ├── nermine.jpg         Portrait (4:5, fond détouré sur le papier)
-│       ├── avatar.png          Illustration, au centre des dossiers de projets
-│       ├── logo-mybestpro.png  Logo de l'entreprise (alternance)
-│       ├── logo-bestcall*.png  Logo du client, version sombre et version claire
-│       ├── logo-opaindore.png  Logo du client boulangerie
-│       ├── projets/            Captures réelles et visuels des projets
-│       ├── favicon.svg         Icône d'onglet
-│       └── README.md           Formats attendus pour les images
-├── .nojekyll               Désactive Jekyll sur GitHub Pages
-└── .gitignore
+│   ├── css/site.css         Tout le style : jetons de couleur en haut, puis chaque bloc
+│   ├── js/site.js           En-tête, ordinateur du hero, apparitions, écrans qui défilent
+│   ├── fonts/               Bricolage Grotesque (variable) et Caveat, hébergées ici
+│   └── img/                 Voir assets/img/README.md
+└── outils/
+    ├── generer_pages.py     Contenu des pages projet et de la page À propos
+    ├── capturer_sites.py    Captures pleine page des sites clients
+    └── captures_test.py     Captures de contrôle (ordinateur et téléphone)
 ```
 
-Les pages de projet sont générées depuis un gabarit commun : même en-tête,
-même récit en trois temps (le problème, ce que j'ai fait, ce que ça m'a appris),
-même tableau de pile technique.
+## Modifier
 
-## Personnaliser
+| Je veux changer… | Où |
+|---|---|
+| Les couleurs, les polices | `assets/css/site.css`, bloc `:root` en haut |
+| Le texte de l'accueil | `index.html`, chaque section porte un commentaire |
+| Le texte d'une page projet ou de À propos | `outils/generer_pages.py`, puis `python3 -I outils/generer_pages.py .` |
+| La phrase écrite sur l'ordinateur | `assets/js/site.js` (`PHRASE`) et `index.html` (`#typed`) |
+| Les captures des sites | `outils/capturer_sites.py`, puis conversion en WebP dans `assets/img/sites/` |
 
-| Je veux changer… | Fichier | Où |
-|---|---|---|
-| Les couleurs | `assets/css/tokens.css` | bloc `:root` en haut |
-| Les polices | `assets/css/tokens.css` + `index.html` | variable `--sans` et le `<link>` Google Fonts |
-| Les textes et les projets | `index.html` | chaque section porte un commentaire |
-| Le mouvement | `assets/css/style.css` + `assets/js/main.js` | sections « reveal » et « curseur » |
-| La photo | `assets/img/` | voir le README du dossier |
+Après une modification du CSS ou du JS, augmenter le numéro `?v=` dans les balises `<link>` et `<script>`
+(et la constante `V` du générateur) pour que les navigateurs ne gardent pas l'ancienne version.
 
-Le site est monochrome : papier chaud et encre. Seuls les liens du pied de page
-portent une couleur froide. Tout est défini dans `tokens.css`.
+## Direction
+
+La lumière de Tunis sur un carnet d'architecte : un blanc chaud, une encre prune, le rose des
+bougainvilliers, le jaune du soleil et une touche de bleu Sidi Bou Said. Une seule famille de
+caractères, et une écriture à la main pour les annotations, comme sur un plan.
 
 ## Accessibilité et robustesse
 
-Le masquage des éléments dépend d'une classe posée sur `<html>` par le script
-d'en-tête. Sans JavaScript, ou si le visiteur a réglé son système sur
-« réduire les animations », **rien n'est masqué** : la page s'affiche complète.
-Un portfolio ne doit jamais devenir illisible à cause d'un effet.
+Le masquage des éléments dépend d'une classe posée sur `<html>` par le script d'en-tête. Sans
+JavaScript, ou si le visiteur a réglé son système sur « réduire les animations », **rien n'est masqué** :
+l'ordinateur est ouvert, la phrase est écrite, tous les blocs sont visibles. Si le script principal ne
+se charge pas, un filet de sécurité retire le masquage au bout de quatre secondes.
 
 ## Prévisualiser en local
 
@@ -84,8 +68,3 @@ python3 -m http.server 8000
 ```
 
 Puis ouvrir http://localhost:8000
-
-## À compléter
-
-- [ ] Vérifier les années affichées sur les pages de projet
-- [ ] Ajouter une section « Ce que je cherche » au moment de la recherche d'alternance

@@ -3,179 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agentic Expense Agent — Nermine Khadhraoui</title>
-<meta name="description" content="Un salarie photographie un ticket, un modele de vision en extrait les montants et la ligne part dans le Google Sheet de la comptabilite.">
+<title>Expense Agent — Nermine Khadhraoui</title>
+<meta name="description" content="On photographie un ticket, un modèle de vision remplit la note de frais, et la ligne part dans le Google Sheet de la compta.">
 <meta name="author" content="Nermine Khadhraoui">
+<meta name="theme-color" content="#FFF7F0">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-
 <meta property="og:type" content="article">
-<meta property="og:title" content="Agentic Expense Agent — Nermine Khadhraoui">
-<meta property="og:description" content="Un salarie photographie un ticket, un modele de vision en extrait les montants et la ligne part dans le Google Sheet de la comptabilite.">
+<meta property="og:title" content="Expense Agent — Nermine Khadhraoui">
+<meta property="og:description" content="On photographie un ticket, un modèle de vision remplit la note de frais, et la ligne part dans le Google Sheet de la compta.">
 <meta property="og:url" content="https://nerminekh4.github.io/Portfolio/projets/agentic-expense-agent.html">
+<meta property="og:image" content="https://nerminekh4.github.io/Portfolio/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,400;85,500;85,600;85,700;85,800;85,900&display=swap">
-<link rel="stylesheet" href="../assets/css/tokens.css?v=12">
-<link rel="stylesheet" href="../assets/css/style.css?v=12">
-
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=20">
 <script>
   (function () {
     try {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.className += ' anim';
+        var d = document.documentElement;
+        d.className += ' anim';
+        setTimeout(function () { if (!window.__site) d.classList.remove('anim'); }, 4000);
       }
     } catch (e) {}
   })();
 </script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="nav" id="nav">
+  <a class="home" href="../index.html" aria-label="Nermine Khadhraoui, accueil">
+    <img src="../assets/img/avatar-head.webp" alt="" width="38" height="38">
+    <span>Nermine Khadhraoui</span>
+  </a>
+  <a class="lk" href="../index.html#projets" aria-current="page">Projets</a>
+  <a class="lk opt" href="../index.html#aujourdhui">Aujourd'hui</a>
+  <a class="lk" href="../a-propos.html">À propos</a>
+  <a class="cta" href="#contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="t">M'écrire</span>
+  </a>
+</header>
 
-<div class="progress" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
+<main id="contenu">
+  <section class="case-hero" style="--c:var(--mint)">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Tous les projets</a>
+      <h1>Expense Agent</h1>
+      <p class="one">On photographie un ticket, l&#x27;IA remplit la note de frais, on vérifie, et la ligne part dans le tableau de la compta.</p>
+      <div class="meta"><span>Type : <b>Agent IA, déployé</b></span><span>Année : <b>2026</b></span><span>Mon rôle : <b>Conception et développement</b></span></div>
+      <div class="btns"><a class="btn " href="https://github.com/nerminekh4/agentic-expense-agent">Le code sur GitHub</a></div>
+    </div>
+  </section>
 
-<div class="top">
-  <div class="wrap">
-    <a class="tag" href="../index.html#projets">Le travail <span class="dot" aria-hidden="true"></span></a>
-    <a class="monogram" href="../index.html" aria-label="Accueil">
-      <svg viewBox="0 0 62 62" aria-hidden="true">
-        <circle cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
-        <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
-              font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
-      </svg>
-    </a>
-    <a class="tag" href="../index.html#parcours"><span class="ring" aria-hidden="true"></span> À propos</a>
-  </div>
+  <div class="wrap" style="--c:var(--mint)">
+    <section class="case-visual rv" aria-label="Aperçu">
+      <div class="duo" data-scroll-screens>
+  <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>notes de frais</span></div><div class="view"><img data-scroll src="../assets/img/projets/expense-d.webp" alt="Le parcours complet sur ordinateur : importer, vérifier, envoyer" width="1280" height="1623" loading="lazy"></div></div>
+  <div class="phone"><div class="screen"><img data-scroll src="../assets/img/projets/expense-m.webp" alt="Le parcours sur téléphone" width="600" height="2573" loading="lazy"></div></div>
 </div>
+<p class="fict">captures en mode démo : l'extraction affichée est un exemple fictif</p>
+    </section>
 
-<main>
+    <section class="brief" aria-label="En bref">
+      <div class="rv"><h2>Le problème</h2><p>Une note de frais, c&#x27;est trois minutes à recopier ce qui est déjà écrit sur le ticket : fournisseur, date, montant, TVA. Multiplié par chaque déplacement.</p></div>
+      <div class="rv d1"><h2>Ce que j'ai fait</h2><p>Une appli web : on prend le ticket en photo, un modèle de vision lit les champs, on corrige si besoin, et la ligne est écrite dans le Google Sheet partagé.</p></div>
+      <div class="rv d2"><h2>Le résultat</h2><span class="big">1 photo</span><p>suffit : fournisseur, date, montant TTC, TVA, devise et type de dépense sont remplis, avec un niveau de confiance.</p></div>
+    </section>
 
-  <section class="case-head">
-    <div class="wrap">
-      <a class="back" href="../index.html#projets">← Tous les projets</a>
-      <h1>Agentic Expense Agent</h1>
+    <section class="how">
+      <h2 class="rv">Comment ça marche</h2>
+      <ol class="flow rv" style="--n:4;padding:0;margin:0"><li><span class="ic" aria-hidden="true">📸</span><h3>La photo</h3><p>Depuis le téléphone, on photographie le justificatif.</p></li><li><span class="ic" aria-hidden="true">👁️</span><h3>La lecture</h3><p>Llama 4 Scout, un modèle de vision, extrait les champs et dit à quel point il est sûr.</p></li><li><span class="ic" aria-hidden="true">✍️</span><h3>La vérification</h3><p>Les valeurs s&#x27;affichent dans un formulaire modifiable : l&#x27;IA propose, l&#x27;humain valide.</p></li><li><span class="ic" aria-hidden="true">📊</span><h3>La compta</h3><p>La ligne confirmée est écrite dans le Google Sheet de la comptable. Un mode démo marche sans aucune clé.</p></li></ol>
+    </section>
 
-      <div class="case-meta">
-        <div><span class="k">Nature</span><span class="v">Agent IA — déployé</span></div>
-        <div><span class="k">Année</span><span class="v">2026</span></div>
-        <div><span class="k">Mon rôle</span><span class="v">Conception et développement</span></div>
-        <div class="repo"><a class="btn" href="https://github.com/nerminekh4/agentic-expense-agent">Voir le dépôt ↗</a></div>
-      </div>
-    </div>
-  </section>
+    <section class="learn">
+      <div class="rv"><h2>Ce que ça m'a appris</h2><blockquote>L&#x27;IA propose, l&#x27;humain dispose. Sans l&#x27;étape de correction, l&#x27;outil serait inutilisable en vrai.</blockquote></div>
+      <ul class="rv d1" style="padding-top:clamp(0px,6vw,96px)"><li>Faire tenir ensemble un modèle qui se trompe parfois et une compta qui ne tolère pas l&#x27;erreur.</li><li>Traiter une limite de plateforme proprement plutôt que la cacher : si l&#x27;archivage Drive échoue, la ligne part quand même.</li><li>C&#x27;est la suite de mon premier projet de vision, une « Google Lens » faite à la main.</li></ul>
+    </section>
 
-  <section class="band-sm" style="padding-top:0">
-    <div class="wrap">
-      <figure class="shot narrow rv" style="margin:0">
-        <img src="../assets/img/projets/expense.jpg" alt="L'interface : importer un justificatif, puis vérifier ce que le modèle a lu." loading="lazy">
-        <figcaption>L'interface : importer un justificatif, puis vérifier ce que le modèle a lu.</figcaption>
-      </figure>
-    </div>
-  </section>
+    <section class="stack rv">
+      <h2>Les outils</h2>
+      <ul class="chips"><li>Python</li><li>FastAPI</li><li>HTMX</li><li>Llama 4 Scout (Groq)</li><li>Google Sheets API</li><li>Render</li></ul>
+    </section>
 
-  <section class="band-sm" style="padding-top:0">
-    <div class="wrap">
-      <div class="story-blocks">
-                <div class="sb rv">
-          <h2>Le problème</h2>
-          <div class="body">
-            <p>Une note de frais, c'est trois minutes de saisie pour quelque chose qui est déjà écrit sur le ticket : le fournisseur, la date, le montant, la TVA. Multiplié par chaque salarié et chaque déplacement, c'est beaucoup de temps passé à recopier.</p>
-            <p>Et la comptabilité, elle, veut une ligne propre dans son tableau — pas une photo floue dans une boîte mail.</p>
-          </div>
-        </div>
-
-        <div class="sb rv">
-          <h2>Ce que j'ai fait</h2>
-          <div class="body">
-            <p>Une application web où l'on photographie le justificatif depuis son téléphone. Un modèle de vision lit l'image et en extrait les champs : <strong>fournisseur, date, montant TTC, TVA, devise, type de dépense</strong> — et un niveau de confiance.</p>
-            <p>Le point important est ce qui vient juste après : les valeurs ne partent pas directement. Elles s'affichent dans un formulaire modifiable, et c'est l'utilisateur qui valide. Une fois confirmée, la ligne est écrite dans le Google Sheet partagé avec la comptable.</p>
-          </div>
-        </div>
-
-        <div class="sb rv">
-          <h2>Ce que ça m'a appris</h2>
-          <div class="body">
-            <p>Faire tenir ensemble un modèle qui se trompe parfois et un processus comptable qui, lui, ne tolère pas l'erreur. D'où le formulaire de correction : <strong>l'IA propose, l'humain dispose</strong>. Sans cette étape, l'outil serait inutilisable en vrai.</p>
-            <p>J'ai aussi appris à traiter une limitation de plateforme proprement plutôt que de la cacher : un compte de service Google n'a pas de quota de stockage sur Drive. L'upload du justificatif échoue donc sur un compte personnel. Le code intercepte l'erreur, la journalise, et écrit quand même la ligne dans le Sheet avec la colonne image vide — l'application ne tombe pas.</p>
-          </div>
-        </div>
-
-        <div class="sb rv">
-          <h2>La pile</h2>
-          <div class="body">
-            <table class="stack-table">
-              <tbody>
-                <tr><th>Modèle de vision</th><td>Llama 4 Scout, via l'API Groq</td></tr>
-                <tr><th>Backend</th><td>Python · FastAPI</td></tr>
-                <tr><th>Frontend</th><td>HTML · HTMX · CSS · JavaScript</td></tr>
-                <tr><th>Intégration</th><td>Google Sheets API (gspread), Google Drive API</td></tr>
-                <tr><th>Déploiement</th><td>Render</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-next">
-    <div class="wrap">
-      <a href="handcrafted-google-lens.html">
-        <span class="k">Projet suivant</span>
-        <span class="t">Handcrafted Google Lens →</span>
-      </a>
-    </div>
-  </section>
-
+    <nav class="next rv" aria-label="Projet suivant" style="--c2:var(--butter)">
+      <a href="storygrow.html"><span class="k">Projet suivant</span><span class="t">StoryGrow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </nav>
+  </div>
 </main>
-
-<footer class="footer">
-  <span class="seam" aria-hidden="true">
-    <svg viewBox="0 0 62 62">
-      <circle cx="31" cy="31" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>
-      <text x="31" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
-            font-weight="800" font-size="26" fill="currentColor" letter-spacing="-1">NK</text>
-    </svg>
-  </span>
+<footer class="foot" id="contact">
+  <span class="sun" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="footer-grid">
-      <nav class="footer-nav" aria-label="Pied de page">
-        <a href="../index.html#travail">L'alternance</a>
-        <a href="../index.html#stage">Le stage</a>
-        <a href="../index.html#parcours">À propos</a>
-        <a href="../index.html#projets">Les projets</a>
-      </nav>
-      <div class="footer-reach">
-        <p class="say">N'hésitez pas à m'écrire, pour une opportunité ou juste pour dire bonjour.</p>
-        <div class="social">
-          <a href="mailto:nerminekhadhraoui4@gmail.com" aria-label="M'écrire un email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
-              <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/nermine-k-749138264/" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95C21.3 8.75 22 11 22 14v7h-4v-6.2c0-1.48-.03-3.38-2.1-3.38-2.1 0-2.42 1.6-2.42 3.27V21h-4z"/>
-            </svg>
-          </a>
-          <a href="https://github.com/nerminekh4" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+   <div class="foot-grid">
+   <div>
+    <h2>Un projet, une alternance, une question&nbsp;?</h2>
+    <p class="lead">Écrivez-moi, je réponds vite. Pour une opportunité, ou juste pour dire bonjour.</p>
+    <div class="btns">
+      <a class="btn rose" href="mailto:nerminekhadhraoui4@gmail.com">nerminekhadhraoui4@gmail.com</a>
+      <button class="btn ghost" type="button" data-copy="nerminekhadhraoui4@gmail.com">Copier l'adresse</button>
+      <span class="copied" role="status" aria-live="polite"></span>
     </div>
-    <div class="legal">
-      <span>© 2026</span>
-      <span>Nermine Khadhraoui</span>
+    <div class="btns" style="margin-top:14px">
+      <a class="btn ghost" href="https://www.linkedin.com/in/nermine-k-749138264/">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/nerminekh4">GitHub</a>
+    </div>
+   </div>
+   <div class="wave" aria-hidden="true"><span class="bubble">À très vite&nbsp;!</span><img src="../assets/img/avatar.png" alt="" width="720" height="926" loading="lazy"></div>
+   </div>
+    <div class="base-line">
+      <span>© <span data-year>2026</span> Nermine Khadhraoui. Fait à la main, à Paris.</span>
+      <nav aria-label="Pied de page"><a href="../index.html#projets">Projets</a><a href="../index.html#aujourdhui">Aujourd'hui</a><a href="../a-propos.html">À propos</a></nav>
     </div>
   </div>
 </footer>
-
-<script src="../assets/js/main.js?v=12"></script>
+<script src="../assets/js/site.js?v=20"></script>
 </body>
 </html>
