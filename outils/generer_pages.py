@@ -4,7 +4,7 @@ python3 -I outils/generer_pages.py .
 import sys, os, html, json
 
 ROOT = sys.argv[1]
-V = '20'
+V = '21'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
@@ -97,9 +97,10 @@ def foot(prefix):
 P = '../'
 IMG = P + 'assets/img/'
 
-def phone(src, alt, w, h, scroll=True):
+def phone(src, alt, w, h, scroll=True, safe=False):
     ds = ' data-scroll' if scroll else ''
-    return f'<div class="phone"><div class="screen"><img{ds} src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></div></div>'
+    sc = 'screen safe' if safe else 'screen'
+    return f'<div class="phone"><div class="{sc}"><img{ds} src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></div></div>'
 
 def browser(src, alt, w, h, url='', scroll=True):
     ds = ' data-scroll' if scroll else ''
@@ -141,6 +142,14 @@ DESK_ART = '''<div class="art proj-like" aria-hidden="true"><div class="art-desk
     <em class="n">Conseiller F</em><i class="m"></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i>
   </div>
 </div></div>'''
+
+ACAD_ART = '''<div class="art-acad" aria-hidden="true">
+  <div class="lvl"><span class="badge">🏅</span><div><b>Academia, niveau 3 sur 5</b><small>Conseillère A, 1 240 XP</small></div></div>
+  <div class="xp"><i></i></div>
+  <span class="streak">🔥 5 jours d'affilée</span>
+  <div class="defi"><b>Défi du jour</b><span>5 cartes, +25 XP</span></div>
+  <div class="mods"><span class="done">Accueil client ✓</span><span class="done">Objections ✓</span><span>Fidélisation</span><span>Qualité</span></div>
+</div>'''
 
 ID_ART = '''<div class="art-stage"><div class="art" aria-hidden="true"><div class="art-id">
   <div class="card-id"><span class="ph">🙂</span><span class="ln"><i></i><i></i><i></i></span></div>
@@ -204,9 +213,9 @@ PROJECTS = [
   links=[],
   visual=f'''<div class="duo">
   <div class="art-stage">{DESK_ART}</div>
-  {phone(IMG + 'projets/bestdesk-login-m.webp', "L'écran de connexion de BestDesk, en français et en portugais", 600, 1298, scroll=False)}
+  {ACAD_ART}
 </div>
-<p class="visual-cap">À gauche, une illustration avec des noms fictifs (les vraies données restent privées). À droite, l'écran de connexion réel.</p>''',
+<p class="fict">illustrations avec des noms et des chiffres fictifs : les vraies données de l'équipe restent privées</p>''',
   brief=("Heures, primes, absences, factures, formation : sans outil commun, chaque information se ressaisissait d'un fichier à l'autre.",
          "Une application web où chacun voit ce qui le concerne. Les conseillères déclarent et consultent, la direction calcule et facture, la formation suit les progrès.",
          '4 rôles', "dans une seule application, en français et en portugais, utilisée chaque jour par l'équipe."),
@@ -250,9 +259,9 @@ PROJECTS = [
   meta=[('Cadre', 'Bachelor Data & IA, HETIC'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/anime', '')],
   visual=f'''<div class="charts">
-  <figure><img src="{IMG}projets/anidata-nan.webp" alt="75 470 valeurs manquantes déguisées en texte, par colonne" width="1200" height="702" loading="lazy"><figcaption>L'audit : 75 470 trous déguisés en texte (« Unknown », « N/A », score à 0).</figcaption></figure>
-  <figure><img src="{IMG}projets/anidata-scores.webp" alt="Score moyen par décennie, sur le jeu nettoyé" width="1100" height="670" loading="lazy"><figcaption>Ce que le jeu nettoyé permet de lire.</figcaption></figure>
-  <figure><img src="{IMG}projets/anidata-anomalies.webp" alt="8 831 anomalies signalées automatiquement, par règle" width="1300" height="587" loading="lazy"><figcaption>8 831 anomalies signalées automatiquement.</figcaption></figure>
+  <figure><a class="zoom" href="{IMG}projets/anidata-nan.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/anidata-nan.webp" alt="75 470 valeurs manquantes déguisées en texte, par colonne" width="1200" height="702" loading="lazy"></a><figcaption>L'audit : 75 470 trous déguisés en texte (« Unknown », « N/A », score à 0).</figcaption></figure>
+  <figure><a class="zoom" href="{IMG}projets/anidata-scores.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/anidata-scores.webp" alt="Score moyen par décennie, sur le jeu nettoyé" width="1100" height="670" loading="lazy"></a><figcaption>Ce que le jeu nettoyé permet de lire.</figcaption></figure>
+  <figure><a class="zoom" href="{IMG}projets/anidata-anomalies.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/anidata-anomalies.webp" alt="8 831 anomalies signalées automatiquement, par règle" width="1300" height="587" loading="lazy"></a><figcaption>8 831 anomalies signalées automatiquement, dont 8 717 « membres fantômes » : beaucoup d'inscrits, aucun spectateur actif.</figcaption></figure>
 </div>''',
   brief=("Les données arrivent en CSV, en JSON ou en XML, avec des trous déguisés en texte. Il faut les rendre fiables, puis lisibles par quelqu'un qui n'ouvrira jamais un terminal.",
          "Trois DAG Airflow qui s'enchaînent : l'ingestion reconnaît le format, l'ETL nettoie et vérifie, la détection d'anomalies signale le reste. Grafana lit le résultat.",
@@ -273,9 +282,9 @@ PROJECTS = [
   meta=[('Cadre', 'Bachelor Data & IA, en binôme avec Imen Khlifi'), ('Année', '2026'), ('Mon rôle', 'Développement en binôme')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/ClimaCity-Paris-', '')],
   visual=f'''<div class="charts">
-  <figure><img src="{IMG}projets/clima-prevision-gbt.webp" alt="Une semaine de novembre 2023 pour une station : l'occupation réelle et la prévision du modèle se superposent" width="1200" height="576" loading="lazy"><figcaption>Une semaine de novembre : la courbe prévue (en pointillés) suit la réalité de près.</figcaption></figure>
-  <figure><img src="{IMG}projets/clima-profils-kmeans.webp" alt="Trois familles de stations trouvées par K-Means : se remplit le matin, se remplit le soir, plutôt stable" width="1200" height="624" loading="lazy"><figcaption>K-Means retrouve trois familles de stations.</figcaption></figure>
-  <figure><img src="{IMG}projets/clima-occupation-heure-pluie.webp" alt="Occupation heure par heure, par temps sec et sous la pluie" width="1200" height="624" loading="lazy"><figcaption>Sous la pluie, les vélos restent davantage à quai.</figcaption></figure>
+  <figure><a class="zoom" href="{IMG}projets/clima-prevision-gbt.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/clima-prevision-gbt.webp" alt="Une semaine de novembre 2023 pour une station : l'occupation réelle et la prévision du modèle se superposent" width="1200" height="576" loading="lazy"></a><figcaption>Une semaine de novembre : la courbe prévue (en pointillés) suit la réalité de près.</figcaption></figure>
+  <figure><a class="zoom" href="{IMG}projets/clima-profils-kmeans.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/clima-profils-kmeans.webp" alt="Trois familles de stations trouvées par K-Means : se remplit le matin, se remplit le soir, plutôt stable" width="1200" height="624" loading="lazy"></a><figcaption>K-Means retrouve trois familles de stations.</figcaption></figure>
+  <figure><a class="zoom" href="{IMG}projets/clima-occupation-heure-pluie.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/clima-occupation-heure-pluie.webp" alt="Occupation heure par heure, par temps sec et sous la pluie" width="1200" height="624" loading="lazy"></a><figcaption>Sous la pluie, les vélos restent davantage à quai.</figcaption></figure>
 </div>
 <p class="fict">données de démonstration générées par le projet (un million de relevés horaires, au format Vélib' et Météo-France)</p>''',
   brief=("Un opérateur de vélos veut savoir où ses vélos vont manquer, et quand, selon la météo. Deux ans de relevés heure par heure, c'est trop pour travailler comme avec pandas.",
@@ -298,7 +307,7 @@ PROJECTS = [
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/agentic-expense-agent', '')],
   visual=f'''<div class="duo" data-scroll-screens>
   {browser(IMG + 'projets/expense-d.webp', "Le parcours complet sur ordinateur : importer, vérifier, envoyer", 1280, 1623, 'notes de frais')}
-  {phone(IMG + 'projets/expense-m.webp', "Le parcours sur téléphone", 600, 2573)}
+  {phone(IMG + 'projets/expense-m.webp', "Le parcours sur téléphone", 600, 2573, safe=True)}
 </div>
 <p class="fict">captures en mode démo : l'extraction affichée est un exemple fictif</p>''',
   brief=("Une note de frais, c'est trois minutes à recopier ce qui est déjà écrit sur le ticket : fournisseur, date, montant, TVA. Multiplié par chaque déplacement.",
