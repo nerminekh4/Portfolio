@@ -914,3 +914,7 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 .status{gap:0}
 
 .sec-head.center{margin-inline:auto;text-align:center;justify-items:center}
+
+/* titre centré des sites : une seule ligne sur grand écran */
+.sec-head.center{max-width:none}
+@media(min-width:1000px){.sec-head.center h2{white-space:nowrap;font-size:clamp(2rem,3.1vw,3.1rem)}}
