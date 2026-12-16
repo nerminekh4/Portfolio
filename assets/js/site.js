@@ -47,7 +47,12 @@
   var stage = document.getElementById('stage');
   var typed = document.getElementById('typed');
   var replay = document.getElementById('replay');
-  var PHRASE = 'Je lis les données, je dessine les réponses, je construis les outils.';
+  var EN = (root.lang || '').slice(0, 2) === 'en';
+  var T = EN
+    ? { copied: 'Copied!', cv: 'My CV', dl: 'Download the PDF', close: 'Close', cvAlt: 'My CV: Nermine Khadhraoui, apprentice data analyst' }
+    : { copied: 'Copiée !', cv: 'Mon CV', dl: 'Télécharger le PDF', close: 'Fermer', cvAlt: 'Mon CV : Nermine Khadhraoui, data analyst en alternance' };
+  var PHRASE = (document.getElementById('typed') || {}).textContent || '';
+  PHRASE = PHRASE.trim();
   var timers = [];
 
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -61,7 +66,7 @@
   function typeText(text, done) {
     var i = 0;
     // une petite faute, corrigée : c'est quelqu'un qui écrit, pas une machine
-    var slip = { at: text.indexOf('données') + 4, wrong: 'éé' };
+    var w = EN ? 'answers' : 'données'; var slip = { at: text.indexOf(w) >= 0 ? text.indexOf(w) + 4 : -1, wrong: EN ? 'ee' : 'éé' };
     var shown = '';
     var corrected = false;
     function step() {
@@ -234,7 +239,7 @@
     b.addEventListener('click', function () {
       var out = b.parentElement.querySelector('.copied');
       var text = b.getAttribute('data-copy');
-      function ok() { if (out) { out.textContent = 'Copiée !'; out.classList.add('show'); setTimeout(function () { out.classList.remove('show'); }, 1800); } }
+      function ok() { if (out) { out.textContent = T.copied; out.classList.add('show'); setTimeout(function () { out.classList.remove('show'); }, 1800); } }
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { window.location.href = 'mailto:' + text; });
       else window.location.href = 'mailto:' + text;
     });
@@ -249,17 +254,17 @@
       cvDialog.className = 'cv-modal';
       cvDialog.setAttribute('aria-labelledby', 'cv-title');
       cvDialog.innerHTML =
-        '<div class="cv-bar"><strong id="cv-title">Mon CV</strong>' +
-        '<a class="cv-dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="t">Télécharger le PDF</span></a>' +
-        '<button class="cv-x" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-        '<div class="cv-body"><img alt="Mon CV : Nermine Khadhraoui, data analyst en alternance" width="1400" height="1981"></div>';
+        '<div class="cv-bar"><strong id="cv-title">' + T.cv + '</strong>' +
+        '<a class="cv-dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="t">' + T.dl + '</span></a>' +
+        '<button class="cv-x" type="button" aria-label="' + T.close + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        '<div class="cv-body"><img alt="' + T.cvAlt + '" width="1400" height="1981"></div>';
       document.body.appendChild(cvDialog);
       cvDialog.querySelector('.cv-x').addEventListener('click', function () { cvDialog.close(); });
       cvDialog.addEventListener('click', function (e) { if (e.target === cvDialog) cvDialog.close(); });
       cvDialog.addEventListener('close', function () { root.style.overflow = ''; });
     }
     cvDialog.querySelector('.cv-dl').href = pdf;
-    cvDialog.querySelector('.cv-dl').setAttribute('aria-label', 'Télécharger le PDF');
+    cvDialog.querySelector('.cv-dl').setAttribute('aria-label', T.dl);
     cvDialog.querySelector('img').src = img;
     root.style.overflow = 'hidden';
     cvDialog.showModal();

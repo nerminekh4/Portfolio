@@ -43,6 +43,7 @@ Les anciennes pages Google Lens, KNN et Forge OptiPick redirigent vers la page q
 | Le texte de l'accueil | `index.html`, chaque section porte un commentaire |
 | Le texte d'une page projet ou de À propos | `outils/generer_pages.py`, puis `python3 -I outils/generer_pages.py .` |
 | La phrase écrite sur l'ordinateur | `assets/js/site.js` (`PHRASE`) et `index.html` (`#typed`) |
+| La version anglaise (`en/`) | Modifier le français, puis `python3 -I outils/generer_pages.py .` et `python3 -I outils/traduire.py construire`. Un texte nouveau ? `traduire.py extraire`, puis ajouter sa traduction dans `outils/i18n/en.json` |
 | Les captures des sites | `outils/capturer_sites.py`, puis conversion en WebP dans `assets/img/sites/` |
 
 Après une modification du CSS ou du JS, augmenter le numéro `?v=` dans les balises `<link>` et `<script>`

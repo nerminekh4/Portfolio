@@ -4,7 +4,7 @@ python3 -I outils/generer_pages.py .
 import sys, os, html, json
 
 ROOT = sys.argv[1]
-V = '27'
+V = '28'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
@@ -56,6 +56,7 @@ def nav(prefix, current=None):
   <a class="lk" href="{prefix}index.html#projets"{cur('projets')}>Projets</a>
   <a class="lk opt" href="{prefix}index.html#aujourdhui">Aujourd'hui</a>
   <a class="lk" href="{prefix}a-propos.html"{cur('apropos')}>À propos</a>
+  <a class="lk lang" href="{prefix}en/__SELF__" hreflang="en" lang="en" aria-label="English version">EN</a>
   <a class="cta" href="#contact">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="t">M'écrire</span>
@@ -548,9 +549,9 @@ for i, p in enumerate(PROJECTS):
         ex = {'big': extra.get('kyc_big', '−70 %'), 'res': extra.get('kyc_res', "de temps de traitement par dossier, mesuré pendant le stage. Un document est lu en moins de trente secondes.")}
     if p['slug'] == 'climacity-paris' and 'climacity_visual' in extra:
         ex = {'climacity': extra['climacity_visual']}
-    open(os.path.join(ROOT, 'projets', p['slug'] + '.html'), 'w').write(project_page(p, nxt, ex))
+    open(os.path.join(ROOT, 'projets', p['slug'] + '.html'), 'w').write(project_page(p, nxt, ex).replace('__SELF__', 'projets/' + p['slug'] + '.html'))
 
-open(os.path.join(ROOT, 'a-propos.html'), 'w').write(about_page())
+open(os.path.join(ROOT, 'a-propos.html'), 'w').write(about_page().replace('__SELF__', 'a-propos.html'))
 open(os.path.join(ROOT, 'projets', 'handcrafted-google-lens.html'), 'w').write(redirect('agentic-expense-agent.html', 'Expense Agent'))
 open(os.path.join(ROOT, 'projets', 'knn-from-scratch.html'), 'w').write(redirect('../index.html#data', 'Projets'))
 open(os.path.join(ROOT, 'projets', 'forge-optipick.html'), 'w').write(redirect('../index.html#data', 'Projets'))

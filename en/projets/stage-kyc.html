@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Identity verification — Nermine Khadhraoui</title>
+<meta name="description" content="Internship at TALYS: automating the reading of ID documents with OpenCV, EasyOCR and an n8n workflow.">
+<meta name="author" content="Nermine Khadhraoui">
+<meta name="theme-color" content="#FFF7F0">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nerminekhadhraoui.com/en/projets/stage-kyc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Identity verification — Nermine Khadhraoui">
+<meta property="og:description" content="Internship at TALYS: automating the reading of ID documents with OpenCV, EasyOCR and an n8n workflow.">
+<meta property="og:url" content="https://nerminekhadhraoui.com/en/projets/stage-kyc.html">
+<meta property="og:image" content="https://nerminekhadhraoui.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://nerminekhadhraoui.com/projets/stage-kyc.html">
+<link rel="alternate" hreflang="en" href="https://nerminekhadhraoui.com/en/projets/stage-kyc.html">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=28">
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var d = document.documentElement;
+        d.className += ' anim';
+        setTimeout(function () { if (!window.__site) d.classList.remove('anim'); }, 4000);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="home" href="../index.html" aria-label="Nermine Khadhraoui, home">
+    <img src="../../assets/img/avatar-head.webp" alt="" width="38" height="38">
+    <span>Nermine Khadhraoui</span>
+  </a>
+  <a class="lk" href="../index.html#projets" aria-current="page">Projects</a>
+  <a class="lk opt" href="../index.html#aujourdhui">Today</a>
+  <a class="lk" href="../a-propos.html">About</a>
+  <a class="lk lang" href="../../projets/stage-kyc.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+  <a class="cta" href="#contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="t">Contact me</span>
+  </a>
+</header>
+
+<main id="contenu">
+  <section class="case-hero" style="--c:var(--lilac)">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All projects</a>
+      <h1>Identity verification</h1>
+      <p class="one">My internship at TALYS: reading an ID document automatically, from a blurry photo to fields in a database.</p>
+      <div class="meta"><span>Where: <b>Internship at TALYS</b></span><span>Year: <b>2025</b></span><span>My role: <b>Module development</b></span></div>
+      <div class="btns"><a class="btn " href="https://github.com/nerminekh4/Stage-KYC-ReconnaissanceFaciale">The code on GitHub</a></div>
+    </div>
+  </section>
+
+  <div class="wrap" style="--c:var(--lilac)">
+    <section class="case-visual rv" aria-label="Preview">
+      <div class="art-stage"><div class="art" aria-hidden="true"><div class="art-id">
+  <div class="card-id"><span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="ln"><i></i><i></i><i></i></span></div>
+  <div class="verdict"><span><b>✓</b>Image straightened and cleaned</span><span><b>✓</b>Document type recognised</span><span><b>✓</b>Fields extracted</span></div>
+</div></div></div>
+    </section>
+
+    <section class="brief" aria-label="At a glance">
+      <div class="rv"><h2>The problem</h2><p>When an account is opened, someone has to check the ID document by hand: it&#x27;s slow, inconsistent, and errors slip through.</p></div>
+      <div class="rv d1"><h2>What I did</h2><p>A module that cleans up the photo, reads the document with OCR, recognises its type, extracts the relevant fields, and verifies the face (facial recognition and liveness check). The public repository shows the OCR part and the n8n workflow.</p></div>
+      <div class="rv d2"><h2>The result</h2><span class="big">−70 %</span><p>processing time per file, measured during the internship. A document is read in under thirty seconds.</p></div>
+    </section>
+
+    <section class="how">
+      <h2 class="rv">How it works</h2>
+      <ol class="flow rv" style="--n:4;padding:0;margin:0"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><h3>Clean the image</h3><p>Local contrast, denoising, quality control: a night-time phone photo is nothing like a lab image.</p></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></span><h3>Read</h3><p>EasyOCR reads the text in French and English, then patterns recognise the type: French ID card, French or Tunisian passport, driving licence.</p></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v5H3z"/><path d="M5 9v11h14V9M10 13h4"/></svg></span><h3>Extract</h3><p>Last name, first name, date of birth, number: the Flask API returns the fields found, with a confidence score.</p></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Connect</h3><p>An n8n workflow receives the request, has a vision model re-read the document and returns “accepted” or “rejected”.</p></li></ol>
+    </section>
+
+    <section class="learn">
+      <div class="rv"><h2>What I learned</h2><blockquote>In a vision project, half the work happens before the model: if the image is bad, nothing can save it.</blockquote></div>
+      <ul class="rv d1" style="padding-top:clamp(0px,6vw,96px)"><li>A system that makes decisions on someone&#x27;s behalf has to be able to say “I&#x27;m not sure”.</li><li>A doubtful file goes to human review rather than being decided blindly.</li><li>A simple API (Flask) is enough for other teams to use it.</li></ul>
+    </section>
+
+    <section class="stack rv">
+      <h2>The tools</h2>
+      <ul class="chips"><li>Python</li><li>OpenCV (CLAHE, denoising)</li><li>EasyOCR</li><li>Facial recognition</li><li>Flask</li><li>n8n</li><li>GPT-4 Vision</li><li>PostgreSQL</li></ul>
+    </section>
+
+    <nav class="next rv" aria-label="Next project" style="--c2:var(--sky)">
+      <a href="bestcall.html"><span class="k">Next project</span><span class="t">BestCall <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </nav>
+  </div>
+</main>
+<footer class="foot" id="contact">
+  <span class="sun" aria-hidden="true"></span>
+  <div class="wrap">
+   <div class="foot-grid">
+   <div>
+    <h2>A project, an idea, a question?</h2>
+    <p class="lead">Write to me, I reply quickly: a project, a question about my work, an idea to explore.</p>
+    <div class="socials">
+      <a class="ico main" href="mailto:nerminekhadhraoui4@gmail.com" data-label="nerminekhadhraoui4@gmail.com" aria-label="Contact me: nerminekhadhraoui4@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </a>
+      <button class="ico" type="button" data-copy="nerminekhadhraoui4@gmail.com" data-label="Copy the address" aria-label="Copy the email address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
+      </button>
+      <a class="ico" href="https://www.linkedin.com/in/nermine-k-749138264/" data-label="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <a class="ico" href="https://github.com/nerminekh4" data-label="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .3"/></svg>
+      </a>
+      <a class="ico" href="../../assets/cv/CV_Nermine_Khadhraoui.pdf" data-cv="../../assets/cv/cv-apercu.webp" data-label="View my CV" aria-label="View my CV">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+      </a>
+      <span class="copied" role="status" aria-live="polite"></span>
+    </div>
+   </div>
+   </div>
+    <div class="base-line">
+      <span>© <span data-year>2026</span> Nermine Khadhraoui. Designed and built by me, in Paris.</span>
+      <nav aria-label="Footer"><a href="../index.html#projets">Projects</a><a href="../index.html#aujourdhui">Today</a><a href="../a-propos.html">About</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=28"></script>
+</body>
+</html>

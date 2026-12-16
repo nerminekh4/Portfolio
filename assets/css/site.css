@@ -904,3 +904,7 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 /* page À propos : avatar plus discret */
 .me-grid figure img{width:min(220px,55vw)}
 .me-grid figure::before{inset:14% -4% 0}
+
+/* bouton de langue */
+.nav a.lk.lang{font-weight:700;font-size:.85rem;letter-spacing:.02em;box-shadow:0 0 0 1.5px var(--line-2) inset;padding:7px 11px}
+.nav a.lk.lang:hover{box-shadow:0 0 0 1.5px var(--plum) inset;background:transparent}

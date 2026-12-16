@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nerminekhadhraoui.com/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/a-propos.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/agentic-expense-agent.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/anidata-lab.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/bestcall.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/bestdesk.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/climacity-paris.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/gestion-o-pain-dore.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/o-pain-dore.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/stage-kyc.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://nerminekhadhraoui.com/projets/storygrow.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://nerminekhadhraoui.com/</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/a-propos.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/a-propos.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/agentic-expense-agent.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/agentic-expense-agent.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/anidata-lab.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/anidata-lab.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/bestcall.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/bestcall.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/bestdesk.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/bestdesk.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/climacity-paris.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/climacity-paris.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/gestion-o-pain-dore.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/gestion-o-pain-dore.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/o-pain-dore.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/o-pain-dore.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/stage-kyc.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/stage-kyc.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/projets/storygrow.html</loc></url>
+  <url><loc>https://nerminekhadhraoui.com/en/projets/storygrow.html</loc></url>
 </urlset>
