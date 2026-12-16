@@ -79,6 +79,7 @@ def foot(prefix):
     <div class="btns" style="margin-top:14px">
       <a class="btn ghost" href="https://www.linkedin.com/in/nermine-k-749138264/">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/nerminekh4">GitHub</a>
+      <a class="btn ghost" href="{prefix}assets/cv/CV_Nermine_Khadhraoui.pdf" download>Mon CV (PDF)</a>
     </div>
    </div>
    <div class="wave" aria-hidden="true"><span class="bubble">À très vite&nbsp;!</span><img src="{prefix}assets/img/avatar.png" alt="" width="720" height="926" loading="lazy"></div>
@@ -353,7 +354,7 @@ PROJECTS = [
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/Stage-KYC-ReconnaissanceFaciale', '')],
   visual=ID_ART,
   brief=("À l'ouverture d'un compte, quelqu'un doit vérifier la pièce d'identité à la main : c'est long, inégal, et ça laisse passer des erreurs.",
-         "Une API qui nettoie la photo, lit le document avec l'OCR, reconnaît son type et extrait les champs utiles, et un flux n8n pour la brancher aux outils internes.",
+         "Un module qui nettoie la photo, lit le document avec l'OCR, reconnaît son type, extrait les champs utiles, et vérifie le visage (reconnaissance faciale et contrôle de vivacité). Le dépôt public montre la partie OCR et le flux n8n.",
          '%%KYC_BIG%%', "%%KYC_RES%%"),
   flow=[('🖼️', 'Nettoyer l\'image', "Contraste local, débruitage, contrôle qualité : une photo de nuit au téléphone n'a rien d'une image de labo."),
         ('🔤', 'Lire', "EasyOCR lit le texte en français et en anglais, puis des motifs reconnaissent le type : carte d'identité française, passeport français ou tunisien, permis."),
@@ -363,7 +364,7 @@ PROJECTS = [
   learn=["Un système qui décide à la place de quelqu'un doit savoir dire « je ne suis pas sûr ».",
          "Un dossier douteux part en revue humaine plutôt que d'être tranché à l'aveugle.",
          "Une API simple (Flask) suffit pour que d'autres équipes s'en servent."],
-  stack=['Python', 'OpenCV (CLAHE, débruitage)', 'EasyOCR', 'Flask', 'n8n', 'GPT-4 Vision', 'PostgreSQL']),
+  stack=['Python', 'OpenCV (CLAHE, débruitage)', 'EasyOCR', 'Reconnaissance faciale', 'Flask', 'n8n', 'GPT-4 Vision', 'PostgreSQL']),
 ]
 
 COLORS2 = ['var(--peach)', 'var(--lilac)', '#F6E7C8', 'var(--peach)', 'var(--sky)', 'var(--mint)', 'var(--butter)', 'var(--blush)', 'var(--sky)']
@@ -439,6 +440,7 @@ def about_page():
           <p class="hello"><span>À propos de moi</span></p>
           <h1>J'ai d'abord appris à dessiner des bâtiments.</h1>
           <p class="sub">Un an d'architecture à Tunis, puis Paris et la data. Je n'ai rien laissé derrière : le dessin, la structure, et l'habitude de penser un projet en entier, du premier croquis à la mise en ligne.</p>
+          <div class="btns" style="margin-top:26px"><a class="btn rose" href="assets/cv/CV_Nermine_Khadhraoui.pdf" download>Télécharger mon CV (PDF)</a></div>
         </div>
         <figure><img src="assets/img/avatar.png" alt="Mon avatar, une tablette à la main" width="720" height="926"></figure>
       </div>
@@ -452,9 +454,9 @@ def about_page():
         <div class="step rv"><span class="dot"></span><div><span class="yr">Depuis toujours</span><h3>Les mains dans le concret</h3><p>Petite, je fabriquais. J'ai gardé ce besoin de construire plutôt que d'en parler.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">2023</span><h3>Baccalauréat scientifique</h3><p>Diplôme canadien, à l'École Canadienne de Tunis. La rigueur vient de là.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">2023 – 2024</span><h3>Architecture, à Tunis</h3><p>J'ai voulu être architecte, je suis allée voir. Ce n'était pas ça, mais j'en ai gardé l'œil, le dessin, et le réflexe de penser un projet en entier.</p></div></div>
-        <div class="step rv"><span class="dot"></span><div><span class="yr">2024 – 2027</span><h3>Bachelor Data &amp; IA, HETIC</h3><p>J'ai déménagé à Paris pour reprendre dans la data. Les deux moitiés s'y sont rejointes.</p></div></div>
+        <div class="step rv"><span class="dot"></span><div><span class="yr">2024 – 2027</span><h3>Bachelor Data &amp; IA, HETIC</h3><p>J'ai déménagé à Paris pour reprendre dans la data. Les deux moitiés s'y sont rejointes. Je suis aussi membre des Women Techmakers de Google.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">Été 2025</span><h3>Stage chez TALYS</h3><p>Un module qui lit les pièces d'identité automatiquement : vision, OCR, et un flux n8n. <a href="projets/stage-kyc.html">Voir le projet</a></p></div></div>
-        <div class="step now rv"><span class="dot"></span><div><span class="yr">Aujourd'hui</span><h3>Data analyst en alternance chez MyBestPro</h3><p>En mission pour BestCall. Les premiers mois, je ne faisais que de l'analyse. Depuis que je touche à tout (produit, design, code), je ne m'ennuie plus une seconde. <a href="index.html#aujourdhui">Ce que je fais</a></p></div></div>
+        <div class="step now rv"><span class="dot"></span><div><span class="yr">Depuis décembre 2025</span><h3>Data analyst en alternance chez MyBestPro</h3><p>En mission pour BestCall. Les premiers mois, je ne faisais que de l'analyse. Depuis que je touche à tout (produit, design, code), je ne m'ennuie plus une seconde. <a href="index.html#aujourdhui">Ce que je fais</a></p></div></div>
       </div>
     </div>
   </section>

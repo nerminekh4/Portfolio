@@ -65,7 +65,7 @@
 
     <section class="brief" aria-label="En bref">
       <div class="rv"><h2>Le problème</h2><p>À l&#x27;ouverture d&#x27;un compte, quelqu&#x27;un doit vérifier la pièce d&#x27;identité à la main : c&#x27;est long, inégal, et ça laisse passer des erreurs.</p></div>
-      <div class="rv d1"><h2>Ce que j'ai fait</h2><p>Une API qui nettoie la photo, lit le document avec l&#x27;OCR, reconnaît son type et extrait les champs utiles, et un flux n8n pour la brancher aux outils internes.</p></div>
+      <div class="rv d1"><h2>Ce que j'ai fait</h2><p>Un module qui nettoie la photo, lit le document avec l&#x27;OCR, reconnaît son type, extrait les champs utiles, et vérifie le visage (reconnaissance faciale et contrôle de vivacité). Le dépôt public montre la partie OCR et le flux n8n.</p></div>
       <div class="rv d2"><h2>Le résultat</h2><span class="big">−70 %</span><p>de temps de traitement par dossier, mesuré pendant le stage. Un document est lu en moins de trente secondes.</p></div>
     </section>
 
@@ -81,7 +81,7 @@
 
     <section class="stack rv">
       <h2>Les outils</h2>
-      <ul class="chips"><li>Python</li><li>OpenCV (CLAHE, débruitage)</li><li>EasyOCR</li><li>Flask</li><li>n8n</li><li>GPT-4 Vision</li><li>PostgreSQL</li></ul>
+      <ul class="chips"><li>Python</li><li>OpenCV (CLAHE, débruitage)</li><li>EasyOCR</li><li>Reconnaissance faciale</li><li>Flask</li><li>n8n</li><li>GPT-4 Vision</li><li>PostgreSQL</li></ul>
     </section>
 
     <nav class="next rv" aria-label="Projet suivant" style="--c2:var(--sky)">
@@ -104,6 +104,7 @@
     <div class="btns" style="margin-top:14px">
       <a class="btn ghost" href="https://www.linkedin.com/in/nermine-k-749138264/">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/nerminekh4">GitHub</a>
+      <a class="btn ghost" href="../assets/cv/CV_Nermine_Khadhraoui.pdf" download>Mon CV (PDF)</a>
     </div>
    </div>
    <div class="wave" aria-hidden="true"><span class="bubble">À très vite&nbsp;!</span><img src="../assets/img/avatar.png" alt="" width="720" height="926" loading="lazy"></div>
