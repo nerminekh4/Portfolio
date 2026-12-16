@@ -908,3 +908,7 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 /* bouton de langue */
 .nav a.lk.lang{font-weight:700;font-size:.85rem;letter-spacing:.02em;box-shadow:0 0 0 1.5px var(--line-2) inset;padding:7px 11px}
 .nav a.lk.lang:hover{box-shadow:0 0 0 1.5px var(--plum) inset;background:transparent}
+
+/* statuts : texte seul, sans pastille */
+.status i{display:none}
+.status{gap:0}
