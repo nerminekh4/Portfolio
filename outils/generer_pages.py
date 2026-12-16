@@ -23,8 +23,8 @@ def head(title, desc, prefix, url):
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)} — Nermine Khadhraoui">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="https://nerminekh4.github.io/Portfolio/{url}">
-<meta property="og:image" content="https://nerminekh4.github.io/Portfolio/assets/img/og.jpg">
+<meta property="og:url" content="https://nerminekhadhraoui.com/{url}">
+<meta property="og:image" content="https://nerminekhadhraoui.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{prefix}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/css/site.css?v={V}">

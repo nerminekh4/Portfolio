@@ -3,7 +3,7 @@
 Portfolio de **Nermine Khadhraoui** : data analyst en alternance, étudiante en Bachelor Data & IA à HETIC.
 
 Site statique, sans dépendance ni étape de build : HTML, CSS et JavaScript natif. En ligne sur
-**https://nerminekh4.github.io/Portfolio/** (GitHub Pages, branche `main`, mise à jour une à deux minutes après chaque push).
+**https://nerminekhadhraoui.com/** (GitHub Pages, branche `main`, mise à jour une à deux minutes après chaque push).
 
 ## Ce qu'on y trouve
 
