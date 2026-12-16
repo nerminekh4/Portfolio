@@ -4,7 +4,7 @@ python3 -I outils/generer_pages.py .
 import sys, os, html, json
 
 ROOT = sys.argv[1]
-V = '24'
+V = '25'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
@@ -84,7 +84,7 @@ def foot(prefix):
       <a class="ico" href="https://github.com/nerminekh4" data-label="GitHub" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .3"/></svg>
       </a>
-      <a class="ico" href="{prefix}assets/cv/CV_Nermine_Khadhraoui.pdf" download data-label="Mon CV (PDF)" aria-label="Télécharger mon CV en PDF">
+      <a class="ico" href="{prefix}assets/cv/CV_Nermine_Khadhraoui.pdf" data-cv="{prefix}assets/cv/cv-apercu.webp" data-label="Voir mon CV" aria-label="Voir mon CV">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
       </a>
       <span class="copied" role="status" aria-live="polite"></span>
@@ -448,7 +448,7 @@ def about_page():
           <p class="hello"><span>À propos de moi</span></p>
           <h1>J'ai d'abord appris à dessiner des bâtiments.</h1>
           <p class="sub">Un an d'architecture à Tunis, puis Paris et la data. Je n'ai rien laissé derrière : le dessin, la structure, et l'habitude de penser un projet en entier, du premier croquis à la mise en ligne.</p>
-          <div class="btns" style="margin-top:26px"><a class="btn rose" href="assets/cv/CV_Nermine_Khadhraoui.pdf" download>Télécharger mon CV (PDF)</a></div>
+          <div class="btns" style="margin-top:26px"><a class="btn small" href="assets/cv/CV_Nermine_Khadhraoui.pdf" data-cv="assets/cv/cv-apercu.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Voir mon CV</a></div>
         </div>
         <figure><img src="assets/img/avatar.png" alt="Mon avatar, une tablette à la main" width="720" height="926"></figure>
       </div>

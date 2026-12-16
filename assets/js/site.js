@@ -240,5 +240,38 @@
     });
   });
 
+  /* ================= le CV en fenêtre ================= */
+  // Sans JS (ou sans <dialog>), le lien ouvre simplement le PDF.
+  var cvDialog = null;
+  function openCv(pdf, img) {
+    if (!cvDialog) {
+      cvDialog = document.createElement('dialog');
+      cvDialog.className = 'cv-modal';
+      cvDialog.setAttribute('aria-labelledby', 'cv-title');
+      cvDialog.innerHTML =
+        '<div class="cv-bar"><strong id="cv-title">Mon CV</strong>' +
+        '<a class="cv-dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="t">Télécharger le PDF</span></a>' +
+        '<button class="cv-x" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        '<div class="cv-body"><img alt="Mon CV : Nermine Khadhraoui, data analyst en alternance" width="1400" height="1981"></div>';
+      document.body.appendChild(cvDialog);
+      cvDialog.querySelector('.cv-x').addEventListener('click', function () { cvDialog.close(); });
+      cvDialog.addEventListener('click', function (e) { if (e.target === cvDialog) cvDialog.close(); });
+      cvDialog.addEventListener('close', function () { root.style.overflow = ''; });
+    }
+    cvDialog.querySelector('.cv-dl').href = pdf;
+    cvDialog.querySelector('.cv-dl').setAttribute('aria-label', 'Télécharger le PDF');
+    cvDialog.querySelector('img').src = img;
+    root.style.overflow = 'hidden';
+    cvDialog.showModal();
+    cvDialog.querySelector('.cv-body').scrollTop = 0;
+  }
+  document.querySelectorAll('[data-cv]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (typeof HTMLDialogElement !== 'function') return;
+      e.preventDefault();
+      openCv(a.getAttribute('href'), a.getAttribute('data-cv'));
+    });
+  });
+
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
