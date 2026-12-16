@@ -829,3 +829,18 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 .art-acad .mods span{font-size:.8rem;font-weight:600;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12)}
 .art-acad .mods span.done{background:#1F7A4A}
 .duo .art-stage{height:100%}
+
+/* contact : une rangée d'icônes, libellé au survol */
+.socials{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.ico{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;
+  color:var(--paper);background:transparent;box-shadow:0 0 0 1.5px rgba(255,247,240,.3) inset;text-decoration:none;
+  transition:transform .3s var(--spring),background .2s,box-shadow .2s}
+.ico svg{width:22px;height:22px}
+.ico:hover,.ico:focus-visible{transform:translateY(-3px);background:rgba(255,247,240,.08);box-shadow:0 0 0 1.5px var(--paper) inset}
+.ico.main{background:var(--rose);box-shadow:none}
+.ico.main:hover,.ico.main:focus-visible{background:var(--rose-ink);box-shadow:none}
+.ico::after{content:attr(data-label);position:absolute;z-index:2;top:calc(100% + 10px);left:50%;translate:-50% -6px;
+  white-space:nowrap;background:var(--paper);color:var(--plum);font-size:.8rem;font-weight:650;padding:6px 11px;border-radius:9px;
+  opacity:0;pointer-events:none;transition:opacity .2s,translate .25s var(--ease)}
+.ico:hover::after,.ico:focus-visible::after{opacity:1;translate:-50% 0}
+.socials .copied{margin-left:6px}
