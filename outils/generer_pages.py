@@ -4,7 +4,7 @@ python3 -I outils/generer_pages.py .
 import sys, os, html, json
 
 ROOT = sys.argv[1]
-V = '25'
+V = '26'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
@@ -448,7 +448,7 @@ def about_page():
           <p class="hello"><span>À propos de moi</span></p>
           <h1>J'ai d'abord appris à dessiner des bâtiments.</h1>
           <p class="sub">Un an d'architecture à Tunis, puis Paris et la data. Je n'ai rien laissé derrière : le dessin, la structure, et l'habitude de penser un projet en entier, du premier croquis à la mise en ligne.</p>
-          <div class="btns" style="margin-top:26px"><a class="btn small" href="assets/cv/CV_Nermine_Khadhraoui.pdf" data-cv="assets/cv/cv-apercu.webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Voir mon CV</a></div>
+          <div class="btns" style="margin-top:26px"><a class="btn small rose" href="assets/cv/CV_Nermine_Khadhraoui.pdf" data-cv="assets/cv/cv-apercu.webp">Voir mon CV</a></div>
         </div>
         <figure><img src="assets/img/avatar.png" alt="Mon avatar, une tablette à la main" width="720" height="926"></figure>
       </div>

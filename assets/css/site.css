@@ -867,3 +867,6 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 .cv-body{overflow:auto;overscroll-behavior:contain;padding:clamp(10px,2vw,24px);background:#EEE7EC}
 .cv-body img{width:100%;height:auto;display:block;border-radius:6px;background:#fff;box-shadow:0 12px 30px -14px rgba(42,24,56,.45)}
 @media(max-width:520px){.cv-dl .t{display:none}.cv-dl{padding:11px}}
+
+.btn.small.rose{--bg:var(--rose);--fg:#fff;box-shadow:0 12px 24px -14px rgba(229,64,122,.7)}
+.btn.small.rose:hover{--bg:var(--rose-ink);box-shadow:0 12px 24px -14px rgba(229,64,122,.7)}
