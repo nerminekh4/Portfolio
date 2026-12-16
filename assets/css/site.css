@@ -912,3 +912,5 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 /* statuts : texte seul, sans pastille */
 .status i{display:none}
 .status{gap:0}
+
+.sec-head.center{margin-inline:auto;text-align:center;justify-items:center}

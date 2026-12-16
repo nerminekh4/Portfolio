@@ -4,7 +4,7 @@ python3 -I outils/generer_pages.py .
 import sys, os, html, json
 
 ROOT = sys.argv[1]
-V = '29'
+V = '30'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
@@ -77,9 +77,6 @@ def foot(prefix):
       <a class="ico main" href="mailto:nerminekhadhraoui4@gmail.com" data-label="nerminekhadhraoui4@gmail.com" aria-label="M'écrire : nerminekhadhraoui4@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
       </a>
-      <button class="ico" type="button" data-copy="nerminekhadhraoui4@gmail.com" data-label="Copier l'adresse" aria-label="Copier l'adresse e-mail">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
-      </button>
       <a class="ico" href="https://www.linkedin.com/in/nermine-k-749138264/" data-label="LinkedIn" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
       </a>
@@ -228,7 +225,7 @@ PROJECTS = [
  dict(slug='bestcall', title='BestCall', c='var(--sky)',
   desc="Le site de BestCall recodé sous Astro : 45 pages en cinq langues, générées depuis une seule route.",
   one="Le site d'un centre d'appels francophone, sorti de WordPress et recodé : cinq langues, un seul code.",
-  meta=[('Pour', 'BestCall, pendant mon alternance'), ('Année', '2026'), ('Mon rôle', 'Logo, design, code')],
+  meta=[('Pour', 'BestCall, pendant mon alternance'), ('Année', '2026'), ('Ce que j\'ai fait', 'Logo, design, code')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/Bestcall', '')],
   visual=BC_DEVICES,
   brief=("Le site tournait sous WordPress, avec un constructeur de pages : lent, difficile à faire évoluer, et une image qui ne servait plus l'entreprise.",
@@ -247,7 +244,7 @@ PROJECTS = [
  dict(slug='o-pain-dore', title='Ô Pain Doré', c='var(--peach)',
   desc="Le site d'une boulangerie-pâtisserie de Tunis : la carte filtrable, les gâteaux, l'espace et les avis. En ligne.",
   one="Le site d'une boulangerie-pâtisserie de Tunis, pensé pour le téléphone, conçu, codé et mis en ligne.",
-  meta=[('Pour', 'Ô Pain Doré, Tunis'), ('Année', '2026'), ('Mon rôle', 'Conception, code, mise en ligne')],
+  meta=[('Pour', 'Ô Pain Doré, Tunis'), ('Année', '2026'), ('Ce que j\'ai fait', 'Conception, code, mise en ligne')],
   links=[('Visiter le site', 'https://www.opaindoretunisie.com', 'rose'), ('Le code', 'https://github.com/nerminekh4/o_pain_dore', '')],
   visual=OPD_DEVICES,
   brief=("Une boutique de quartier a besoin qu'on trouve sa carte, un prix et son adresse en quelques secondes, souvent depuis la rue, sur un téléphone.",
@@ -266,7 +263,7 @@ PROJECTS = [
  dict(slug='bestdesk', title='BestDesk', c='var(--lilac)',
   desc="BestDesk, l'outil interne de BestCall : plannings, paie, absences et formation, avec une vue par rôle.",
   one="L'outil interne que l'équipe de BestCall ouvre chaque jour : plannings, paie, absences et formation.",
-  meta=[('Pour', "L'équipe de BestCall"), ('Depuis', '2025'), ('Mon rôle', 'Conception et développement')],
+  meta=[('Pour', "L'équipe de BestCall"), ('Depuis', '2025'), ('Ce que j\'ai fait', 'Conception et développement')],
   links=[],
   visual=f'''<div class="duo">
   <div class="art-stage">{DESK_ART}</div>
@@ -289,7 +286,7 @@ PROJECTS = [
  dict(slug='gestion-o-pain-dore', title='Espace gestion Ô Pain Doré', c='var(--peach)',
   desc="L'appli de gestion d'Ô Pain Doré : coût de revient, prix conseillé et un assistant à qui l'on parle.",
   one="Combien coûte un gâteau, et à quel prix le vendre : l'outil du patron, avec un assistant à qui l'on parle.",
-  meta=[('Pour', 'Ô Pain Doré, Tunis'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
+  meta=[('Pour', 'Ô Pain Doré, Tunis'), ('Année', '2026'), ('Ce que j\'ai fait', 'Conception et développement')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/gestion-o-pain-dore', '')],
   visual=f'''<div class="phones" style="--c:var(--peach)">
   <figure>{phone(IMG + 'projets/gopd-accueil.webp', "L'accueil : trois étapes, les charges, les ingrédients, les gâteaux", 600, 1298, scroll=False)}<figcaption>trois étapes, dans l'ordre</figcaption></figure>
@@ -313,7 +310,7 @@ PROJECTS = [
  dict(slug='anidata-lab', title='AniData Lab', c='var(--sky)',
   desc="Pipeline Airflow : 17 562 animes en trois formats deviennent un jeu de données fiable et un tableau de bord Grafana.",
   one="17 562 animes livrés en trois formats deviennent un jeu de données fiable et un tableau de bord, sans aucune intervention à la main.",
-  meta=[('Cadre', 'Bachelor Data & IA, HETIC'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
+  meta=[('Cadre', 'Bachelor Data & IA, HETIC'), ('Année', '2026'), ('Ce que j\'ai fait', 'Conception et développement')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/anime', '')],
   visual=f'''<div class="charts">
   <figure><a class="zoom" href="{IMG}projets/anidata-nan.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/anidata-nan.webp" alt="75 470 valeurs manquantes déguisées en texte, par colonne" width="1200" height="702" loading="lazy"></a><figcaption>L'audit : 75 470 trous déguisés en texte (« Unknown », « N/A », score à 0).</figcaption></figure>
@@ -336,7 +333,7 @@ PROJECTS = [
  dict(slug='climacity-paris', title='ClimaCity Paris', c='var(--lilac)',
   desc="Prévoir l'occupation des Vélib' selon la météo, avec toute la chaîne Spark : RDD, Delta Lake, streaming, MLlib et MLflow.",
   one="Prévoir où les Vélib' vont manquer selon la météo, avec toute la chaîne Spark, du flux en direct au modèle.",
-  meta=[('Cadre', 'Bachelor Data & IA, en binôme avec Imen Khlifi'), ('Année', '2026'), ('Mon rôle', 'Développement en binôme')],
+  meta=[('Cadre', 'Bachelor Data & IA, en binôme avec Imen Khlifi'), ('Année', '2026'), ('Ce que j\'ai fait', 'Développement en binôme')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/ClimaCity-Paris-', '')],
   visual=f'''<div class="charts">
   <figure><a class="zoom" href="{IMG}projets/clima-prevision-gbt.webp" aria-label="Agrandir le graphique"><img src="{IMG}projets/clima-prevision-gbt.webp" alt="Une semaine de novembre 2023 pour une station : l'occupation réelle et la prévision du modèle se superposent" width="1200" height="576" loading="lazy"></a><figcaption>Une semaine de novembre : la courbe prévue (en pointillés) suit la réalité de près.</figcaption></figure>
@@ -360,7 +357,7 @@ PROJECTS = [
  dict(slug='agentic-expense-agent', title='Expense Agent', c='var(--peach)',
   desc="On photographie un ticket, un modèle de vision remplit la note de frais, et la ligne part dans le Google Sheet de la compta.",
   one="On photographie un ticket, l'IA remplit la note de frais, on vérifie, et la ligne part dans le tableau de la compta.",
-  meta=[('Type', 'Agent IA, déployé'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
+  meta=[('Type', 'Agent IA, déployé'), ('Année', '2026'), ('Ce que j\'ai fait', 'Conception et développement')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/agentic-expense-agent', '')],
   visual=f'''<div class="duo" data-scroll-screens>
   {browser(IMG + 'projets/expense-d.webp', "Le parcours complet sur ordinateur : importer, vérifier, envoyer", 1280, 1623, 'notes de frais')}
@@ -383,7 +380,7 @@ PROJECTS = [
  dict(slug='storygrow', title='StoryGrow', c='var(--sky)',
   desc="Des histoires illustrées pour enfants, adaptées à leur âge, leur niveau et leur langue : texte, images, voix et PDF.",
   one="Et si c'était l'histoire qui s'adaptait à l'enfant, et pas l'inverse ?",
-  meta=[('Type', 'Application IA'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
+  meta=[('Type', 'Application IA'), ('Année', '2026'), ('Ce que j\'ai fait', 'Conception et développement')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/story_generator', '')],
   visual=f'''<div class="charts">
   <figure>{browser(IMG + 'projets/story-histoire.webp', "Une scène d'histoire : le texte, l'illustration et la lecture audio", 1280, 800, 'storygrow', scroll=False)}<figcaption>Une scène : le texte, l'illustration générée et la lecture à voix haute.</figcaption></figure>
@@ -406,7 +403,7 @@ PROJECTS = [
  dict(slug='stage-kyc', title="Vérification d'identité", c='var(--lilac)',
   desc="Stage chez TALYS : automatiser la lecture des pièces d'identité avec OpenCV, EasyOCR et un flux n8n.",
   one="Mon stage chez TALYS : lire une pièce d'identité automatiquement, de la photo floue aux champs en base.",
-  meta=[('Où', 'Stage chez TALYS'), ('Année', '2025'), ('Mon rôle', 'Développement du module')],
+  meta=[('Où', 'Stage chez TALYS'), ('Année', '2025'), ('Ce que j\'ai fait', 'Développement du module')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/Stage-KYC-ReconnaissanceFaciale', '')],
   visual=ID_ART,
   brief=("À l'ouverture d'un compte, quelqu'un doit vérifier la pièce d'identité à la main : c'est long, inégal, et ça laisse passer des erreurs.",
@@ -506,11 +503,11 @@ def about_page():
     <div class="wrap">
       <div class="sec-head rv"><h2>Mon parcours</h2></div>
       <div class="timeline">
-        <div class="step rv"><span class="dot"></span><div><span class="yr">2023</span><h3>Baccalauréat scientifique</h3><p>Diplôme canadien, à l'École Canadienne de Tunis. La rigueur vient de là.</p></div></div>
-        <div class="step rv"><span class="dot"></span><div><span class="yr">2023 – 2024</span><h3>Architecture, à Tunis</h3><p>J'ai voulu être architecte, je suis allée voir. Ce n'était pas ça, mais j'en ai gardé l'œil, le dessin, et le réflexe de penser un projet en entier.</p></div></div>
-        <div class="step rv"><span class="dot"></span><div><span class="yr">2024 – 2027</span><h3>Bachelor Data &amp; IA, HETIC</h3><p>J'ai déménagé à Paris pour reprendre dans la data. Les deux moitiés s'y sont rejointes. Je suis aussi membre des Women Techmakers de Google.</p></div></div>
-        <div class="step rv"><span class="dot"></span><div><span class="yr">Été 2025</span><h3>Stage chez TALYS</h3><p>Un module qui lit les pièces d'identité automatiquement : vision, OCR, et un flux n8n. <a href="projets/stage-kyc.html">Voir le projet</a></p></div></div>
         <div class="step now rv"><span class="dot"></span><div><span class="yr">Depuis décembre 2025</span><h3>Data analyst en alternance chez MyBestPro</h3><p>En mission pour BestCall. J'ai commencé par l'analyse ; aujourd'hui, je couvre aussi le produit, le design et le code des outils de l'équipe. <a href="index.html#aujourdhui">Ce que je fais</a></p></div></div>
+        <div class="step rv"><span class="dot"></span><div><span class="yr">Été 2025</span><h3>Stage chez TALYS</h3><p>Un module qui lit les pièces d'identité automatiquement : vision, OCR, et un flux n8n. <a href="projets/stage-kyc.html">Voir le projet</a></p></div></div>
+        <div class="step rv"><span class="dot"></span><div><span class="yr">2024 – 2027</span><h3>Bachelor Data &amp; IA, HETIC</h3><p>J'ai déménagé à Paris pour reprendre dans la data. Les deux moitiés s'y sont rejointes. Je suis aussi membre des Women Techmakers de Google.</p></div></div>
+        <div class="step rv"><span class="dot"></span><div><span class="yr">2023 – 2024</span><h3>Architecture, à Tunis</h3><p>J'ai voulu être architecte, je suis allée voir. Ce n'était pas ça, mais j'en ai gardé l'œil, le dessin, et le réflexe de penser un projet en entier.</p></div></div>
+        <div class="step rv"><span class="dot"></span><div><span class="yr">2023</span><h3>Baccalauréat scientifique</h3><p>Diplôme canadien, à l'École Canadienne de Tunis. La rigueur vient de là.</p></div></div>
       </div>
     </div>
   </section>
