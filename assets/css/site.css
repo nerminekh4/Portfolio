@@ -46,9 +46,9 @@
   --butter:#FFF0B5;
   --sky:#D9E6FF;
 
-  --r-s:12px;
-  --r-m:22px;
-  --r-l:34px;
+  --r-s:10px;
+  --r-m:16px;
+  --r-l:22px;
 
   --gutter:clamp(20px,4.4vw,64px);
   --maxw:1320px;
@@ -870,3 +870,37 @@ html.anim .rv:not(.in) .art-acad .xp i{width:4%}
 
 .btn.small.rose{--bg:var(--rose);--fg:#fff;box-shadow:0 12px 24px -14px rgba(229,64,122,.7)}
 .btn.small.rose:hover{--bg:var(--rose-ink);box-shadow:0 12px 24px -14px rgba(229,64,122,.7)}
+
+/* ===== version « grand groupe » : moins d'écriture manuscrite, plus de sobriété ===== */
+.step .yr{font-family:var(--sans);font-size:.92rem;font-weight:650;letter-spacing:.01em;color:var(--rose-ink)}
+.flow li::after{font-family:var(--sans);font-size:.9rem;font-weight:700;color:var(--plum-3);top:20px}
+.next .k{font-family:var(--sans);font-size:.95rem;font-weight:650}
+.phones figcaption{font-family:var(--sans);font-size:.92rem;font-weight:600;color:var(--plum-2)}
+.fict{font-family:var(--sans);font-size:.88rem;color:var(--plum-2);font-style:italic}
+.copied{font-family:var(--sans);font-size:.95rem;font-weight:650}
+.where .plus{font-family:var(--sans);font-size:1.1rem}
+.art-pipe .ok{font-family:var(--sans);font-size:.82rem;font-weight:700;transform:none;background:#fff;padding:4px 10px;border-radius:99px;top:0}
+.also strong{color:var(--sun)}
+/* icônes au trait */
+.flow li .ic svg,.art-pipe .node b svg,.art-acad .badge svg,.art-id .card-id .ph svg{width:24px;height:24px}
+.flow li .ic{color:var(--plum)}
+.art-pipe .node b{color:var(--plum)}
+.art-receipt .arrow svg{width:26px;height:26px;color:var(--plum)}
+.art-calc .in .mic svg{width:15px;height:15px}
+.art-id .card-id .ph{color:var(--rose-ink)}
+.case-visual .art-id .card-id .ph svg{width:34px;height:34px}
+/* cartes projet : fond blanc, la couleur reste dans l'illustration */
+.proj{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.proj .art{background:var(--c);border-radius:var(--r-m);height:210px}
+.proj.xl .art{height:250px}
+.proj .art > div{inset:14px}
+.proj:hover{box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(42,24,56,.45)}
+.verb:nth-child(3){background:var(--sky)}
+.skill:nth-child(2){background:var(--lilac)}
+.skill:nth-child(3){background:var(--peach)}
+/* aperçu « à propos » sans avatar */
+@media(min-width:880px){.about-peek{grid-template-columns:1fr}}
+.about-peek{background:var(--lilac)}
+/* page À propos : avatar plus discret */
+.me-grid figure img{width:min(220px,55vw)}
+.me-grid figure::before{inset:14% -4% 0}

@@ -4,7 +4,7 @@ python3 -I outils/generer_pages.py .
 import sys, os, html, json
 
 ROOT = sys.argv[1]
-V = '26'
+V = '27'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
 
@@ -70,7 +70,7 @@ def foot(prefix):
    <div class="foot-grid">
    <div>
     <h2>Un projet, une idée, une question&nbsp;?</h2>
-    <p class="lead">Écrivez-moi, je réponds vite. Pour parler data, d'un projet, ou simplement pour dire bonjour.</p>
+    <p class="lead">Écrivez-moi, je réponds vite : un projet, une question sur mon travail, une idée à creuser.</p>
     <div class="socials">
       <a class="ico main" href="mailto:nerminekhadhraoui4@gmail.com" data-label="nerminekhadhraoui4@gmail.com" aria-label="M'écrire : nerminekhadhraoui4@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
@@ -90,10 +90,9 @@ def foot(prefix):
       <span class="copied" role="status" aria-live="polite"></span>
     </div>
    </div>
-   <div class="wave" aria-hidden="true"><span class="bubble">À très vite&nbsp;!</span><img src="{prefix}assets/img/avatar.png" alt="" width="720" height="926" loading="lazy"></div>
    </div>
     <div class="base-line">
-      <span>© <span data-year>2026</span> Nermine Khadhraoui. Fait à la main, à Paris.</span>
+      <span>© <span data-year>2026</span> Nermine Khadhraoui. Conçu et développé par moi, à Paris.</span>
       <nav aria-label="Pied de page"><a href="{prefix}index.html#projets">Projets</a><a href="{prefix}index.html#aujourdhui">Aujourd'hui</a><a href="{prefix}a-propos.html">À propos</a></nav>
     </div>
   </div>
@@ -102,6 +101,53 @@ def foot(prefix):
 </body>
 </html>
 '''
+
+# Icônes au trait (24x24, contour), pour remplacer les emojis
+ICON_PATHS = {
+ 'file':'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+ 'note':'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ 'folder':'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ 'compass':'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ 'link':'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ 'upload':'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+ 'bag':'<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+ 'search':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ 'phone':'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ 'globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ 'users':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+ 'calc':'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+ 'mail':'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+ 'cap':'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ 'receipt':'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ 'mic':'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ 'coin':'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 9.2c0-1-1.3-1.7-3-1.7s-3 .8-3 1.9 1.3 1.6 3 1.9 3 .9 3 2-1.3 1.9-3 1.9-3-.8-3-1.8"/>',
+ 'cloud':'<path d="M7 18a5 5 0 1 1 1.2-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+ 'filter':'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+ 'alert':'<path d="M12 3 21 19H3z"/><path d="M12 10v4M12 17h.01"/>',
+ 'chart':'<path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/>',
+ 'blocks':'<path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h18v7H3z"/>',
+ 'db':'<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ 'clock':'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ 'bot':'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>',
+ 'camera':'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ 'eye':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ 'pen':'<path d="m4 20 4-1L19 8l-3-3L5 16z"/><path d="m14 6 3 3"/>',
+ 'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ 'image':'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+ 'volume':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+ 'type':'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+ 'archive':'<path d="M3 4h18v5H3z"/><path d="M5 9v11h14V9M10 13h4"/>',
+ 'repeat':'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ 'award':'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+ 'arrow':'<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+EMO = {'🗂️':'folder','🧭':'compass','🔗':'link','🚀':'upload','🥐':'bag','🔎':'search','📞':'phone','🌍':'globe',
+ '👥':'users','🧮':'calc','✉️':'mail','🎓':'cap','🧾':'receipt','🎙️':'mic','💰':'coin','☁️':'cloud','📄':'file',
+ '🧹':'filter','🚨':'alert','📊':'chart','🧱':'blocks','🗄️':'db','⏱️':'clock','🤖':'bot','📸':'camera','👁️':'eye',
+ '✍️':'pen','🧒':'user','📝':'note','🎨':'image','🔊':'volume','🖼️':'image','🔤':'type','🗃️':'archive','🔁':'repeat'}
+def svg(name):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON_PATHS[name]}</svg>'
+
 
 P = '../'
 IMG = P + 'assets/img/'
@@ -152,16 +198,16 @@ DESK_ART = '''<div class="art proj-like" aria-hidden="true"><div class="art-desk
   </div>
 </div></div>'''
 
-ACAD_ART = '''<div class="art-acad" aria-hidden="true">
-  <div class="lvl"><span class="badge">🏅</span><div><b>Academia, niveau 3 sur 5</b><small>Conseillère A, 1 240 XP</small></div></div>
+ACAD_ART = f'''<div class="art-acad" aria-hidden="true">
+  <div class="lvl"><span class="badge">{svg("award")}</span><div><b>Academia, niveau 3 sur 5</b><small>Conseillère A, 1 240 XP</small></div></div>
   <div class="xp"><i></i></div>
   <span class="streak">🔥 5 jours d'affilée</span>
   <div class="defi"><b>Défi du jour</b><span>5 cartes, +25 XP</span></div>
   <div class="mods"><span class="done">Accueil client ✓</span><span class="done">Objections ✓</span><span>Fidélisation</span><span>Qualité</span></div>
 </div>'''
 
-ID_ART = '''<div class="art-stage"><div class="art" aria-hidden="true"><div class="art-id">
-  <div class="card-id"><span class="ph">🙂</span><span class="ln"><i></i><i></i><i></i></span></div>
+ID_ART = f'''<div class="art-stage"><div class="art" aria-hidden="true"><div class="art-id">
+  <div class="card-id"><span class="ph">{svg("user")}</span><span class="ln"><i></i><i></i><i></i></span></div>
   <div class="verdict"><span><b>✓</b>Image redressée et nettoyée</span><span><b>✓</b>Type de document reconnu</span><span><b>✓</b>Champs extraits</span></div>
 </div></div></div>'''
 
@@ -170,7 +216,7 @@ CITY_ART = '''<div class="art-stage"><div class="art" aria-hidden="true"><div cl
   <path d="M0 140 C 40 130, 60 90, 100 96 S 160 150, 200 120 S 260 40, 300 60 S 360 110, 400 70" stroke="#2457D6" stroke-width="4" stroke-linecap="round"/>
   <path d="M0 150 C 50 150, 70 120, 110 125 S 170 160, 210 140 S 270 90, 310 100 S 370 130, 400 110" stroke="#E5407A" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
   <circle cx="300" cy="60" r="7" fill="#2457D6"/>
-  <g font-family="Caveat, cursive" font-size="18" fill="#2A1838"><text x="232" y="34">Vélib' occupés</text><text x="250" y="178" fill="#B8235A">pluie (mm)</text></g>
+  <g font-family="Bricolage, sans-serif" font-size="13" font-weight="600" fill="#2A1838"><text x="232" y="34">Vélib' occupés</text><text x="250" y="178" fill="#B8235A">pluie (mm)</text></g>
   <g stroke="#2457D6" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M40 20l-4 10M64 10l-4 10M88 24l-4 10M52 40l-4 10M76 44l-4 10"/></g>
   <g transform="translate(130 18)" stroke="#2A1838" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="22" r="8"/><circle cx="40" cy="22" r="8"/><path d="M8 22l10-14h14l8 14M18 8l-4-6h-4M28 8l4-8h6"/></g>
 </svg></div></div></div>
@@ -238,12 +284,12 @@ PROJECTS = [
          "La formation marche mieux quand elle ressemble à un jeu : niveaux, badges, défi du jour."],
   stack=['JavaScript natif', 'Firebase Auth', 'Firestore', 'EmailJS', 'Export Excel', 'FR / PT']),
 
- dict(slug='gestion-o-pain-dore', title='Espace gestion Ô Pain Doré', c='#F6E7C8',
+ dict(slug='gestion-o-pain-dore', title='Espace gestion Ô Pain Doré', c='var(--peach)',
   desc="L'appli de gestion d'Ô Pain Doré : coût de revient, prix conseillé et un assistant à qui l'on parle.",
   one="Combien coûte un gâteau, et à quel prix le vendre : l'outil du patron, avec un assistant à qui l'on parle.",
   meta=[('Pour', 'Ô Pain Doré, Tunis'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
   links=[('Le code sur GitHub', 'https://github.com/nerminekh4/gestion-o-pain-dore', '')],
-  visual=f'''<div class="phones" style="--c:#F6E7C8">
+  visual=f'''<div class="phones" style="--c:var(--peach)">
   <figure>{phone(IMG + 'projets/gopd-accueil.webp', "L'accueil : trois étapes, les charges, les ingrédients, les gâteaux", 600, 1298, scroll=False)}<figcaption>trois étapes, dans l'ordre</figcaption></figure>
   <figure>{phone(IMG + 'projets/gopd-assistant.webp', "L'assistant : on écrit ou on parle", 600, 1298, scroll=False)}<figcaption>on écrit, ou on parle</figcaption></figure>
   <figure>{phone(IMG + 'projets/gopd-demo-resultat.webp', "Le résultat : le prix conseillé par taille, avec le détail des coûts", 600, 1298, scroll=False)}<figcaption>le prix conseillé</figcaption></figure>
@@ -262,7 +308,7 @@ PROJECTS = [
          "Garder les données chez le client, dans son propre Drive, plutôt que dans une base à moi."],
   stack=['PWA (installable, hors ligne)', 'JavaScript', 'Gemini', 'Web Speech', 'Google Apps Script', 'Google Sheets']),
 
- dict(slug='anidata-lab', title='AniData Lab', c='var(--peach)',
+ dict(slug='anidata-lab', title='AniData Lab', c='var(--sky)',
   desc="Pipeline Airflow : 17 562 animes en trois formats deviennent un jeu de données fiable et un tableau de bord Grafana.",
   one="17 562 animes livrés en trois formats deviennent un jeu de données fiable et un tableau de bord, sans aucune intervention à la main.",
   meta=[('Cadre', 'Bachelor Data & IA, HETIC'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
@@ -285,7 +331,7 @@ PROJECTS = [
          "Tout tourne sous Docker Compose : Airflow, Elasticsearch, Logstash, Grafana et PostgreSQL."],
   stack=['Apache Airflow', 'Python', 'pandas', 'Elasticsearch', 'Logstash', 'Grafana', 'PostgreSQL', 'Docker Compose']),
 
- dict(slug='climacity-paris', title='ClimaCity Paris', c='var(--sky)',
+ dict(slug='climacity-paris', title='ClimaCity Paris', c='var(--lilac)',
   desc="Prévoir l'occupation des Vélib' selon la météo, avec toute la chaîne Spark : RDD, Delta Lake, streaming, MLlib et MLflow.",
   one="Prévoir où les Vélib' vont manquer selon la météo, avec toute la chaîne Spark, du flux en direct au modèle.",
   meta=[('Cadre', 'Bachelor Data & IA, en binôme avec Imen Khlifi'), ('Année', '2026'), ('Mon rôle', 'Développement en binôme')],
@@ -309,7 +355,7 @@ PROJECTS = [
          "Un projet en binôme se joue autant dans la relecture que dans le code."],
   stack=['PySpark', 'Spark SQL', 'Delta Lake', 'Structured Streaming', 'MLlib', 'MLflow', 'Folium']),
 
- dict(slug='agentic-expense-agent', title='Expense Agent', c='var(--mint)',
+ dict(slug='agentic-expense-agent', title='Expense Agent', c='var(--peach)',
   desc="On photographie un ticket, un modèle de vision remplit la note de frais, et la ligne part dans le Google Sheet de la compta.",
   one="On photographie un ticket, l'IA remplit la note de frais, on vérifie, et la ligne part dans le tableau de la compta.",
   meta=[('Type', 'Agent IA, déployé'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
@@ -332,7 +378,7 @@ PROJECTS = [
          "C'est la suite de mon premier projet de vision, une « Google Lens » faite à la main."],
   stack=['Python', 'FastAPI', 'HTMX', 'Llama 4 Scout (Groq)', 'Google Sheets API', 'Render']),
 
- dict(slug='storygrow', title='StoryGrow', c='var(--butter)',
+ dict(slug='storygrow', title='StoryGrow', c='var(--sky)',
   desc="Des histoires illustrées pour enfants, adaptées à leur âge, leur niveau et leur langue : texte, images, voix et PDF.",
   one="Et si c'était l'histoire qui s'adaptait à l'enfant, et pas l'inverse ?",
   meta=[('Type', 'Application IA'), ('Année', '2026'), ('Mon rôle', 'Conception et développement')],
@@ -355,7 +401,7 @@ PROJECTS = [
          "Pas de texte dans les images, un vocabulaire contrôlé, et un parent qui garde la main."],
   stack=['Streamlit', 'Groq (LLM)', 'Hugging Face (images)', 'gTTS', 'ReportLab', 'Pydantic']),
 
- dict(slug='stage-kyc', title="Vérification d'identité", c='var(--blush)',
+ dict(slug='stage-kyc', title="Vérification d'identité", c='var(--lilac)',
   desc="Stage chez TALYS : automatiser la lecture des pièces d'identité avec OpenCV, EasyOCR et un flux n8n.",
   one="Mon stage chez TALYS : lire une pièce d'identité automatiquement, de la photo floue aux champs en base.",
   meta=[('Où', 'Stage chez TALYS'), ('Année', '2025'), ('Mon rôle', 'Développement du module')],
@@ -386,7 +432,7 @@ def project_page(p, nxt, extra):
     big = extra.get('big', big); res = extra.get('res', res)
     visual = p['visual']
     if visual == '%%CLIMACITY_VISUAL%%': visual = extra.get('climacity', CITY_ART)
-    flow = ''.join(f'<li><span class="ic" aria-hidden="true">{ic}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>' for ic, t, d in p['flow'])
+    flow = ''.join(f'<li><span class="ic" aria-hidden="true">{svg(EMO.get(ic, "file"))}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></li>' for ic, t, d in p['flow'])
     learn = ''.join(f'<li>{html.escape(x)}</li>' for x in p['learn'])
     stack = ''.join(f'<li>{html.escape(x)}</li>' for x in p['stack'])
     return (head(p['title'], p['desc'], P, f"projets/{p['slug']}.html") + nav(P, 'projets') + f'''
@@ -445,7 +491,6 @@ def about_page():
       <a class="back" href="index.html">''' + BACK + ''' Accueil</a>
       <div class="me-grid">
         <div>
-          <p class="hello"><span>À propos de moi</span></p>
           <h1>J'ai d'abord appris à dessiner des bâtiments.</h1>
           <p class="sub">Un an d'architecture à Tunis, puis Paris et la data. Je n'ai rien laissé derrière : le dessin, la structure, et l'habitude de penser un projet en entier, du premier croquis à la mise en ligne.</p>
           <div class="btns" style="margin-top:26px"><a class="btn small rose" href="assets/cv/CV_Nermine_Khadhraoui.pdf" data-cv="assets/cv/cv-apercu.webp">Voir mon CV</a></div>
@@ -459,12 +504,11 @@ def about_page():
     <div class="wrap">
       <div class="sec-head rv"><h2>Mon parcours</h2></div>
       <div class="timeline">
-        <div class="step rv"><span class="dot"></span><div><span class="yr">Depuis toujours</span><h3>Les mains dans le concret</h3><p>Petite, je fabriquais. J'ai gardé ce besoin de construire plutôt que d'en parler.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">2023</span><h3>Baccalauréat scientifique</h3><p>Diplôme canadien, à l'École Canadienne de Tunis. La rigueur vient de là.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">2023 – 2024</span><h3>Architecture, à Tunis</h3><p>J'ai voulu être architecte, je suis allée voir. Ce n'était pas ça, mais j'en ai gardé l'œil, le dessin, et le réflexe de penser un projet en entier.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">2024 – 2027</span><h3>Bachelor Data &amp; IA, HETIC</h3><p>J'ai déménagé à Paris pour reprendre dans la data. Les deux moitiés s'y sont rejointes. Je suis aussi membre des Women Techmakers de Google.</p></div></div>
         <div class="step rv"><span class="dot"></span><div><span class="yr">Été 2025</span><h3>Stage chez TALYS</h3><p>Un module qui lit les pièces d'identité automatiquement : vision, OCR, et un flux n8n. <a href="projets/stage-kyc.html">Voir le projet</a></p></div></div>
-        <div class="step now rv"><span class="dot"></span><div><span class="yr">Depuis décembre 2025</span><h3>Data analyst en alternance chez MyBestPro</h3><p>En mission pour BestCall. Les premiers mois, je ne faisais que de l'analyse. Depuis que je touche à tout (produit, design, code), je ne m'ennuie plus une seconde. <a href="index.html#aujourdhui">Ce que je fais</a></p></div></div>
+        <div class="step now rv"><span class="dot"></span><div><span class="yr">Depuis décembre 2025</span><h3>Data analyst en alternance chez MyBestPro</h3><p>En mission pour BestCall. J'ai commencé par l'analyse ; aujourd'hui, je couvre aussi le produit, le design et le code des outils de l'équipe. <a href="index.html#aujourdhui">Ce que je fais</a></p></div></div>
       </div>
     </div>
   </section>

@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://nerminekh4.github.io/Portfolio/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=26">
+<link rel="stylesheet" href="../assets/css/site.css?v=27">
 <script>
   (function () {
     try {
@@ -45,7 +45,7 @@
 </header>
 
 <main id="contenu">
-  <section class="case-hero" style="--c:var(--blush)">
+  <section class="case-hero" style="--c:var(--lilac)">
     <div class="wrap">
       <a class="back" href="../index.html#projets"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Tous les projets</a>
       <h1>Vérification d&#x27;identité</h1>
@@ -55,10 +55,10 @@
     </div>
   </section>
 
-  <div class="wrap" style="--c:var(--blush)">
+  <div class="wrap" style="--c:var(--lilac)">
     <section class="case-visual rv" aria-label="Aperçu">
       <div class="art-stage"><div class="art" aria-hidden="true"><div class="art-id">
-  <div class="card-id"><span class="ph">🙂</span><span class="ln"><i></i><i></i><i></i></span></div>
+  <div class="card-id"><span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="ln"><i></i><i></i><i></i></span></div>
   <div class="verdict"><span><b>✓</b>Image redressée et nettoyée</span><span><b>✓</b>Type de document reconnu</span><span><b>✓</b>Champs extraits</span></div>
 </div></div></div>
     </section>
@@ -71,7 +71,7 @@
 
     <section class="how">
       <h2 class="rv">Comment ça marche</h2>
-      <ol class="flow rv" style="--n:4;padding:0;margin:0"><li><span class="ic" aria-hidden="true">🖼️</span><h3>Nettoyer l&#x27;image</h3><p>Contraste local, débruitage, contrôle qualité : une photo de nuit au téléphone n&#x27;a rien d&#x27;une image de labo.</p></li><li><span class="ic" aria-hidden="true">🔤</span><h3>Lire</h3><p>EasyOCR lit le texte en français et en anglais, puis des motifs reconnaissent le type : carte d&#x27;identité française, passeport français ou tunisien, permis.</p></li><li><span class="ic" aria-hidden="true">🗃️</span><h3>Extraire</h3><p>Nom, prénom, date de naissance, numéro : l&#x27;API Flask renvoie les champs trouvés, avec un score de confiance.</p></li><li><span class="ic" aria-hidden="true">🔁</span><h3>Brancher</h3><p>Un flux n8n reçoit la demande, fait relire le document par un modèle de vision et renvoie « accepté » ou « refusé ».</p></li></ol>
+      <ol class="flow rv" style="--n:4;padding:0;margin:0"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><h3>Nettoyer l&#x27;image</h3><p>Contraste local, débruitage, contrôle qualité : une photo de nuit au téléphone n&#x27;a rien d&#x27;une image de labo.</p></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></span><h3>Lire</h3><p>EasyOCR lit le texte en français et en anglais, puis des motifs reconnaissent le type : carte d&#x27;identité française, passeport français ou tunisien, permis.</p></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v5H3z"/><path d="M5 9v11h14V9M10 13h4"/></svg></span><h3>Extraire</h3><p>Nom, prénom, date de naissance, numéro : l&#x27;API Flask renvoie les champs trouvés, avec un score de confiance.</p></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>Brancher</h3><p>Un flux n8n reçoit la demande, fait relire le document par un modèle de vision et renvoie « accepté » ou « refusé ».</p></li></ol>
     </section>
 
     <section class="learn">
@@ -95,7 +95,7 @@
    <div class="foot-grid">
    <div>
     <h2>Un projet, une idée, une question&nbsp;?</h2>
-    <p class="lead">Écrivez-moi, je réponds vite. Pour parler data, d'un projet, ou simplement pour dire bonjour.</p>
+    <p class="lead">Écrivez-moi, je réponds vite : un projet, une question sur mon travail, une idée à creuser.</p>
     <div class="socials">
       <a class="ico main" href="mailto:nerminekhadhraoui4@gmail.com" data-label="nerminekhadhraoui4@gmail.com" aria-label="M'écrire : nerminekhadhraoui4@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
@@ -115,14 +115,13 @@
       <span class="copied" role="status" aria-live="polite"></span>
     </div>
    </div>
-   <div class="wave" aria-hidden="true"><span class="bubble">À très vite&nbsp;!</span><img src="../assets/img/avatar.png" alt="" width="720" height="926" loading="lazy"></div>
    </div>
     <div class="base-line">
-      <span>© <span data-year>2026</span> Nermine Khadhraoui. Fait à la main, à Paris.</span>
+      <span>© <span data-year>2026</span> Nermine Khadhraoui. Conçu et développé par moi, à Paris.</span>
       <nav aria-label="Pied de page"><a href="../index.html#projets">Projets</a><a href="../index.html#aujourdhui">Aujourd'hui</a><a href="../a-propos.html">À propos</a></nav>
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=26"></script>
+<script src="../assets/js/site.js?v=27"></script>
 </body>
 </html>
