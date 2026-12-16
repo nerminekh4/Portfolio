@@ -20,6 +20,7 @@ def head(title, desc, prefix, url):
 <meta name="author" content="Nermine Khadhraoui">
 <meta name="theme-color" content="#FFF7F0">
 <link rel="icon" href="{prefix}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nerminekhadhraoui.com/{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)} — Nermine Khadhraoui">
 <meta property="og:description" content="{html.escape(desc)}">
